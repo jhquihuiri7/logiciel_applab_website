@@ -226,9 +226,9 @@ caso("un pago abandonado se cierra solo", async () => {
   assert.equal((await fila(id))[7], "Cancelado");
   await sim({ desfase: 0 });
 });
-caso("5 de enero: abierto a las 16:59 y cerrado a las 17:00 de Galápagos", async () => {
+caso("4 de enero: abierto a las 16:59 y cerrado a las 17:00 de Galápagos", async () => {
   await sim({ limpiarLimites: true });
-  const cierre = Date.parse("2027-01-05T23:00:00Z");
+  const cierre = Date.parse("2027-01-04T23:00:00Z");
   await sim({ desfase: cierre - 60_000 - Date.now() });
   const ultimo = await enviar("tarjeta", persona());
   assert.equal(ultimo.ok, true);

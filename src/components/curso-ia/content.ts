@@ -5,7 +5,7 @@
  * Google Meet» (versión del 14 de octubre de 2026).
  */
 
-import { CIERRE_TEXTO, PRECIO_TEXTO } from "@/lib/inscripcion/publico";
+import { CIERRE_TEXTO, CLASES, PRECIO_TEXTO } from "@/lib/inscripcion/publico";
 
 export type CourseImage = {
   /** Ruta dentro de /public, p. ej. "/images/curso-ia/hero.webp". */
@@ -145,7 +145,7 @@ export const HERO: {
   secondaryCta: "Ver programa",
   secondaryHref: LINKS.syllabus,
   facts: [
-    { value: `${COURSE.days} días`, label: "Lunes a viernes" },
+    { value: `${COURSE.days} días`, label: `Del ${CLASES.fechasCortas}` },
     { value: `${COURSE.hours} horas`, label: `${COURSE.dailyHours} horas al día` },
     { value: `${COURSE.practice} %`, label: "Práctica guiada" },
     ...(COURSE.price ? [{ value: COURSE.price, label: "Curso completo", href: LINKS.pricing }] : []),
@@ -516,7 +516,7 @@ export const CONTACT: {
 export const FORMS = {
   eyebrow: "Inscripción",
   title: "Inscríbete en el taller",
-  description: `El curso completo cuesta ${PRECIO_TEXTO}, IVA incluido, y empieza el 5 de enero de 2027.`,
+  description: `El curso completo cuesta ${PRECIO_TEXTO}, IVA incluido. Las clases son del ${CLASES.fechas}, ${CLASES.horario}.`,
   loading: "Cargando el formulario",
   greeting: `Hola, quiero inscribirme en el ${COURSE.name} de ${BRAND}.`,
   whatsapp: "Escribir por WhatsApp",
@@ -538,7 +538,7 @@ export const FAQ: { title: string; description: string; items: Faq[] } = {
     },
     {
       question: "¿Cómo son las sesiones?",
-      answer: `Son ${COURSE.days} sesiones en vivo de ${COURSE.dailyHours} horas por Google Meet, de lunes a viernes. El equipo docente comparte pantalla y tú replicas cada paso en tu navegador: 20 % explicación y demostración, 70 % ejercicios guiados y 10 % retroalimentación y evaluación.`,
+      answer: `Son ${COURSE.days} sesiones en vivo de ${COURSE.dailyHours} horas por Google Meet, del ${CLASES.fechas}, ${CLASES.horario}. El equipo docente comparte pantalla y tú replicas cada paso en tu navegador: 20 % explicación y demostración, 70 % ejercicios guiados y 10 % retroalimentación y evaluación.`,
     },
     {
       question: "¿Qué necesito para participar?",

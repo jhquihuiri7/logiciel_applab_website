@@ -32,7 +32,7 @@ Mientras falte algo, el sitio no falla: oculta la forma de pago incompleta o, si
 ## Cambiar precio o fecha
 
 - Cierre de inscripciones: `CIERRE_INSCRIPCIONES` y `CIERRE_TEXTO` en `src/lib/inscripcion/publico.ts`.
-- Fecha de inicio que se muestra: `FORMS.description` en `src/components/curso-ia/content.ts`.
+- Fechas y horario de clases: `CLASES`, en el mismo archivo.
 - Precio: `PRECIO_TEXTO` en `publico.ts`, `MONTO` en `config.ts` (en centavos: base + IVA = total) y el valor `50` en `agregarFila` de `google.ts`.
 
 ## Pruebas

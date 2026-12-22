@@ -4,9 +4,16 @@
  * el servidor vuelve a comprobarlas todas.
  */
 
-/** Inicio del curso y cierre de inscripciones: 5 de enero de 2027, 17:00, hora de Galápagos (UTC-6). */
-export const CIERRE_INSCRIPCIONES = "2027-01-05T17:00:00-06:00";
-export const CIERRE_TEXTO = "5 de enero de 2027, antes de las 17:00 (hora de Galápagos; 18:00 en Ecuador continental)";
+/** Fechas y horario de las clases que se muestran en la página. */
+export const CLASES = {
+  fechas: "lunes 4 al viernes 8 de enero de 2027",
+  fechasCortas: "4 al 8 de enero",
+  horario: "de 19:00 a 21:00 (hora de Galápagos; 20:00 a 22:00 en Ecuador continental)",
+};
+
+/** Cierre de inscripciones: día de inicio del curso, 4 de enero de 2027, 17:00, hora de Galápagos (UTC-6). */
+export const CIERRE_INSCRIPCIONES = "2027-01-04T17:00:00-06:00";
+export const CIERRE_TEXTO = "4 de enero de 2027, antes de las 17:00 (hora de Galápagos; 18:00 en Ecuador continental)";
 
 export const PRECIO_TEXTO = "$50";
 
