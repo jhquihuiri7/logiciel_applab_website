@@ -5,7 +5,7 @@ import { DIAS } from "@/components/aula/dias";
 import { Descarga } from "@/components/aula/dia";
 import Entrada from "@/components/aula/entrada";
 import { sora } from "@/components/curso-ia/fonts";
-import { configurada, rolActual } from "@/lib/aula/acceso";
+import { hayCodigo, rolActual } from "@/lib/aula/acceso";
 import { CLASES } from "@/lib/inscripcion/publico";
 import { cn } from "@/lib/utils";
 
@@ -13,9 +13,11 @@ export const dynamic = "force-dynamic";
 
 const h2 = cn(sora.className, "text-[23px] font-semibold tracking-[-0.02em]");
 
-export default async function Aula() {
+export default async function Aula({ searchParams }: { searchParams: Promise<{ docente?: string }> }) {
   const rol = await rolActual();
-  if (!rol) return <Entrada lista={configurada()} />;
+  // /curso-ia/aula?docente pide el código de docente aunque el aula esté abierta.
+  const pideDocente = (await searchParams).docente !== undefined && rol !== "docente" && hayCodigo("docente");
+  if (!rol || pideDocente) return <Entrada lista={hayCodigo(pideDocente ? "docente" : "participante")} />;
   return (
     <main>
       <header className="px-2 pb-8 pt-6 sm:pt-10">

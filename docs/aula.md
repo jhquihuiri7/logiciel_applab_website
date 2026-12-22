@@ -2,12 +2,14 @@
 
 ## Abrirla
 
-Define en Vercel dos códigos largos y distintos, y cámbialos en cada edición:
+Hoy el aula está abierta: sin `AULA_CODIGO`, cualquiera con el enlace entra como participante.
 
-- `AULA_CODIGO`: el que envías a cada persona inscrita y verificada.
-- `AULA_CODIGO_DOCENTE`: agrega las notas de cada paso, el solucionario y la base resuelta.
+Para que pida código, define en Vercel estos valores largos y distintos, vuelve a desplegar y cámbialos en cada edición:
 
-Sin códigos, el aula está cerrada en producción. En las vistas previas de Vercel y en tu computadora se abre sin código.
+- `AULA_CODIGO`: el que envías a cada persona inscrita y verificada. Al definirlo, el aula se cierra para los demás.
+- `AULA_CODIGO_DOCENTE`: agrega las notas de cada paso, el solucionario y la base resuelta. Se escribe en `/curso-ia/aula?docente`, también con el aula abierta.
+
+Sin `AULA_CODIGO_DOCENTE`, nadie ve el material docente en producción. En las vistas previas de Vercel y en tu computadora se abre sin código.
 
 ## Dar la clase
 
