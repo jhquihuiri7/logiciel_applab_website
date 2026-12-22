@@ -503,6 +503,7 @@ export const CONTACT: {
     { label: "Herramientas", href: LINKS.tools },
     { label: "Inversión", href: LINKS.pricing },
     { label: "Preguntas frecuentes", href: LINKS.faq },
+    { label: "Aula de participantes", href: "/curso-ia/aula" },
   ],
   channelsTitle: "Contacto",
   channels: [

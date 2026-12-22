@@ -22,6 +22,8 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Los materiales del aula no están en /public: se incluyen solo en la función que los entrega.
+  outputFileTracingIncludes: { "/api/aula/archivo/[nombre]": ["./contenido/aula/recursos/**"] },
   images: {
     remotePatterns: [
       {

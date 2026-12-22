@@ -13,6 +13,7 @@ const env = {
   KV_REST_API_URL: "https://redis.prueba", KV_REST_API_TOKEN: "x",
   GOOGLE_CLIENT_ID: "x", GOOGLE_CLIENT_SECRET: "x", GOOGLE_REFRESH_TOKEN: "x", GOOGLE_HOJA_ID: "hoja", GOOGLE_CARPETA_COMPROBANTES_ID: "carpeta",
   TURNSTILE_SITE_KEY: "x", TURNSTILE_SECRET_KEY: "x", PAYPHONE_TOKEN: "x", PAYPHONE_STORE_ID: "x",
+  AULA_CODIGO: "ALUMNO-PRUEBA", AULA_CODIGO_DOCENTE: "DOCENTE-PRUEBA",
   BANCO_NOMBRE: "Banco de Prueba", BANCO_TIPO_CUENTA: "ahorros", BANCO_NUMERO_CUENTA: "0000000000", BANCO_TITULAR: "Titular de Prueba", BANCO_IDENTIFICACION: "0000000000",
 };
 const web = spawn("node_modules/.bin/next", ["start", "-p", "3123"], { env, stdio: ["ignore", "ignore", process.env.DETALLE ? "inherit" : "ignore"] });
@@ -239,6 +240,40 @@ caso("4 de enero: abierto a las 16:59 y cerrado a las 17:00 de Galápagos", asyn
   await volver(ultimo.id, tx);
   assert.equal((await fila(ultimo.id))[7], "Verificado", "un pago iniciado a tiempo se respeta");
   await sim({ desfase: 0 });
+});
+const aula = async (codigo, origen = WEB) => {
+  const r = await fetch(`${WEB}/api/aula/entrar`, { method: "POST", headers: { origin: origen }, body: JSON.stringify({ codigo }) });
+  return { status: r.status, cookie: (r.headers.get("set-cookie") ?? "").split(";")[0], completa: r.headers.get("set-cookie") ?? "" };
+};
+const bajar = (archivo, cookie = "", cab = {}) => fetch(`${WEB}/api/aula/archivo/${archivo}`, { headers: { cookie, ...cab }, redirect: "manual" });
+caso("aula: sin código no hay páginas ni descargas", async () => {
+  assert.equal((await bajar("D1-antecedentes.docx")).status, 401);
+  assert.equal((await fetch(`${WEB}/curso-ia/aula/dia-1`, { redirect: "manual" })).status, 307);
+  assert.equal((await aula("OTRO")).status, 401);
+  assert.equal((await aula("ALUMNO-PRUEBA", "https://malo.com")).status, 403);
+  assert.equal((await bajar("D1-antecedentes.docx", "aula=docente.9999999999.falsa")).status, 401);
+});
+caso("aula: participante descarga lo suyo, pero no el solucionario ni otros archivos", async () => {
+  const { cookie, completa } = await aula(" alumno-prueba ");
+  assert.match(completa, /HttpOnly/i);
+  assert.equal((await bajar("D1-antecedentes.docx", cookie)).status, 200);
+  assert.equal((await bajar("Docente-solucionario.docx", cookie)).status, 404);
+  assert.equal((await bajar("..%2F..%2F..%2F.env.example", cookie)).status, 404);
+  assert.equal((await bajar("Docente-solucionario.docx", cookie.replace("participante", "docente"))).status, 401);
+  const html = await (await fetch(`${WEB}/curso-ia/aula/dia-1`, { headers: { cookie } })).text();
+  assert.ok(html.includes("Completa la frase") && !html.includes("Pide que respondan en el chat"), "las notas del docente no se envían a participantes");
+});
+caso("aula: docente ve el solucionario y el audio se puede adelantar", async () => {
+  const { cookie } = await aula("DOCENTE-PRUEBA");
+  assert.equal((await bajar("Docente-solucionario.docx", cookie)).status, 200);
+  const r = await bajar("D3-audio-reunion-simulada.mp3?ver=1", cookie, { range: "bytes=1000-1999" });
+  assert.equal(r.status, 206);
+  assert.equal((await r.arrayBuffer()).byteLength, 1000);
+});
+caso("aula: probar códigos al azar se frena", async () => {
+  const rs = [];
+  for (let i = 0; i < 12; i++) rs.push((await aula(`x${i}`)).status);
+  assert.deepEqual([rs[9], rs[10]], [401, 429]);
 });
 caso("Redis no guarda correos y las cabeceras de seguridad están activas", async () => {
   assert.ok(!(await sim()).claves.some((k) => k.includes("@")));

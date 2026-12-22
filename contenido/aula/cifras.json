@@ -1,0 +1,129 @@
+{
+ "islas": [
+  {
+   "nombre": "Isla Norte",
+   "n": 11,
+   "meta": 1451,
+   "ejec": 931,
+   "gasto": 6890
+  },
+  {
+   "nombre": "Isla Centro",
+   "n": 10,
+   "meta": 1549,
+   "ejec": 1238,
+   "gasto": 6745
+  },
+  {
+   "nombre": "Isla Sur",
+   "n": 9,
+   "meta": 796,
+   "ejec": 335,
+   "gasto": 3745
+  }
+ ],
+ "total": {
+  "n": 30,
+  "meta": 3796,
+  "ejec": 2504,
+  "gasto": 17380
+ },
+ "estados": {
+  "En ejecución": 15,
+  "Finalizada": 7,
+  "Retrasada": 6,
+  "No iniciada": 2
+ },
+ "prueba": [
+  [
+   "¿Qué hace una IA generativa cuando no tiene un dato?",
+   [
+    "Siempre avisa que no lo sabe",
+    "Puede escribir algo que suena bien pero es falso",
+    "Se detiene hasta tenerlo"
+   ],
+   1
+  ],
+  [
+   "¿Qué significa la «I» de R-O-C-I-F-V?",
+   [
+    "Idioma",
+    "Intención",
+    "Insumos"
+   ],
+   2
+  ],
+  [
+   "Falta la fecha en un oficio. ¿Qué escribes?",
+   [
+    "[POR CONFIRMAR]",
+    "La fecha de hoy",
+    "La que sugiera la IA"
+   ],
+   0
+  ],
+  [
+   "¿Qué puedes subir a un asistente en este taller?",
+   [
+    "Solo el material ficticio",
+    "Expedientes reales, si borro los nombres",
+    "Cualquier archivo interno"
+   ],
+   0
+  ],
+  [
+   "Alguien dice: «Propongo comprar dos escáneres». Nadie responde. ¿Qué registras?",
+   [
+    "Un acuerdo",
+    "Una propuesta, no un acuerdo",
+    "Un compromiso"
+   ],
+   1
+  ],
+  [
+   "En una reunión se dice «el quince… no, perdón, el trece». ¿Qué fecha vale?",
+   [
+    "El 15",
+    "Las dos",
+    "El 13"
+   ],
+   2
+  ],
+  [
+   "¿Cómo se calcula el avance global?",
+   [
+    "Promedio de los porcentajes",
+    "Ejecutado de la isla más grande",
+    "Suma de ejecutado entre suma de metas"
+   ],
+   2
+  ],
+  [
+   "Una actividad tiene la meta en cero. ¿Qué haces?",
+   [
+    "Muestro «Sin meta» y lo explico",
+    "Borro la fila",
+    "Pongo 100 %"
+   ],
+   0
+  ],
+  [
+   "¿Cuál es la mejor forma de revisar un borrador de la IA?",
+   [
+    "Leerlo rápido",
+    "Compararlo con el documento original",
+    "Pedirle a la misma IA que diga si está bien"
+   ],
+   1
+  ],
+  [
+   "El informe y la presentación muestran cifras distintas. ¿Qué haces?",
+   [
+    "Vuelvo a la fuente y corrijo las dos",
+    "Dejo la más alta",
+    "Quito la presentación"
+   ],
+   0
+  ]
+ ]
+}
