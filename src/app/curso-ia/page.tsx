@@ -6,19 +6,19 @@ const title = `${COURSE.name} | ${BRAND}`;
 
 // Vista previa al compartir el enlace (WhatsApp, Facebook, LinkedIn).
 // Textos cortos: WhatsApp recorta los largos. Si cambian las fechas o el
-// precio, hay que actualizar también la imagen compartir.jpg.
+// precio, hay que actualizar también la imagen compartir-oficina.jpg.
 const SITIO = "https://www.logicielapplab.com";
 const compartir = {
-  title: "Taller de IA: 5 días, un producto por día",
+  title: "Taller de IA para la oficina | 4 al 8 de enero",
   description:
-    "Termina cada clase con un documento listo. En vivo por Google Meet, 4 al 8 de enero. $50.",
+    "Aprende a hacer informes, actas, Excel y presentaciones con IA. En vivo por Google Meet. $50.",
 };
 const imagen = {
-  url: "/images/curso-ia/compartir.jpg",
+  url: "/images/curso-ia/compartir-oficina.jpg",
   width: 1200,
   height: 630,
   type: "image/jpeg",
-  alt: "5 días de IA para la oficina: prompts, informes, actas, datos y presentación. En vivo del 4 al 8 de enero, $50.",
+  alt: "IA para tu oficina: informes, actas, Excel y presentaciones. En vivo del 4 al 8 de enero por Google Meet, $50.",
 };
 
 export const metadata: Metadata = {
