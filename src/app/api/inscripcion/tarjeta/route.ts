@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { anotarPendiente, borrarInscripcion, conCandado, guardarInscripcion, leerInscripcion, ligarCorreo, reservarInscripcion, type Inscripcion } from "@/lib/inscripcion/almacen";
 import { hayPayphone } from "@/lib/inscripcion/config";
 import { cancelarPago, fallo, inscripcionVigente, portero, respuestaDe, sincronizar } from "@/lib/inscripcion/flujo";
-import { agregarFila } from "@/lib/inscripcion/google";
+import { agregar } from "@/lib/inscripcion/base";
 import { prepararPago } from "@/lib/inscripcion/payphone";
 import { validarDatos } from "@/lib/inscripcion/publico";
 import { registrar } from "@/lib/inscripcion/red";
@@ -45,8 +45,8 @@ export async function POST(req: Request) {
           await borrarInscripcion(codigo);
           return fallo("No pudimos comprobar que eres una persona. Inténtalo otra vez.", 403, { verificar: true });
         }
-        // Primero queda registrada; si Google falla, no se cobra.
-        await agregarFila(codigo, datos, "Tarjeta", "pago_en_proceso");
+        // Primero queda registrada; si la base falla, no se cobra.
+        await agregar(codigo, datos, "tarjeta", "pago_en_proceso");
         conFila = true;
         await anotarPendiente(codigo);
         const pagoUrl = await prepararPago(codigo);

@@ -23,15 +23,30 @@ export const redis = () => ({
   token: leer("KV_REST_API_TOKEN") ?? exigir("UPSTASH_REDIS_REST_TOKEN"),
 });
 
+/** Neon, conectada desde Vercel. */
+export const baseUrl = () => leer("DATABASE_URL") ?? leer("POSTGRES_URL") ?? exigir("DATABASE_URL");
+
+/** Si no defines INSCRIPCION_SECRETO, se usa la clave de Redis, que también es privada y estable. */
+export const secretoFirmas = () => leer("INSCRIPCION_SECRETO") ?? `firmas:${redis().token}`;
+
+const hayRedis = () => Boolean((leer("KV_REST_API_URL") ?? leer("UPSTASH_REDIS_REST_URL")) && (leer("KV_REST_API_TOKEN") ?? leer("UPSTASH_REDIS_REST_TOKEN")));
+const hayNeon = () => Boolean(leer("DATABASE_URL") ?? leer("POSTGRES_URL"));
+
 export const hayBase = () =>
-  Boolean(
-    leer("INSCRIPCION_SECRETO") &&
-      leer("SITIO_URL") &&
-      (leer("KV_REST_API_URL") ?? leer("UPSTASH_REDIS_REST_URL")) &&
-      leer("GOOGLE_REFRESH_TOKEN") &&
-      leer("GOOGLE_HOJA_ID") &&
-      (!enProduccion || (leer("TURNSTILE_SECRET_KEY") && leer("TURNSTILE_SITE_KEY"))),
-  );
+  Boolean(leer("SITIO_URL") && hayRedis() && hayNeon() && (!enProduccion || (leer("TURNSTILE_SECRET_KEY") && leer("TURNSTILE_SITE_KEY"))));
+
+/** Nombres de las variables que faltan, por servicio. Nunca devuelve valores. */
+export const configuracion = () => {
+  const faltan = (...nombres: string[]) => nombres.filter((n) => !leer(n));
+  return [
+    { nombre: "Dirección del sitio", faltan: faltan("SITIO_URL") },
+    { nombre: "Neon (inscritos)", faltan: hayNeon() ? [] : ["DATABASE_URL"] },
+    { nombre: "Upstash Redis (evita pagos dobles)", faltan: hayRedis() ? [] : ["KV_REST_API_URL", "KV_REST_API_TOKEN"] },
+    { nombre: "Turnstile (bloquea bots)", faltan: faltan("TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY") },
+    { nombre: "Payphone (tarjeta)", faltan: faltan("PAYPHONE_TOKEN", "PAYPHONE_STORE_ID") },
+    { nombre: "Cuenta bancaria (transferencia)", faltan: faltan("BANCO_NOMBRE", "BANCO_TIPO_CUENTA", "BANCO_NUMERO_CUENTA", "BANCO_TITULAR", "BANCO_IDENTIFICACION") },
+  ];
+};
 
 export const hayPayphone = () => Boolean(leer("PAYPHONE_TOKEN") && leer("PAYPHONE_STORE_ID"));
 

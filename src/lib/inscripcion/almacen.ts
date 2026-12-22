@@ -4,7 +4,7 @@ import { pedir } from "./red";
 
 /**
  * Redis guarda el estado real de cada inscripción y los candados que impiden
- * duplicados. La hoja de cálculo es el reporte; no se usa para decidir pagos.
+ * duplicados. La base de datos es el registro; no se usa para decidir pagos.
  */
 async function orden<T>(...args: (string | number)[]): Promise<T> {
   const { url, token } = redis();
@@ -29,6 +29,8 @@ export type Inscripcion = {
   transaccion?: number;
   autorizacion?: string;
   nota?: string;
+  /** Decidida en el panel de inscritos: Payphone ya no la cambia. */
+  manual?: true;
 };
 
 const DIAS = 86400;
@@ -84,7 +86,9 @@ export async function dentroDelLimite(quien: string, maximo: number, segundos: n
   return n <= maximo;
 }
 
-/** Pendientes: filas por escribir en la hoja y pagos con tarjeta sin cerrar. */
+/** Pendientes: cambios por escribir en la base y pagos con tarjeta sin cerrar. */
 export const anotarPendiente = (id: string) => orden("SADD", "pendientes", id);
 export const quitarPendiente = (id: string) => orden("SREM", "pendientes", id);
 export const listarPendientes = () => orden<string[]>("SMEMBERS", "pendientes");
+
+export const probarRedis = () => orden("GET", "prueba");

@@ -52,3 +52,24 @@ export type EstadoPublico =
 
 export type CuentaBancaria = { banco: string; tipo: string; numero: string; titular: string; identificacion: string };
 export type Opciones = { abiertas: boolean; tarjeta: boolean; transferencia: CuentaBancaria | null; turnstile: string | null };
+
+export const ESTADO_TEXTO: Record<EstadoPublico, string> = {
+  verificado: "Verificado",
+  sin_verificar: "Sin verificar",
+  pago_en_proceso: "Pago en proceso",
+  por_revisar: "Por revisar",
+  cancelado: "Cancelado",
+};
+export const COLOR_ESTADO: Record<EstadoPublico, { fondo: string; letra: string }> = {
+  verificado: { fondo: "#FFFFFF", letra: "#1A1426" },
+  sin_verificar: { fondo: "#FFE08A", letra: "#5C4300" },
+  por_revisar: { fondo: "#F6B8B8", letra: "#7A1016" },
+  pago_en_proceso: { fondo: "#E3E3E8", letra: "#4A4A52" },
+  cancelado: { fondo: "#F1F1F3", letra: "#5F5F68" },
+};
+
+/** 21/12/2026 17:05, hora de Galápagos. */
+export const fechaLocal = (f: Date | number) =>
+  new Intl.DateTimeFormat("es-EC", { timeZone: "Pacific/Galapagos", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .format(f)
+    .replace(",", "");

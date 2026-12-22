@@ -1,12 +1,12 @@
 /**
- * Se carga antes de Next con NODE_OPTIONS=--import. Sustituye Google, Payphone,
- * Cloudflare y Redis por versiones en memoria. No se usa en producción.
+ * Se carga antes de Next con NODE_OPTIONS=--import. Sustituye Payphone,
+ * Cloudflare y Redis por versiones en memoria. La base es un PostgreSQL local. No se usa en producción.
  */
 import { createServer } from "node:http";
 import { setTimeout as dormir } from "node:timers/promises";
 
 if (process.env.PRUEBA_PUERTO && !globalThis.__sim && process.argv.some((a) => a === "start")) {
-  const s = (globalThis.__sim = { kv: new Map(), hoja: [["ID"]], archivos: [], pagos: new Map(), prepares: 0, confirms: 0, falla: {}, desfase: 0, siguiente: 9000 });
+  const s = (globalThis.__sim = { kv: new Map(), pagos: new Map(), prepares: 0, confirms: 0, falla: {}, desfase: 0, siguiente: 9000 });
   const original = globalThis.fetch;
   const ahora = Date.now.bind(Date);
   Date.now = () => ahora() + s.desfase;
@@ -44,41 +44,18 @@ if (process.env.PRUEBA_PUERTO && !globalThis.__sim && process.argv.some((a) => a
     const h = u.hostname;
     if (h === "redis.prueba") {
       if (s.falla.redis) throw new Error("redis caído");
-      return R({ result: redis(JSON.parse(o.body)) });
+      const args = JSON.parse(o.body);
+      if (s.falla.cortarGuardado && args[0] === "SET" && /"estado":"sin_verificar"/.test(args[2])) {
+        s.falla.cortarGuardado = false;
+        throw new Error("conexión cortada después de guardar en la base");
+      }
+      return R({ result: redis(args) });
     }
-    if (h === "oauth2.googleapis.com") return R({ access_token: "a", expires_in: 3600 });
     if (h === "challenges.cloudflare.com") {
       const { response } = JSON.parse(o.body);
       const usado = s.kv.has(`ts:${response}`);
       s.kv.set(`ts:${response}`, { v: 1 });
       return R({ success: response.startsWith("humano") && !usado, action: "inscripcion", hostname: "localhost" });
-    }
-    if (h === "www.googleapis.com") {
-      await dormir(120);
-      if (s.falla.google) return R({}, 500);
-      s.archivos.push(Buffer.from(o.body).toString("latin1").match(/"name":"([^"]+)"/)[1]);
-      return R({ id: `archivo${s.archivos.length}` });
-    }
-    if (h === "sheets.googleapis.com") {
-      await dormir(60);
-      if (s.falla.google || (s.falla.actualizar && u.pathname.endsWith(":batchUpdate"))) return R({}, 500);
-      if (u.pathname.endsWith(":append")) {
-        if (u.searchParams.get("valueInputOption") !== "RAW") throw new Error("Debe ser RAW");
-        s.hoja.push(JSON.parse(o.body).values[0]);
-        if (s.falla.cortarAppend) {
-          s.falla.cortarAppend = false;
-          throw new Error("conexión cortada después de guardar");
-        }
-        return R({});
-      }
-      if (u.pathname.endsWith(":batchUpdate")) {
-        for (const { range, values } of JSON.parse(o.body).data) {
-          const [, c, n] = range.match(/!([A-M])(\d+)/);
-          values[0].forEach((v, i) => (s.hoja[n - 1][c.charCodeAt(0) - 65 + i] = v));
-        }
-        return R({});
-      }
-      return R({ values: s.hoja.slice(1).map((f) => f.slice(0, 8)) });
     }
     if (h === "pay.payphonetodoesposible.com") {
       const b = JSON.parse(o.body);
@@ -106,8 +83,7 @@ if (process.env.PRUEBA_PUERTO && !globalThis.__sim && process.argv.some((a) => a
     }
     if (b.falla) s.falla = b.falla;
     if (b.desfase !== undefined) s.desfase = b.desfase;
-    if (b.celda) s.hoja.find((f) => f[0] === b.celda[0])[b.celda[1]] = b.celda[2];
     if (b.limpiarLimites) for (const k of s.kv.keys()) if (k.startsWith("limite:")) s.kv.delete(k);
-    res.end(JSON.stringify({ hoja: s.hoja.slice(1), archivos: s.archivos, prepares: s.prepares, confirms: s.confirms, ultimo: s.ultimo, claves: [...s.kv.keys()] }));
+    res.end(JSON.stringify({ prepares: s.prepares, confirms: s.confirms, ultimo: s.ultimo, claves: [...s.kv.keys()] }));
   }).listen(Number(process.env.PRUEBA_PUERTO), "127.0.0.1");
 }

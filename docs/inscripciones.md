@@ -2,43 +2,45 @@
 
 ## Configuración (una sola vez)
 
-Escribe las claves tú mismo en `.env.local` y en Vercel. No van en GitHub ni por chat.
+Escribe las claves tú mismo en Vercel (Settings > Environment Variables, entorno Production). No van en GitHub ni por chat.
 La lista completa está en `.env.example`.
 
-1. **Redis.** En Vercel, abre el proyecto y agrega la integración Upstash Redis (Storage). Vercel crea `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
-2. **Turnstile.** En Cloudflare, crea un widget para `www.logicielapplab.com`. Copia `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`.
-3. **Google.** En Google Cloud:
-   - crea un proyecto y activa Google Drive API y Google Sheets API;
-   - configura la pantalla de consentimiento como externa y **publícala** (en modo de prueba el permiso vence a los 7 días);
-   - crea un cliente OAuth de tipo «App de escritorio» y copia su ID y secreto en `.env.local`;
-   - ejecuta `npm install` y `npm run configurar:google`, abre el enlace y acepta. Se crean la hoja, la carpeta privada y las claves restantes.
+1. **Neon.** En Vercel > Storage, crea una base Neon y conéctala al proyecto. Vercel agrega `DATABASE_URL`. Las tablas se crean solas.
+2. **Redis.** En Vercel > Storage, crea una base Upstash Redis. Vercel agrega `KV_REST_API_URL` y `KV_REST_API_TOKEN`. No la reemplaces con inscripciones activas: firma los enlaces de resultado.
+3. **Turnstile.** En Cloudflare, crea un widget para `www.logicielapplab.com`. Copia `TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`.
 4. **Payphone.** En Payphone Developer, crea una aplicación de tipo **WEB**:
    - dominio: `https://www.logicielapplab.com`
    - URL de respuesta: `https://www.logicielapplab.com/api/pagos/payphone/retorno`
    - copia `PAYPHONE_TOKEN` y `PAYPHONE_STORE_ID`. Empieza en ambiente de pruebas.
    - opcional: pide a Payphone activar la notificación externa con `https://www.logicielapplab.com/api/pagos/payphone/NotificacionPago`.
-5. **Cuenta bancaria.** Llena las variables `BANCO_…`.
-6. Copia todas las variables a Vercel (entorno Production) y vuelve a desplegar.
+5. **Panel.** Define `PANEL_CLAVE` con una contraseña de 12 caracteres o más.
+6. **Cuenta bancaria** (solo para transferencia). Llena las variables `BANCO_…`.
+7. Vuelve a desplegar.
 
-Mientras falte algo, el sitio no falla: oculta la forma de pago incompleta o, si no hay ninguna, invita a inscribirse por WhatsApp.
+Mientras falte algo, el sitio no falla: oculta la forma de pago incompleta o, si no hay ninguna, invita a inscribirse por WhatsApp. El panel dice qué variable falta.
 
-## Uso diario
+## Uso diario: /curso-ia/inscritos
 
-- **Sin verificar** (amarillo): revisa el comprobante y la cuenta, y cambia el estado a «Verificado».
+- **Sin verificar** (amarillo): abre el comprobante, revisa la cuenta y pulsa «Marcar verificado».
 - **Por revisar** (rojo): compara con Payphone Business antes de decidir.
 - **Pago en proceso** (gris): la persona está pagando. Si abandona, pasa a «Cancelado».
-- No borres ni cambies el N.º de inscripción, el orden de las columnas ni el nombre de la pestaña.
+- «Cancelar inscripción» libera el correo para inscribirse otra vez. No devuelve dinero.
+- «Descargar Excel» baja la lista completa. Contiene datos personales: guárdala en un lugar privado.
+- Antes de vender, borra los pagos de prueba desde el editor SQL de Neon.
 
 ## Cambiar precio o fecha
 
 - Cierre de inscripciones: `CIERRE_INSCRIPCIONES` y `CIERRE_TEXTO` en `src/lib/inscripcion/publico.ts`.
 - Fechas y horario de clases: `CLASES`, en el mismo archivo.
-- Precio: `PRECIO_TEXTO` en `publico.ts`, `MONTO` en `config.ts` (en centavos: base + IVA = total) y el valor `50` en `agregarFila` de `google.ts`.
+- Precio: `PRECIO_TEXTO` en `publico.ts` y `MONTO` en `config.ts` (en centavos: base + IVA = total).
 
 ## Pruebas
 
-`npm run build && npm run probar:inscripcion` ejecuta las pruebas con servicios simulados: no cobra ni escribe en tu Drive.
-Para ver el recorrido: `node tests/inscripcion/probar.mjs --servir`.
+Necesitan un PostgreSQL local vacío; borran sus tablas. No cobran ni tocan Neon.
+
+`npm run build && PRUEBA_BASE=postgres://usuario@localhost:5432/prueba npm run probar:inscripcion`
+
+Para ver el recorrido, agrega `-- --servir`. La contraseña del panel es `panel-de-pruebas`.
 
 ## Videos de la página
 
