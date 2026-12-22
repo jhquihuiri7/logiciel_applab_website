@@ -46,7 +46,7 @@ export default function Modules() {
                 sizes="(min-width: 1280px) 240px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 className="object-cover"
               />
-              {item.image.video && <FotoViva src={item.image.video} />}
+              {item.image.bucle && <FotoViva src={item.image.bucle} />}
               <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1A1426]">
                 Día {item.day}
               </span>

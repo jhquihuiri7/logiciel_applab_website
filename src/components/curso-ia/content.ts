@@ -11,10 +11,9 @@ export type CourseImage = {
   /** Ruta dentro de /public, p. ej. "/images/curso-ia/hero.webp". */
   src: string;
   alt: string;
-  /**
-   * Video opcional sobre la foto, p. ej. "/videos/curso-ia/dia-03.mp4". En las tarjetas es un
-   * bucle corto sin sonido; en `IMAGES.hero`, el video de portada con sonido. Sin él, queda la foto.
-   */
+  /** Bucle corto sin sonido sobre la foto, p. ej. "/videos/curso-ia/dia-03.mp4". Sin él, queda la foto. */
+  bucle?: string;
+  /** Solo en `IMAGES.hero`: video de presentación con sonido. Reemplaza al bucle. */
   video?: string;
 };
 
@@ -112,6 +111,8 @@ export const IMAGES: { hero: CourseImage; mentor: CourseImage } = {
   hero: {
     src: "/images/curso-ia/hero.webp",
     alt: "Profesional sonriente sosteniendo una tableta sobre fondo lavanda",
+    // Provisional: cuando esté el video grabado, agrega `video: "/videos/curso-ia/portada.mp4"`.
+    bucle: "/videos/curso-ia/portada-provisional.mp4",
   },
   mentor: {
     src: "/images/curso-ia/instructor.webp",

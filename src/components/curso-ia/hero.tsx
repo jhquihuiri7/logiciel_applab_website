@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { ArrowRight, Play } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { BRAND, HERO, IMAGES, LINKS } from "./content";
+import { HERO, IMAGES, LINKS } from "./content";
 import { sora } from "./fonts";
 import HeroMenu from "./hero-menu";
-import { BrandMark, PrimaryLink, StarIcon } from "./ui";
-import { VideoPortada } from "./video-vivo";
+import { PrimaryLink, StarIcon } from "./ui";
+import { FotoViva, VideoPortada } from "./video-vivo";
 
 const factValue = "block text-[26px] font-medium leading-none tracking-[-0.02em] text-[#1A1426]";
 const factLabel = "mt-2 flex items-center gap-1 text-[13.5px] text-[#59565F]";
@@ -27,11 +27,7 @@ export default function Hero() {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover"
         />
-        {photo.video && <VideoPortada src={photo.video} />}
-        <div className="absolute left-[30px] top-7 flex items-center gap-2.5 text-white">
-          <BrandMark tone="light" className="size-[34px] rounded-[10px]" />
-          <span className="text-[28px] font-medium leading-none tracking-[-0.02em]">{BRAND}</span>
-        </div>
+        {photo.video ? <VideoPortada src={photo.video} /> : photo.bucle && <FotoViva src={photo.bucle} />}
       </div>
 
       <div className="flex min-w-0 flex-col px-2 pb-3.5 pt-1 lg:pl-5">
