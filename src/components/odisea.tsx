@@ -310,7 +310,7 @@ export default function Odisea() {
       <header className={styles.header}>
         <a href="#inicio" className={styles.brand}>
           <Image
-            src="/images/logo.png"
+            src="/images/logo.svg"
             alt="Logiciel AppLab"
             width={38}
             height={38}
@@ -358,7 +358,7 @@ export default function Odisea() {
       <div ref={introRef} className={styles.intro}>
         <div className={styles.introInner}>
           <Image
-            src="/images/logo.png"
+            src="/images/logo.svg"
             alt="Logiciel AppLab"
             width={52}
             height={52}

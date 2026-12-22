@@ -5,10 +5,16 @@
  * Google Meet» (versión del 14 de octubre de 2026).
  */
 
+import { CIERRE_TEXTO, CLASES, PRECIO_TEXTO } from "@/lib/inscripcion/publico";
+
 export type CourseImage = {
   /** Ruta dentro de /public, p. ej. "/images/curso-ia/hero.webp". */
   src: string;
   alt: string;
+  /** Bucle corto sin sonido sobre la foto, p. ej. "/videos/curso-ia/dia-03.mp4". Sin él, queda la foto. */
+  bucle?: string;
+  /** Solo en `IMAGES.hero`: video de presentación con sonido. Reemplaza al bucle. */
+  video?: string;
 };
 
 /** Un día del programa de capacitación. */
@@ -50,7 +56,7 @@ export const COURSE = {
   practice: 70,
   prompts: 30,
   /** Precio del curso completo; déjalo en null para pedir que consulten. */
-  price: "$50" as string | null,
+  price: PRECIO_TEXTO as string | null,
   objective:
     "Elaborar, analizar y verificar productos administrativos con apoyo de la inteligencia artificial: informes, oficios, correos, actas desde audio, indicadores en hojas de cálculo y presentaciones, con un uso responsable y seguro de estas herramientas.",
 } as const;
@@ -105,6 +111,8 @@ export const IMAGES: { hero: CourseImage; mentor: CourseImage } = {
   hero: {
     src: "/images/curso-ia/hero.webp",
     alt: "Profesional sonriente sosteniendo una tableta sobre fondo lavanda",
+    // Provisional: cuando esté el video grabado, agrega `video: "/videos/curso-ia/portada.mp4"`.
+    bucle: "/videos/curso-ia/portada-provisional.mp4",
   },
   mentor: {
     src: "/images/curso-ia/instructor.webp",
@@ -143,7 +151,7 @@ export const HERO: {
   secondaryCta: "Ver programa",
   secondaryHref: LINKS.syllabus,
   facts: [
-    { value: `${COURSE.days} días`, label: "Lunes a viernes" },
+    { value: `${COURSE.days} días`, label: `Del ${CLASES.fechasCortas}` },
     { value: `${COURSE.hours} horas`, label: `${COURSE.dailyHours} horas al día` },
     { value: `${COURSE.practice} %`, label: "Práctica guiada" },
     ...(COURSE.price ? [{ value: COURSE.price, label: "Curso completo", href: LINKS.pricing }] : []),
@@ -495,6 +503,7 @@ export const CONTACT: {
     { label: "Herramientas", href: LINKS.tools },
     { label: "Inversión", href: LINKS.pricing },
     { label: "Preguntas frecuentes", href: LINKS.faq },
+    { label: "Aula de participantes", href: "/curso-ia/aula" },
   ],
   channelsTitle: "Contacto",
   channels: [
@@ -510,28 +519,19 @@ export const CONTACT: {
   ],
 };
 
-/** Formulario de inscripción: prepara un mensaje que el visitante envía por WhatsApp o correo. */
+/** Ventana de inscripción. Las reglas (precio, cierre) están en src/lib/inscripcion/publico.ts. */
 export const FORMS = {
   eyebrow: "Inscripción",
-  title: "Reserva tu cupo",
-  description: "Déjanos tus datos y te enviamos las fechas, el horario y las formas de pago de la próxima edición.",
-  subject: `Inscripción al taller de IA de ${BRAND}`,
+  title: "Inscríbete en el taller",
+  description: `El curso completo cuesta ${PRECIO_TEXTO}, IVA incluido. Las clases son del ${CLASES.fechas}, ${CLASES.horario}.`,
+  loading: "Cargando el formulario",
   greeting: `Hola, quiero inscribirme en el ${COURSE.name} de ${BRAND}.`,
-  labels: {
-    name: "Nombre y apellido",
-    email: "Correo electrónico",
-    phone: "WhatsApp (opcional)",
-    message: "Mensaje (opcional)",
-  },
-  submitWhatsapp: "Enviar por WhatsApp",
-  submitEmail: "Enviar por correo",
-  privacyNote: "Usaremos tus datos solo para responder tu solicitud.",
-  successTitle: "¡Gracias",
-  successWhatsapp: "Abrimos WhatsApp con tu mensaje listo. Solo pulsa enviar y te responderemos lo antes posible.",
-  successEmail: "Abrimos tu aplicación de correo con el mensaje listo. Solo pulsa enviar y te responderemos lo antes posible.",
-  notOpened: "¿No se abrió?",
-  retry: "Inténtalo de nuevo",
-  close: "Volver al curso",
+  whatsapp: "Escribir por WhatsApp",
+  closedTitle: "Las inscripciones ya cerraron",
+  closedText: "Escríbenos y te avisamos cuando abramos la próxima edición.",
+  closedWhatsapp: `Hola, quiero saber cuándo será la próxima edición del taller de IA de ${BRAND}.`,
+  offlineTitle: "Inscríbete por WhatsApp",
+  offlineText: "El pago en línea no está disponible en este momento. Escríbenos y te ayudamos a completar la inscripción.",
 };
 
 /** Preguntas frecuentes (ventana #preguntas-frecuentes). */
@@ -545,7 +545,7 @@ export const FAQ: { title: string; description: string; items: Faq[] } = {
     },
     {
       question: "¿Cómo son las sesiones?",
-      answer: `Son ${COURSE.days} sesiones en vivo de ${COURSE.dailyHours} horas por Google Meet, de lunes a viernes. El equipo docente comparte pantalla y tú replicas cada paso en tu navegador: 20 % explicación y demostración, 70 % ejercicios guiados y 10 % retroalimentación y evaluación.`,
+      answer: `Son ${COURSE.days} sesiones en vivo de ${COURSE.dailyHours} horas por Google Meet, del ${CLASES.fechas}, ${CLASES.horario}. El equipo docente comparte pantalla y tú replicas cada paso en tu navegador: 20 % explicación y demostración, 70 % ejercicios guiados y 10 % retroalimentación y evaluación.`,
     },
     {
       question: "¿Qué necesito para participar?",
@@ -593,7 +593,7 @@ export const FAQ: { title: string; description: string; items: Faq[] } = {
     {
       question: "¿Cómo me inscribo?",
       answer:
-        "Completa el formulario de inscripción y envíalo por WhatsApp o correo. Te respondemos con las fechas de la próxima edición, el horario y las formas de pago.",
+        `Pulsa «Inscríbete», completa tus datos y elige cómo pagar: transferencia bancaria con comprobante o tarjeta de crédito o débito. Las inscripciones cierran el ${CIERRE_TEXTO}.`,
     },
   ],
 };
@@ -617,7 +617,7 @@ export const PRICING: {
   description: `${COURSE.days} días · ${COURSE.hours} horas en vivo por Google Meet.`,
   price: COURSE.price,
   priceLabel: "Curso completo",
-  paymentNote: "Consulta las formas de pago y las opciones para equipos.",
+  paymentNote: "IVA incluido. Paga por transferencia bancaria o con tarjeta de crédito o débito.",
   priceNote: "Consulta el valor vigente, las formas de pago y las opciones para equipos.",
   includesTitle: "Incluye",
   includes: [
@@ -638,7 +638,7 @@ export const PRICING: {
 export const LEGAL: Record<"terminos" | "privacidad", LegalDoc> = {
   terminos: {
     title: "Términos y condiciones",
-    updated: "Octubre de 2026",
+    updated: "Diciembre de 2026",
     sections: [
       {
         heading: "Sobre el curso",
@@ -646,7 +646,15 @@ export const LEGAL: Record<"terminos" | "privacidad", LegalDoc> = {
       },
       {
         heading: "Inscripción",
-        body: "Tu inscripción queda confirmada cuando te la confirmamos por escrito (por correo o WhatsApp) y, cuando corresponda, se completa el pago acordado. Las fechas, el valor y las formas de pago se informan antes de confirmar.",
+        body: `Con tarjeta, tu inscripción queda confirmada cuando Payphone aprueba el pago. Con transferencia, cuando verificamos el comprobante. Las inscripciones cierran el ${CIERRE_TEXTO}.`,
+      },
+      {
+        heading: "Valor y formas de pago",
+        body: `El curso cuesta ${PRECIO_TEXTO}, con IVA incluido. Se paga por transferencia bancaria o con tarjeta de crédito o débito a través de Payphone. Un comprobante falso o repetido anula la inscripción.`,
+      },
+      {
+        heading: "Reembolsos",
+        body: "El pago del curso no es reembolsable, salvo en los casos en que la ley ecuatoriana reconozca ese derecho.",
       },
       {
         heading: "Acceso y uso del contenido",
@@ -660,19 +668,23 @@ export const LEGAL: Record<"terminos" | "privacidad", LegalDoc> = {
   },
   privacidad: {
     title: "Política de privacidad",
-    updated: "Octubre de 2026",
+    updated: "Diciembre de 2026",
     sections: [
       {
         heading: "Qué datos recogemos",
-        body: "Solo los que nos envías en los formularios: nombre, correo, número de WhatsApp (opcional) y tu mensaje. Los formularios de esta página no guardan información en nuestros servidores: preparan un mensaje que tú decides enviar por WhatsApp o por correo.",
+        body: "Tu nombre, correo y número de WhatsApp, la forma de pago y, si pagas por transferencia, el comprobante que adjuntas. No recibimos ni guardamos los datos de tu tarjeta: los escribes directamente en Payphone.",
       },
       {
         heading: "Para qué los usamos",
-        body: "Para responder tu consulta, gestionar tu inscripción y enviarte la información del curso que solicitaste.",
+        body: "Para registrar tu inscripción, verificar el pago, enviarte la información del curso y evitar cobros duplicados o fraudes. Al aceptar esta política en el formulario nos autorizas a usarlos con esos fines.",
       },
       {
-        heading: "Con quién los compartimos",
-        body: "No vendemos ni cedemos tus datos a terceros. WhatsApp y tu proveedor de correo procesan los mensajes según sus propias políticas.",
+        heading: "Dónde se guardan y quién los procesa",
+        body: "Tus datos y tu comprobante se guardan en una carpeta privada de Google Drive de Logiciel AppLab. Payphone procesa los pagos con tarjeta, Vercel aloja esta página, Cloudflare comprueba que no seas un bot y Upstash guarda códigos técnicos sin tu nombre. Algunos de estos servicios operan fuera del Ecuador. No vendemos tus datos.",
+      },
+      {
+        heading: "Cuánto tiempo los conservamos",
+        body: "Durante el curso y después solo el tiempo necesario para atender reclamos y cumplir obligaciones legales. Los códigos técnicos se borran a los 180 días.",
       },
       {
         heading: "Tus derechos",

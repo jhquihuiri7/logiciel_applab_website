@@ -49,7 +49,7 @@ const Navbar = () => {
                     className="flex items-center gap-2"
                 >
                     <Image
-                      src="https://res.cloudinary.com/logicielapplab/image/upload/v1677460943/LogicielApplab/LOGO_NUEVO_LOGICIEL_125_efllcs.png"
+                      src="/images/logo.svg"
                       width={40}
                       height={40}
                       alt="logo"
