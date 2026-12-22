@@ -117,7 +117,7 @@ export default function DiaAula({ dia, prompts, docente }: { dia: Dia; prompts: 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
       <nav aria-label="Temas del día" className="min-w-0 lg:sticky lg:top-5">
-        <ol className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+        <ol className="flex gap-2 overflow-x-auto pb-2 [scrollbar-width:thin] lg:flex-col lg:overflow-visible lg:pb-0">
           {dia.temas.map((x, i) => (
             <li key={x.titulo} className="shrink-0 lg:shrink">
               <button
