@@ -11,10 +11,12 @@ const codigo = (rol: Rol) => process.env[rol === "docente" ? "AULA_CODIGO_DOCENT
 const normal = (t: string) => t.trim().toUpperCase();
 const huella = (t: string) => createHash("sha256").update(t).digest();
 
-/** Sin códigos definidos, el aula solo se abre en desarrollo y en las vistas previas de Vercel; nunca en producción. */
-export const abierta = () =>
+/** Vista completa de docente sin código: solo en desarrollo y en las vistas previas de Vercel; nunca en producción. */
+const vistaPrevia = () =>
   !codigo("participante") && !codigo("docente") && (process.env.NODE_ENV !== "production" || process.env.VERCEL_ENV === "preview");
-export const configurada = () => Boolean(codigo("participante"));
+/** Sin `AULA_CODIGO`, cualquiera entra como participante. Al definirlo en Vercel, el aula vuelve a pedir código. */
+const accesoLibre = () => !codigo("participante");
+export const hayCodigo = (rol: Rol) => Boolean(codigo(rol));
 
 /** La firma depende del código de cada rol: al cambiarlo, los accesos anteriores dejan de servir. */
 const firma = (rol: Rol, vence: number) =>
@@ -34,7 +36,11 @@ export function galletaPara(rol: Rol) {
 }
 
 export async function rolActual(): Promise<Rol | null> {
-  if (abierta()) return "docente";
+  if (vistaPrevia()) return "docente";
+  return (await rolDeGalleta()) ?? (accesoLibre() ? "participante" : null);
+}
+
+async function rolDeGalleta(): Promise<Rol | null> {
   const [rol, vence, f] = ((await cookies()).get(GALLETA)?.value ?? "").split(".");
   if ((rol !== "docente" && rol !== "participante") || !f || !codigo(rol)) return null;
   if (!(Number(vence) > Date.now() / 1000)) return null;
