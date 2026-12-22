@@ -387,7 +387,7 @@ export default function Immersive() {
             <div className={styles.introRingA} />
             <div className={styles.introRingB} />
             <Image
-              src="/images/logo.png"
+              src="/images/logo.svg"
               alt="Logiciel AppLab"
               width={64}
               height={64}
@@ -459,7 +459,7 @@ export default function Immersive() {
             className={styles.brand}
           >
             <Image
-              src="/images/logo.png"
+              src="/images/logo.svg"
               alt="Logiciel AppLab"
               width={40}
               height={40}

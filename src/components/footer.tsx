@@ -21,7 +21,7 @@ const Footer:FunctionComponent = () => {
                 </div>
                 <div>
                   <Image
-                    src="https://res.cloudinary.com/logicielapplab/image/upload/v1677460943/LogicielApplab/LOGO_NUEVO_LOGICIEL_125_efllcs.png"
+                    src="/images/logo.svg"
                     width={64}
                     height={64}
                     className="animate-bounce h-16 mr-3"

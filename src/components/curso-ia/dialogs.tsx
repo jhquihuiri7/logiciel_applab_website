@@ -212,7 +212,7 @@ function DialogContent({ route, onClose }: { route: Route; onClose: () => void }
       return (
         <>
           <Header eyebrow={FORMS.eyebrow} title={FORMS.title} description={FORMS.description} onClose={onClose} />
-          <RequestForm onClose={onClose} />
+          <RequestForm />
         </>
       );
 

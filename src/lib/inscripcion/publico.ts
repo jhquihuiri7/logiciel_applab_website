@@ -1,0 +1,47 @@
+/**
+ * Reglas de inscripción que comparten el navegador y el servidor.
+ * Aquí no va nada secreto. El navegador las usa para ayudar a la persona;
+ * el servidor vuelve a comprobarlas todas.
+ */
+
+/** Inicio del curso y cierre de inscripciones: 5 de enero de 2027, 17:00, hora de Galápagos (UTC-6). */
+export const CIERRE_INSCRIPCIONES = "2027-01-05T17:00:00-06:00";
+export const CIERRE_TEXTO = "5 de enero de 2027, antes de las 17:00 (hora de Galápagos; 18:00 en Ecuador continental)";
+
+export const PRECIO_TEXTO = "$50";
+
+/** 4 MB: deja margen bajo el límite de 4,5 MB por solicitud de Vercel. */
+export const MAX_COMPROBANTE = 4 * 1024 * 1024;
+export const TIPOS_COMPROBANTE = "image/jpeg,image/png,application/pdf";
+
+export const inscripcionesAbiertas = (ahora = Date.now()) => ahora < Date.parse(CIERRE_INSCRIPCIONES);
+
+export type Datos = { nombre: string; correo: string; whatsapp: string };
+export type Errores = Partial<Record<keyof Datos | "acepta" | "comprobante", string>>;
+
+const limpio = (v: unknown) => (typeof v === "string" ? v.normalize("NFC").trim().replace(/\s+/g, " ") : "");
+
+/** Normaliza y valida. Devuelve los datos limpios o los errores por campo. */
+export function validarDatos(entrada: Record<string, unknown>): { datos: Datos; errores: Errores } {
+  const nombre = limpio(entrada.nombre);
+  const correo = limpio(entrada.correo).toLowerCase();
+  const whatsapp = limpio(entrada.whatsapp).replace(/[\s()+.-]/g, "").replace(/^0(9\d{8})$/, "593$1");
+  const errores: Errores = {};
+  if (nombre.length < 5 || nombre.length > 100 || !/^\p{L}[\p{L}\p{M} .'’-]*$/u.test(nombre) || !nombre.includes(" "))
+    errores.nombre = "Escribe tu nombre y apellido, solo con letras.";
+  if (correo.length > 120 || !/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/.test(correo) || /^[+%-]/.test(correo))
+    errores.correo = "Revisa tu correo electrónico.";
+  if (!/^[1-9]\d{8,14}$/.test(whatsapp)) errores.whatsapp = "Escribe un número de WhatsApp válido, por ejemplo 0991234567.";
+  if (entrada.acepta !== true && entrada.acepta !== "true") errores.acepta = "Debes aceptar los términos y la política de privacidad.";
+  return { datos: { nombre, correo, whatsapp }, errores };
+}
+
+export type EstadoPublico =
+  | "verificado"
+  | "sin_verificar"
+  | "pago_en_proceso"
+  | "cancelado"
+  | "por_revisar";
+
+export type CuentaBancaria = { banco: string; tipo: string; numero: string; titular: string; identificacion: string };
+export type Opciones = { abiertas: boolean; tarjeta: boolean; transferencia: CuentaBancaria | null; turnstile: string | null };

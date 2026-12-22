@@ -459,15 +459,13 @@
 .brandLogo {
   width: 40px;
   height: 40px;
-  border-radius: 50%;
   display: block;
-  box-shadow: 0 0 22px -4px var(--glow);
+  filter: drop-shadow(0 0 8px var(--glow));
 }
 
 .introLogo {
   width: 64px;
   height: 64px;
-  border-radius: 50%;
   display: block;
   filter: drop-shadow(0 0 12px var(--glow));
 }

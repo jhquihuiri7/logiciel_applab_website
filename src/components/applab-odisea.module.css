@@ -87,9 +87,8 @@
 .brandLogo {
   width: 38px;
   height: 38px;
-  border-radius: 50%;
   display: block;
-  box-shadow: 0 0 22px -4px var(--glow);
+  filter: drop-shadow(0 0 8px var(--glow));
 }
 
 .brandText {
@@ -266,7 +265,6 @@
 .introLogo {
   width: 52px;
   height: 52px;
-  border-radius: 50%;
   display: block;
   filter: drop-shadow(0 0 14px var(--glow));
 }
