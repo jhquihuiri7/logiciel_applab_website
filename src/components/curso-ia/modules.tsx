@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { contentsLabel, MODULES, syllabusHref } from "./content";
 import { sora } from "./fonts";
 import { PrimaryLink } from "./ui";
+import FotoProfunda from "./foto-profunda";
 import { FotoViva } from "./video-vivo";
 
 /** Programa de capacitación: una tarjeta por día. */
@@ -36,15 +36,13 @@ export default function Modules() {
       </p>
 
       <div className="mt-11 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        {MODULES.items.map((item) => (
+        {MODULES.items.map((item, i) => (
           <article key={item.slug} className="flex flex-col rounded-2xl bg-white px-[7px] pb-4 pt-[7px]">
             <div className="relative aspect-[1.38] overflow-hidden rounded-[11px]">
-              <Image
-                src={item.image.src}
-                alt={item.image.alt}
-                fill
-                sizes="(min-width: 1280px) 240px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="object-cover"
+              <FotoProfunda
+                image={item.image}
+                orden={i}
+                sizes="(min-width: 1280px) 280px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
               />
               {item.image.bucle && <FotoViva src={item.image.bucle} />}
               <span className="absolute left-2.5 top-2.5 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#1A1426]">
