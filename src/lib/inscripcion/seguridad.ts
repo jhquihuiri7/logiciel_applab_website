@@ -1,9 +1,9 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { enProduccion, exigir, sitio } from "./config";
+import { enProduccion, secretoFirmas, sitio } from "./config";
 import { pedir } from "./red";
 
-const hmac = (uso: string, texto: string) => createHmac("sha256", exigir("INSCRIPCION_SECRETO")).update(`${uso}:${texto}`).digest();
+const hmac = (uso: string, texto: string) => createHmac("sha256", secretoFirmas()).update(`${uso}:${texto}`).digest();
 
 const LETRAS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const FORMATO_ID = /^IA[A-HJ-NP-Z2-9]{12}$/;

@@ -3,7 +3,7 @@ import { borrarInscripcion, conCandado, guardarInscripcion, leerInscripcion, lig
 import { revisarComprobante } from "@/lib/inscripcion/comprobante";
 import { cuentaBancaria } from "@/lib/inscripcion/config";
 import { fallo, inscripcionVigente, portero, respuestaDe, sincronizar } from "@/lib/inscripcion/flujo";
-import { agregarFila, subirComprobante } from "@/lib/inscripcion/google";
+import { agregar } from "@/lib/inscripcion/base";
 import { validarDatos } from "@/lib/inscripcion/publico";
 import { registrar } from "@/lib/inscripcion/red";
 import { codigoDeIntento, esHumano, esIntento, huella, ipDe } from "@/lib/inscripcion/seguridad";
@@ -50,8 +50,7 @@ export async function POST(req: Request) {
           return fallo(texto, 422, { errores: { comprobante: texto }, verificar: true });
         }
         const repetido = await marcarArchivo(huella("archivo", archivo.original.toString("base64")), codigo);
-        const enlace = await subirComprobante(codigo, archivo);
-        await agregarFila(codigo, datos, "Transferencia", "sin_verificar", enlace, repetido ? `Comprobante igual al de ${repetido}` : "");
+        await agregar(codigo, datos, "transferencia", "sin_verificar", archivo, repetido ? `Comprobante igual al de ${repetido}` : "");
         const lista: Inscripcion = { ...nueva, estado: "sin_verificar" };
         await guardarInscripcion(lista);
         await ligarCorreo(correo, codigo);

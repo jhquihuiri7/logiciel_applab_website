@@ -1,8 +1,20 @@
-/** Pruebas de la inscripción con servicios simulados. Uso: npm run build && npm run probar:inscripcion */
+/**
+ * Pruebas de la inscripción con servicios simulados y un PostgreSQL local vacío.
+ * Uso: npm run build && PRUEBA_BASE=postgres://usuario@localhost:5432/prueba npm run probar:inscripcion
+ * Borra las tablas de esa base: por eso solo acepta localhost.
+ */
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import pg from "pg";
 import sharp from "sharp";
+
+const BASE = process.env.PRUEBA_BASE;
+if (!BASE || !["localhost", "127.0.0.1"].includes(new URL(BASE).hostname)) throw new Error("Define PRUEBA_BASE con un PostgreSQL local de pruebas.");
+const base = new pg.Pool({ connectionString: BASE });
+const sql = async (t, v = []) => (await base.query(t, v)).rows;
+await sql("drop table if exists comprobantes, inscripciones");
+await sql("drop function if exists fallar");
 
 const WEB = "http://localhost:3123";
 const env = {
@@ -11,7 +23,7 @@ const env = {
   PRUEBA_PUERTO: "4123",
   SITIO_URL: WEB, INSCRIPCION_SECRETO: "solo-pruebas", CRON_SECRET: "cron-pruebas",
   KV_REST_API_URL: "https://redis.prueba", KV_REST_API_TOKEN: "x",
-  GOOGLE_CLIENT_ID: "x", GOOGLE_CLIENT_SECRET: "x", GOOGLE_REFRESH_TOKEN: "x", GOOGLE_HOJA_ID: "hoja", GOOGLE_CARPETA_COMPROBANTES_ID: "carpeta",
+  DATABASE_URL: BASE, PANEL_CLAVE: "panel-de-pruebas",
   TURNSTILE_SITE_KEY: "x", TURNSTILE_SECRET_KEY: "x", PAYPHONE_TOKEN: "x", PAYPHONE_STORE_ID: "x",
   AULA_CODIGO: "ALUMNO-PRUEBA", AULA_CODIGO_DOCENTE: "DOCENTE-PRUEBA",
   BANCO_NOMBRE: "Banco de Prueba", BANCO_TIPO_CUENTA: "ahorros", BANCO_NUMERO_CUENTA: "0000000000", BANCO_TITULAR: "Titular de Prueba", BANCO_IDENTIFICACION: "0000000000",
@@ -48,22 +60,26 @@ const enviar = async (metodo, p, { archivo = foto, nombre = "c.png", cab = {} } 
 };
 const volver = (id, tx) => fetch(`${WEB}/api/pagos/payphone/retorno?id=${tx}&clientTransactionId=${id}`, { redirect: "manual" });
 const avisar = async (b) => (await fetch(`${WEB}/api/pagos/payphone/NotificacionPago`, { method: "POST", body: JSON.stringify(b) })).json();
-const fila = async (id) => (await sim()).hoja.find((f) => f[0] === id);
-const contar = async (correo) => (await sim()).hoja.filter((f) => f[3] === correo).length;
+const fila = async (id) => (await sql("select * from inscripciones where id = $1", [id]))[0];
+const contar = async (correo) => (await sql("select 1 from inscripciones where correo = $1", [correo])).length;
+const comprobantes = async () => (await sql("select 1 from comprobantes").catch(() => [])).length;
+/** Hace fallar la base al insertar o al actualizar, como si Neon no respondiera. */
+const romper = (evento) => sql(`create or replace function fallar() returns trigger language plpgsql as $f$ begin raise exception 'base caída'; end $f$; create trigger falla before ${evento} on inscripciones for each statement execute function fallar()`);
+const arreglar = () => sql("drop trigger if exists falla on inscripciones");
 
 const casos = [];
 const caso = (t, f) => casos.push([t, f]);
 
 caso("20 envíos simultáneos de la misma transferencia crean una sola fila y un solo archivo", async () => {
-  const p = persona(), antes = (await sim()).archivos.length;
+  const p = persona(), antes = await comprobantes();
   await sim({ limpiarLimites: true });
   const rs = await Promise.all(Array.from({ length: 20 }, () => enviar("transferencia", p)));
   assert.ok(rs.filter((r) => r.ok).length >= 1);
   assert.ok(rs.every((r) => r.ok || r.procesando));
   assert.equal(await contar(p.correo), 1);
-  assert.equal((await sim()).archivos.length, antes + 1);
+  assert.equal(await comprobantes(), antes + 1);
   const f = await fila(rs.find((r) => r.ok).id);
-  assert.equal(f[7], "Sin verificar");
+  assert.equal(f.estado, "sin_verificar");
 });
 caso("doble clic con tarjeta: un solo cobro preparado y el mismo enlace al repetir", async () => {
   const p = persona(), antes = (await sim()).prepares;
@@ -88,7 +104,7 @@ caso("pago aprobado queda Verificado; confirmarlo muchas veces no lo repite", as
   assert.equal(rs[0].status, 303);
   assert.equal((await sim()).confirms, antes + 1);
   const f = await fila(id);
-  assert.deepEqual([f[7], f[9], f[10]], ["Verificado", String(tx), "W1"]);
+  assert.deepEqual([f.estado, f.transaccion, f.autorizacion], ["verificado", String(tx), "W1"]);
   assert.equal((await avisar({ ClientTransactionId: id, TransactionId: tx })).ErrorCode, "333");
   const otra = await enviar("tarjeta", { ...p, intento: randomUUID(), turnstile: `humano-${randomUUID()}` });
   assert.equal(otra.status, 409);
@@ -97,22 +113,22 @@ caso("regreso o aviso falsos no verifican nada", async () => {
   const { id } = await enviar("tarjeta", persona());
   await volver(id, 123456);
   await avisar({ ClientTransactionId: id, TransactionId: 123456, StatusCode: 3, TransactionStatus: "Approved" });
-  assert.equal((await fila(id))[7], "Pago en proceso");
+  assert.equal((await fila(id)).estado, "pago_en_proceso");
   const { id: tx } = await sim({ pagar: id });
   await volver(id, tx);
-  assert.equal((await fila(id))[7], "Verificado", "un id falso previo no bloquea el pago real");
+  assert.equal((await fila(id)).estado, "verificado", "un id falso previo no bloquea el pago real");
 });
 caso("el pago de otra persona no sirve para la mía", async () => {
   const a = await enviar("tarjeta", persona()), b = await enviar("tarjeta", persona());
   const { id: tx } = await sim({ pagar: a.id });
   await volver(b.id, tx);
-  assert.equal((await fila(b.id))[7], "Pago en proceso");
+  assert.equal((await fila(b.id)).estado, "pago_en_proceso");
 });
 caso("monto o moneda distintos quedan Por revisar", async () => {
   for (const con of [{ amount: 100 }, { currency: "COP" }]) {
     const { id } = await enviar("tarjeta", persona());
     await volver(id, (await sim({ pagar: id, con })).id);
-    assert.equal((await fila(id))[7], "Por revisar");
+    assert.equal((await fila(id)).estado, "por_revisar");
   }
 });
 caso("precio enviado desde el navegador se ignora", async () => {
@@ -123,21 +139,21 @@ caso("cancelar permite reintentar; una llave falsa no cancela", async () => {
   await sim({ limpiarLimites: true });
   const p = persona(), { id } = await enviar("tarjeta", p), url = (await sim()).ultimo.cancellationUrl;
   await fetch(url.replace(/t=.*/, "t=falsa"), { redirect: "manual" });
-  assert.equal((await fila(id))[7], "Pago en proceso");
+  assert.equal((await fila(id)).estado, "pago_en_proceso");
   await fetch(url, { redirect: "manual" });
-  assert.equal((await fila(id))[7], "Cancelado");
+  assert.equal((await fila(id)).estado, "cancelado");
   assert.equal((await enviar("tarjeta", p)).nuevoIntento, true);
   assert.equal((await enviar("tarjeta", { ...p, intento: randomUUID(), turnstile: `humano-${randomUUID()}` })).ok, true);
 });
-caso("Google falla después del pago: se guarda y se completa luego", async () => {
+caso("la base falla después del pago: se guarda y se completa luego", async () => {
   const { id } = await enviar("tarjeta", persona()), { id: tx } = await sim({ pagar: id, });
-  await sim({ falla: { actualizar: true } });
+  await romper("update");
   await volver(id, tx);
-  assert.equal((await fila(id))[7], "Pago en proceso");
-  await sim({ falla: {} });
+  assert.equal((await fila(id)).estado, "pago_en_proceso");
+  await arreglar();
   assert.equal((await fetch(`${WEB}/api/tareas/sincronizar`)).status, 401);
   await fetch(`${WEB}/api/tareas/sincronizar`, { headers: { authorization: "Bearer cron-pruebas" } });
-  assert.equal((await fila(id))[7], "Verificado");
+  assert.equal((await fila(id)).estado, "verificado");
 });
 caso("Payphone no responde al volver: se resuelve al consultar el estado", async () => {
   const { id } = await enviar("tarjeta", persona()), { id: tx } = await sim({ pagar: id });
@@ -147,16 +163,16 @@ caso("Payphone no responde al volver: se resuelve al consultar el estado", async
   const e = await fetch(WEB + "/api/inscripcion/estado" + new URL(r.headers.get("location")).search);
   assert.equal((await e.json()).estado, "verificado");
 });
-caso("Google caído antes de pagar: no se abre ningún cobro", async () => {
-  await sim({ falla: { google: true }, limpiarLimites: true });
+caso("base caída antes de pagar: no se abre ningún cobro", async () => {
+  await romper("insert");
   const antes = (await sim()).prepares, p = persona();
   assert.equal((await enviar("tarjeta", p)).status, 503);
   assert.equal((await enviar("transferencia", { ...p, correo: `z${p.correo}`, turnstile: `humano-${randomUUID()}` })).status, 503);
-  await sim({ falla: {} });
+  await arreglar();
   assert.equal((await sim()).prepares, antes);
 });
 caso("conexión cortada justo después de guardar: reintentar no duplica", async () => {
-  await sim({ falla: { cortarAppend: true } });
+  await sim({ falla: { cortarGuardado: true } });
   const p = persona();
   assert.equal((await enviar("transferencia", p, { archivo: await nuevaFoto() })).status, 503);
   assert.equal((await enviar("transferencia", { ...p, turnstile: `humano-${randomUUID()}` }, { archivo: await nuevaFoto() })).ok, true);
@@ -169,12 +185,63 @@ caso("Redis caído: se rechaza en vez de arriesgar duplicados", async () => {
   await sim({ falla: {} });
   assert.equal(await contar(p.correo), 0);
 });
-caso("respeta el estado que cambias a mano", async () => {
-  const { id } = await enviar("tarjeta", persona()), { id: tx } = await sim({ pagar: id, con: { statusCode: 2 } });
-  await sim({ celda: [id, 7, "Verificado"] });
-  await sim({ celda: [id, 12, "Mi nota"] });
+const panel = async (clave = "panel-de-pruebas", origen = WEB) => {
+  const r = await fetch(`${WEB}/api/panel/entrar`, { method: "POST", headers: { origin: origen }, body: JSON.stringify({ clave }) });
+  return { status: r.status, cookie: (r.headers.get("set-cookie") ?? "").split(";")[0], completa: r.headers.get("set-cookie") ?? "" };
+};
+const mandar = async (cookie, cambio, origen = WEB) => (await fetch(`${WEB}/api/panel/inscrito`, { method: "POST", headers: { origin: origen, cookie }, body: JSON.stringify(cambio) })).status;
+const ver = (ruta, cookie = "") => fetch(WEB + ruta, { headers: { cookie }, redirect: "manual" });
+caso("panel: sin contraseña no se ve ni se cambia nada", async () => {
+  const p = persona(), { id } = await enviar("transferencia", p, { archivo: await nuevaFoto() });
+  for (const c of ["", "panel=9999999999.falsa", "panel=9999999999"]) {
+    assert.equal((await ver("/api/panel/excel", c)).status, 401);
+    assert.equal((await ver(`/api/panel/comprobante/${id}`, c)).status, 401);
+    assert.equal(await mandar(c, { id, estado: "verificado" }), 401);
+    assert.ok(!(await (await ver("/curso-ia/inscritos", c)).text()).includes(p.correo));
+  }
+  assert.equal((await panel("otra-clave-larga")).status, 401);
+  assert.equal((await panel(undefined, "https://malo.com")).status, 403);
+  assert.equal((await fila(id)).estado, "sin_verificar");
+});
+caso("panel: ver, verificar, anotar, cancelar y descargar", async () => {
+  const p = persona({ nombre: "Rosa Panel" }), { id, resultado } = await enviar("transferencia", p, { archivo: await nuevaFoto() });
+  const { cookie, completa } = await panel();
+  assert.match(completa, /HttpOnly/i);
+  assert.match(completa, /SameSite=strict/i);
+  assert.ok((await (await ver("/curso-ia/inscritos", cookie)).text()).includes(p.correo));
+  const c = await ver(`/api/panel/comprobante/${id}`, cookie);
+  assert.equal(c.headers.get("content-type"), "image/jpeg");
+  assert.equal((await sharp(Buffer.from(await c.arrayBuffer())).metadata()).format, "jpeg");
+  assert.equal(await mandar(cookie, { id, estado: "verificado" }, "https://malo.com"), 403);
+  assert.equal(await mandar(cookie, { id, estado: "verificado" }), 200);
+  const f = await fila(id);
+  assert.ok(f.estado === "verificado" && f.verificada);
+  const q = new URL(resultado, WEB).search;
+  assert.equal((await (await ver(`/api/inscripcion/estado${q}`)).json()).estado, "verificado", "la persona ve el cambio");
+  assert.equal(await mandar(cookie, { id, nota: "'; drop table inscripciones; --" }), 200);
+  assert.equal((await fila(id)).nota, "'; drop table inscripciones; --");
+  assert.equal(await mandar(cookie, { id, estado: "inventado" }), 400);
+  assert.equal(await mandar(cookie, { id: "IAAAAAAAAAAAAA", nota: "x" }), 404);
+  const x = await ver("/api/panel/excel", cookie);
+  assert.equal(Buffer.from(await x.arrayBuffer()).subarray(0, 2).toString(), "PK");
+  assert.equal(await mandar(cookie, { id, estado: "cancelado" }), 200);
+  assert.equal((await enviar("transferencia", { ...p, intento: randomUUID(), turnstile: `humano-${randomUUID()}` }, { archivo: await nuevaFoto() })).ok, true, "al cancelar, el correo queda libre");
+});
+caso("panel: un pago en proceso no se cambia y lo decidido a mano se respeta", async () => {
+  const { cookie } = await panel(), { id } = await enviar("tarjeta", persona());
+  assert.equal(await mandar(cookie, { id, estado: "verificado" }), 409);
+  const { id: tx } = await sim({ pagar: id, con: { amount: 100 } });
   await volver(id, tx);
-  assert.equal((await fila(id))[7], "Verificado");
+  assert.equal((await fila(id)).estado, "por_revisar");
+  await mandar(cookie, { id, estado: "cancelado" });
+  await volver(id, tx);
+  await avisar({ ClientTransactionId: id, TransactionId: tx, StatusCode: 3 });
+  assert.equal((await fila(id)).estado, "cancelado");
+});
+caso("panel: probar contraseñas se frena", async () => {
+  const rs = [];
+  for (let i = 0; i < 10; i++) rs.push((await panel(`intento-numero-${i}`)).status);
+  assert.deepEqual([rs[7], rs[8]], [401, 429]);
 });
 caso("archivos disfrazados, con código o vacíos se rechazan", async () => {
   await sim({ limpiarLimites: true });
@@ -192,7 +259,7 @@ caso("un archivo de más de 4 MB se rechaza", async () => {
 caso("el mismo comprobante en otra inscripción queda anotado", async () => {
   const archivo = await sharp({ create: { width: 777, height: 600, channels: 3, background: "#fed" } }).png().toBuffer();
   const a = await enviar("transferencia", persona(), { archivo }), b = await enviar("transferencia", persona(), { archivo });
-  assert.match((await fila(b.id))[12], new RegExp(a.id));
+  assert.match((await fila(b.id)).aviso, new RegExp(a.id));
 });
 caso("fórmulas y datos inválidos se rechazan", async () => {
   await sim({ limpiarLimites: true });
@@ -224,7 +291,7 @@ caso("un pago abandonado se cierra solo", async () => {
   const { id } = await enviar("tarjeta", persona());
   await sim({ desfase: 40 * 60_000 });
   await fetch(`${WEB}/api/tareas/sincronizar`, { headers: { authorization: "Bearer cron-pruebas" } });
-  assert.equal((await fila(id))[7], "Cancelado");
+  assert.equal((await fila(id)).estado, "cancelado");
   await sim({ desfase: 0 });
 });
 caso("4 de enero: abierto a las 16:59 y cerrado a las 17:00 de Galápagos", async () => {
@@ -238,7 +305,7 @@ caso("4 de enero: abierto a las 16:59 y cerrado a las 17:00 de Galápagos", asyn
   assert.equal((await enviar("tarjeta", persona())).status, 410);
   assert.equal((await (await fetch(WEB + "/api/inscripcion/opciones")).json()).transferencia, null);
   await volver(ultimo.id, tx);
-  assert.equal((await fila(ultimo.id))[7], "Verificado", "un pago iniciado a tiempo se respeta");
+  assert.equal((await fila(ultimo.id)).estado, "verificado", "un pago iniciado a tiempo se respeta");
   await sim({ desfase: 0 });
 });
 const aula = async (codigo, origen = WEB) => {
@@ -292,9 +359,11 @@ for (const [t, f] of casos) {
   } catch (e) {
     mal++;
     console.log(`  MAL   ${t}\n        ${String(e.message).split("\n").slice(0, 6).join("\n        ")}`);
+    await arreglar().catch(() => undefined);
     await sim({ falla: {}, desfase: 0, limpiarLimites: true });
   }
 }
 console.log(`\n${casos.length - mal} de ${casos.length} pruebas pasaron.`);
 web.kill();
+await base.end();
 process.exit(mal ? 1 : 0);

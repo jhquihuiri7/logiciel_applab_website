@@ -4,7 +4,7 @@ import {
   listarPendientes, quitarPendiente, type Inscripcion,
 } from "./almacen";
 import { MONTO } from "./config";
-import { actualizarFila } from "./google";
+import { actualizar, cambiarAMano } from "./base";
 import { confirmarPago } from "./payphone";
 import { inscripcionesAbiertas, type EstadoPublico } from "./publico";
 import { registrar } from "./red";
@@ -48,14 +48,14 @@ export function respuestaDe(i: Inscripcion) {
   return json({ ok: true, id: i.id, estado: i.estado, resultado: `/curso-ia/inscripcion?ref=${i.id}&t=${llave(i.id)}` });
 }
 
-/** Lleva a la hoja lo que ya se decidió. Si Google falla, queda pendiente y se reintenta después. */
+/** Lleva a la base lo que ya se decidió. Si falla, queda pendiente y se reintenta después. */
 async function reflejar(i: Inscripcion) {
   if (i.estado === "creando") return;
   try {
-    await actualizarFila(i.id, i.estado, i);
+    await actualizar(i.id, i.estado, i);
     await quitarPendiente(i.id);
   } catch (e) {
-    registrar("hoja_pendiente", i.id, e);
+    registrar("base_pendiente", i.id, e);
   }
 }
 
@@ -66,14 +66,14 @@ async function reflejar(i: Inscripcion) {
 export async function resolverPago(id: string, transaccion?: number): Promise<EstadoPublico | null> {
   const actual = await leerInscripcion(id);
   if (!actual || actual.metodo !== "tarjeta" || actual.estado === "creando") return null;
-  if (actual.estado === "verificado" || actual.estado === "por_revisar") return actual.estado;
+  if (actual.manual || actual.estado === "verificado" || actual.estado === "por_revisar") return actual.estado;
   const tx = transaccion ?? actual.transaccion;
   if (!tx) return actual.estado;
 
   const final = await conCandado(`pago:${id}`, 45, async () => {
     const i = await leerInscripcion(id);
     if (!i || i.estado === "creando") return null;
-    if (i.estado === "verificado" || i.estado === "por_revisar") return i;
+    if (i.manual || i.estado === "verificado" || i.estado === "por_revisar") return i;
     const c = await confirmarPago(tx, id);
     if (c === "no_existe") return i;
     if (c === "sin_respuesta") {
@@ -120,7 +120,20 @@ export async function cancelarPago(id: string, nota = "La persona canceló el pa
   });
 }
 
-/** Cierra pagos abandonados y escribe en la hoja lo que quedó pendiente. */
+/** Cambio hecho por ti en el panel de inscritos. Vale por encima de lo automático. */
+export async function decidirAMano(id: string, estado: "verificado" | "sin_verificar" | "cancelado") {
+  return conCandado(`pago:${id}`, 45, async () => {
+    const i = await leerInscripcion(id);
+    if (i?.estado === "creando" || i?.estado === "pago_en_proceso") return false;
+    if (!(await cambiarAMano(id, estado))) return false;
+    // Así el correo queda libre si cancelas y la persona ve el estado nuevo.
+    if (i) await guardarInscripcion({ ...i, estado, manual: true });
+    await quitarPendiente(id);
+    return true;
+  });
+}
+
+/** Cierra pagos abandonados y escribe en la base lo que quedó pendiente. */
 export async function sincronizar() {
   let revisadas = 0;
   for (const id of (await listarPendientes()).slice(0, 40)) {

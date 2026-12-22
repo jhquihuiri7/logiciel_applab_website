@@ -686,7 +686,7 @@ export const LEGAL: Record<"terminos" | "privacidad", LegalDoc> = {
       },
       {
         heading: "Dónde se guardan y quién los procesa",
-        body: "Tus datos y tu comprobante se guardan en una carpeta privada de Google Drive de Logiciel AppLab. Payphone procesa los pagos con tarjeta, Vercel aloja esta página, Cloudflare comprueba que no seas un bot y Upstash guarda códigos técnicos sin tu nombre. Algunos de estos servicios operan fuera del Ecuador. No vendemos tus datos.",
+        body: "Tus datos y tu comprobante se guardan en una base de datos privada de Logiciel AppLab, alojada en Neon. Payphone procesa los pagos con tarjeta, Vercel aloja esta página, Cloudflare comprueba que no seas un bot y Upstash guarda códigos técnicos sin tu nombre. Algunos de estos servicios operan fuera del Ecuador. No vendemos tus datos.",
       },
       {
         heading: "Cuánto tiempo los conservamos",
