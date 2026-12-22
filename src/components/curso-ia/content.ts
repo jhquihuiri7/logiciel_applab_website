@@ -11,6 +11,11 @@ export type CourseImage = {
   /** Ruta dentro de /public, p. ej. "/images/curso-ia/hero.webp". */
   src: string;
   alt: string;
+  /**
+   * Video opcional sobre la foto, p. ej. "/videos/curso-ia/dia-03.mp4". En las tarjetas es un
+   * bucle corto sin sonido; en `IMAGES.hero`, el video de portada con sonido. Sin él, queda la foto.
+   */
+  video?: string;
 };
 
 /** Un día del programa de capacitación. */

@@ -39,3 +39,10 @@ Mientras falte algo, el sitio no falla: oculta la forma de pago incompleta o, si
 
 `npm run build && npm run probar:inscripcion` ejecuta las pruebas con servicios simulados: no cobra ni escribe en tu Drive.
 Para ver el recorrido: `node tests/inscripcion/probar.mjs --servir`.
+
+## Videos de la página
+
+Guárdalos en `public/videos/curso-ia/` como MP4 (H.264 + AAC) y agrega `video: "/videos/curso-ia/archivo.mp4"` a la imagen en `src/components/curso-ia/content.ts`.
+
+- **Portada** (`IMAGES.hero`): vertical 4:5, con sonido. Conviene que pese menos de 15 MB.
+- **Días** (`MODULES.items`): proporción de la foto, sin sonido, 3 a 5 segundos y con el mismo cuadro al inicio y al final. Conviene que pesen menos de 1 MB.

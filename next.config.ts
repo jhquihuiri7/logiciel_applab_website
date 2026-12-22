@@ -8,6 +8,7 @@ const csp = [
   `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${desarrollo ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://res.cloudinary.com",
+  "media-src 'self' https://res.cloudinary.com",
   "font-src 'self' data:",
   `connect-src 'self'${desarrollo ? " ws:" : ""}`,
   "worker-src 'self' blob:",
