@@ -112,11 +112,11 @@ function Tarjeta({ f }: { f: Fila }) {
           {f.comprobante && <a href={`/api/panel/comprobante/${f.id}`} target="_blank" rel="noopener noreferrer" className={boton}><FileText aria-hidden="true" className="size-4" /> Ver comprobante</a>}
           {f.estado !== "pago_en_proceso" && f.estado !== "verificado" && <button type="button" disabled={pendiente} onClick={() => guardar({ estado: "verificado" })} className={cn(boton, fuerte)}>Marcar verificado</button>}
           {f.estado === "verificado" && <button type="button" disabled={pendiente} onClick={() => guardar({ estado: "sin_verificar" })} className={boton}>Quitar verificación</button>}
-          {f.estado !== "pago_en_proceso" && f.estado !== "cancelado" && !confirmar && <button type="button" disabled={pendiente} onClick={() => setConfirmar(true)} className={boton}>Cancelar inscripción</button>}
+          {f.estado !== "cancelado" && !confirmar && <button type="button" disabled={pendiente} onClick={() => setConfirmar(true)} className={boton}>Cancelar inscripción</button>}
         </div>
         {confirmar && (
           <div role="alert" className="mt-3 flex flex-wrap items-center gap-2 text-[15px]">
-            <span className="mr-1">¿Cancelar esta inscripción? No devuelve el dinero.</span>
+            <span className="mr-1">{f.estado === "pago_en_proceso" ? "¿Cancelar este intento de pago? El correo queda libre para inscribirse otra vez." : "¿Cancelar esta inscripción? No devuelve el dinero."}</span>
             <button type="button" onClick={() => guardar({ estado: "cancelado" })} className={cn(boton, "border-[#B01F26] text-[#B01F26] hover:text-[#B01F26]")}>Sí, cancelar</button>
             <button type="button" onClick={() => setConfirmar(false)} className={boton}>No</button>
           </div>

@@ -238,6 +238,15 @@ caso("panel: un pago en proceso no se cambia y lo decidido a mano se respeta", a
   await avisar({ ClientTransactionId: id, TransactionId: tx, StatusCode: 3 });
   assert.equal((await fila(id)).estado, "cancelado");
 });
+caso("panel: cancelar un pago en proceso libera el correo y no pierde un cobro tardío", async () => {
+  await sim({ limpiarLimites: true });
+  const { cookie } = await panel(), p = persona(), { id } = await enviar("tarjeta", p);
+  assert.equal(await mandar(cookie, { id, estado: "cancelado" }), 200);
+  assert.equal((await fila(id)).estado, "cancelado");
+  assert.equal((await enviar("tarjeta", { ...p, intento: randomUUID(), turnstile: `humano-${randomUUID()}` })).ok, true);
+  await volver(id, (await sim({ pagar: id })).id);
+  assert.equal((await fila(id)).estado, "verificado");
+});
 caso("panel: probar contraseñas se frena", async () => {
   const rs = [];
   for (let i = 0; i < 10; i++) rs.push((await panel(`intento-numero-${i}`)).status);
