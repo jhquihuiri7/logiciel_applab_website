@@ -24,7 +24,7 @@ Mientras falte algo, el sitio no falla: oculta la forma de pago incompleta o, si
 - **Sin verificar** (amarillo): abre el comprobante, revisa la cuenta y pulsa «Marcar verificado».
 - **Por revisar** (rojo): compara con Payphone Business antes de decidir.
 - **Pago en proceso** (gris): la persona está pagando. Si abandona, pasa a «Cancelado».
-- «Cancelar inscripción» libera el correo para inscribirse otra vez. No devuelve dinero.
+- «Cancelar inscripción» libera el correo para inscribirse otra vez. No devuelve dinero. También sirve con un pago en proceso; si Payphone confirma ese cobro después, la inscripción pasa sola a «Verificado».
 - «Descargar Excel» baja la lista completa. Contiene datos personales: guárdala en un lugar privado.
 - Antes de vender, borra los pagos de prueba desde el editor SQL de Neon.
 

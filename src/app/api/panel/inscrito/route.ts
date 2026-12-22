@@ -1,5 +1,5 @@
 import { anotar } from "@/lib/inscripcion/base";
-import { decidirAMano, fallo, json } from "@/lib/inscripcion/flujo";
+import { cerrarPago, decidirAMano, fallo, json } from "@/lib/inscripcion/flujo";
 import { haySesion, propio } from "@/lib/inscripcion/panel";
 import { registrar } from "@/lib/inscripcion/red";
 import { FORMATO_ID } from "@/lib/inscripcion/seguridad";
@@ -19,7 +19,11 @@ export async function POST(req: Request) {
     }
     const estado = ESTADOS.find((e) => e === v.estado);
     if (!estado) return fallo("Solicitud no válida.", 400);
-    if (!(await decidirAMano(v.id, estado))) return fallo("Este pago está en proceso. Espera a que termine y vuelve a intentarlo.", 409);
+    if (await decidirAMano(v.id, estado)) return json({ ok: true });
+    if (estado !== "cancelado") return fallo("Este pago está en proceso. Espera a que termine y vuelve a intentarlo.", 409);
+    const cierre = await cerrarPago(v.id);
+    if (cierre === "pagado") return fallo("Payphone ya confirmó este pago. Pulsa Actualizar para verlo.", 409);
+    if (cierre === "sin_respuesta") return fallo("Payphone todavía no responde por este pago. Inténtalo en unos minutos.", 409);
     return json({ ok: true });
   } catch (e) {
     registrar("panel", v.id, e);

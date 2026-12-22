@@ -120,6 +120,19 @@ export async function cancelarPago(id: string, nota = "La persona canceló el pa
   });
 }
 
+/**
+ * Cierra desde el panel un pago que se quedó a medias y libera el correo.
+ * No es una decisión definitiva: si Payphone confirma ese cobro después,
+ * resolverPago lo pasa a verificado y el dinero no queda sin registro.
+ */
+export async function cerrarPago(id: string): Promise<"cerrado" | "pagado" | "sin_respuesta"> {
+  await resolverPago(id);
+  await cancelarPago(id, "Pago sin terminar, cerrado desde el panel");
+  const estado = (await leerInscripcion(id))?.estado;
+  if (estado === "cancelado") return "cerrado";
+  return estado === "verificado" || estado === "por_revisar" ? "pagado" : "sin_respuesta";
+}
+
 /** Cambio hecho por ti en el panel de inscritos. Vale por encima de lo automático. */
 export async function decidirAMano(id: string, estado: "verificado" | "sin_verificar" | "cancelado") {
   return conCandado(`pago:${id}`, 45, async () => {
