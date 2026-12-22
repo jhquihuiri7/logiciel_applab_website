@@ -1,7 +1,8 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { BRAND, CONTACT, whatsappUrl } from "./content";
 import { sora } from "./fonts";
-import { BrandMark, externalProps, PrimaryLink, WhatsappIcon } from "./ui";
+import { externalProps, PrimaryLink, WhatsappIcon } from "./ui";
 
 const columnTitle = "text-xs font-medium uppercase tracking-[0.12em] text-[#8F8C96]";
 const link = "text-[#C2C0C7] transition-colors hover:text-white";
@@ -34,7 +35,7 @@ export default function ContactFooter() {
       <div className="grid gap-8 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
-            <BrandMark tone="accent" className="size-8 rounded-[9px]" />
+            <Image src="/images/logo.svg" alt="" width={40} height={40} unoptimized className="size-10" />
             <span className="text-[26px] font-medium leading-none tracking-[-0.02em]">{BRAND}</span>
           </div>
           <p className="mt-3 max-w-[340px] text-sm leading-[1.6] text-[#BEBCC3]">{CONTACT.description}</p>

@@ -9,7 +9,7 @@ const STAR_PATH =
 
 type IconProps = { className?: string };
 
-/** Destello de 4 puntas (marca y viñetas). Toma el color de `text-*`. */
+/** Destello de 4 puntas (viñetas). Toma el color de `text-*`. */
 export function SparkleIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
@@ -24,27 +24,6 @@ export function StarIcon({ className }: IconProps) {
     <svg viewBox="0 0 24 24" aria-hidden="true" className={className}>
       <path d={STAR_PATH} fill="currentColor" />
     </svg>
-  );
-}
-
-const MARK_TONES = {
-  light: "bg-white text-[var(--ia-accent)]",
-  accent: "bg-[var(--ia-accent)] text-white",
-  ghost: "bg-white text-[#B198D9]",
-} as const;
-
-/** Isotipo provisional de la marca: destello dentro de un cuadro redondeado. */
-export function BrandMark({
-  tone = "light",
-  className,
-}: {
-  tone?: keyof typeof MARK_TONES;
-  className?: string;
-}) {
-  return (
-    <span aria-hidden="true" className={cn("grid shrink-0 place-items-center", MARK_TONES[tone], className)}>
-      <SparkleIcon className="h-[58%] w-[58%]" />
-    </span>
   );
 }
 
