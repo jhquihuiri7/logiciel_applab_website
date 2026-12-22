@@ -285,6 +285,24 @@
   }
 }
 
+/* Curso IA: fotos con profundidad en las tarjetas de los días */
+@keyframes foto-acercar {
+  to {
+    transform: scale(var(--acercar));
+  }
+}
+.foto-fondo,
+.foto-persona {
+  transform-origin: var(--foco) 15%;
+  animation: foto-acercar 6.5s ease-in-out infinite alternate;
+}
+.foto-fondo {
+  --acercar: 1.025;
+}
+.foto-persona {
+  --acercar: 1.12;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

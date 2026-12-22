@@ -15,6 +15,8 @@ export type CourseImage = {
   bucle?: string;
   /** Solo en `IMAGES.hero`: video de presentación con sonido. Reemplaza al bucle. */
   video?: string;
+  /** Posición horizontal de la persona: hacia ahí se acerca la foto con profundidad. */
+  foco?: string;
 };
 
 /** Un día del programa de capacitación. */
@@ -111,8 +113,7 @@ export const IMAGES: { hero: CourseImage; mentor: CourseImage } = {
   hero: {
     src: "/images/curso-ia/hero.webp",
     alt: "Profesional sonriente sosteniendo una tableta sobre fondo lavanda",
-    // Provisional: cuando esté el video grabado, agrega `video: "/videos/curso-ia/portada.mp4"`.
-    bucle: "/videos/curso-ia/portada-provisional.mp4",
+    // Cuando esté el video grabado, agrega `video: "/videos/curso-ia/portada.mp4"`.
   },
   mentor: {
     src: "/images/curso-ia/instructor.webp",
@@ -189,6 +190,7 @@ export const MODULES: {
       image: {
         src: "/images/curso-ia/dia-01.webp",
         alt: "Profesional escribiendo en su portátil junto a un cuaderno de notas",
+        foco: "60%",
       },
       syllabus: [
         "Qué es la IA generativa y cómo usarla con responsabilidad.",
@@ -211,6 +213,7 @@ export const MODULES: {
       image: {
         src: "/images/curso-ia/dia-02.webp",
         alt: "Profesional corrigiendo un documento impreso junto a su portátil",
+        foco: "65%",
       },
       syllabus: [
         "Lectura crítica del caso: qué está confirmado y qué queda [POR CONFIRMAR].",
@@ -234,6 +237,7 @@ export const MODULES: {
       image: {
         src: "/images/curso-ia/dia-03.webp",
         alt: "Profesional con audífonos transcribiendo un audio en su portátil",
+        foco: "65%",
       },
       syllabus: [
         "Consentimiento y reglas: audio simulado frente a grabaciones reales.",
@@ -257,6 +261,7 @@ export const MODULES: {
       image: {
         src: "/images/curso-ia/dia-04.webp",
         alt: "Profesional señalando una hoja de cálculo con gráficos en su portátil",
+        foco: "65%",
       },
       syllabus: [
         "Importación de una base de 30 registros a Google Sheets.",
@@ -279,6 +284,7 @@ export const MODULES: {
       image: {
         src: "/images/curso-ia/dia-05.webp",
         alt: "Profesional presentando un gráfico de barras en una pantalla",
+        foco: "55%",
       },
       syllabus: [
         "Planificación del proyecto final por dependencias.",
