@@ -344,6 +344,7 @@ export const TEAM: { eyebrow: string; title: string[]; description: string; memb
     {
       name: "Jhonatan Quihuiri",
       initials: "JQ",
+      photo: "/images/curso-ia/docente-jhonatan.webp",
       role: "IA aplicada y automatización de procesos",
       bio: "Desarrolla soluciones digitales y automatizaciones para equipos administrativos. En el taller guía el trabajo con prompts, la redacción de documentos institucionales y el uso responsable de la IA.",
       topics: ["Prompts", "Documentos institucionales", "Uso responsable"],
