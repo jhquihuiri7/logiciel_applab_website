@@ -43,7 +43,8 @@ type Faq = { question: string; answer: string };
 type ExamplePrompt = { label: string; title: string; text: string; slug: string };
 /** `logo`: ícono oficial dentro de /public; `href`: sitio oficial de la herramienta. */
 type Tool = { name: string; text: string; logo: string; href: string };
-type TeamMember = { name: string; initials: string; role: string; bio: string; topics: string[] };
+/** `photo`: cuadrada, dentro de /public. Sin ella se muestran las iniciales. */
+type TeamMember = { name: string; initials: string; photo?: string; role: string; bio: string; topics: string[] };
 type LegalDoc = { title: string; updated: string; sections: { heading: string; body: string }[] };
 
 /** Nombre provisional de la marca del curso. */
@@ -350,6 +351,7 @@ export const TEAM: { eyebrow: string; title: string[]; description: string; memb
     {
       name: "Jackson Bautista",
       initials: "JB",
+      photo: "/images/curso-ia/docente-jackson.webp",
       role: "Ofimática y análisis de datos",
       bio: "Acompaña a equipos administrativos en la organización de su información con Google Workspace y hojas de cálculo. En el taller guía las actas desde audio, los indicadores y las presentaciones.",
       topics: ["Actas desde audio", "Indicadores en Sheets", "Presentaciones"],

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DIAS } from "@/components/aula/dias";
-import { Descarga } from "@/components/aula/dia";
+import { AntesDeClase, Descarga } from "@/components/aula/dia";
 import Entrada from "@/components/aula/entrada";
 import { sora } from "@/components/curso-ia/fonts";
 import { hayCodigo, rolActual } from "@/lib/aula/acceso";
@@ -24,6 +24,7 @@ export default async function Aula({ searchParams }: { searchParams: Promise<{ d
         <h1 className={cn(sora.className, "text-[length:clamp(32px,4.6vw,56px)] font-semibold leading-[1.1] tracking-[-0.03em]")}>Tu aula del taller de IA</h1>
         <p className="mt-4 max-w-[640px] text-[17px] leading-[1.6] text-[#4A4650]">Clases en vivo del {CLASES.fechas}, {CLASES.horario}. Aquí quedan las diapositivas, los tutoriales y los archivos de cada tema.</p>
       </header>
+      <AntesDeClase className="mb-4 rounded-[24px]" />
       <ol className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {DIAS.map((d) => (
           <li key={d.slug}>

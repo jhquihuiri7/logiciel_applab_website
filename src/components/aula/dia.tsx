@@ -2,7 +2,8 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, Clock, Copy, Download, FileArchive, FileAudio, FileSpreadsheet, FileText, MousePointerClick, Presentation } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, Copy, Download, FileArchive, FileAudio, FileSpreadsheet, FileText, MousePointerClick, Presentation } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sora } from "@/components/curso-ia/fonts";
 import { enlace, RECURSOS, type RecursoId } from "@/lib/aula/recursos";
@@ -61,6 +62,54 @@ function TarjetaPrompt({ p }: { p: Prompt }) {
   );
 }
 
+const ASISTENTES = [
+  ["ChatGPT", "chatgpt", "https://chatgpt.com"],
+  ["Gemini", "gemini", "https://gemini.google.com"],
+  ["Claude", "claude", "https://claude.ai"],
+  ["Qwen", "qwen", "https://chat.qwen.ai"],
+  ["DeepSeek", "deepseek", "https://chat.deepseek.com"],
+];
+
+/** Enlaces oficiales de los asistentes. */
+function Accesos() {
+  return (
+    <ul aria-label="Asistentes, sitios oficiales" className="flex flex-wrap gap-2">
+      {ASISTENTES.map(([nombre, logo, href]) => (
+        <li key={logo}>
+          <a href={href} target="_blank" rel="noopener noreferrer" className="inline-flex h-11 items-center gap-2 rounded-full border border-[#D9CDE9] bg-white px-4 text-[15px] font-medium text-[#1A1426] transition-colors hover:border-[var(--ia-accent)] hover:text-[#1A1426]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={`/images/curso-ia/herramientas/${logo}.svg`} alt="" width={20} height={20} className="size-5" />
+            {nombre}
+            <ArrowUpRight aria-hidden="true" className="size-4 text-[#59565F]" />
+            <span className="sr-only">(se abre en otra pestaña)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Preparación previa al día 1: sale en la portada del aula y en el primer tema. */
+export function AntesDeClase({ className }: { className?: string }) {
+  return (
+    <section aria-labelledby="antes-titulo" className={cn(tarjeta, className)}>
+      <h2 id="antes-titulo" className={titulo}>Antes de la primera clase</h2>
+      <p className="mt-2 text-[16px] leading-[1.5] text-[#4A4650]">Hazlo con calma en tu casa u oficina: unos 20 minutos.</p>
+      <div className="mt-4 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+        <div>
+          <p className="text-[16.5px] leading-[1.5]"><b className="font-semibold">1. Resuelve la prueba inicial.</b> Guárdala: la repetirás el viernes.</p>
+          <div className="mt-3"><Descarga id="prueba" /></div>
+        </div>
+        <div>
+          <p className="text-[16.5px] leading-[1.5]"><b className="font-semibold">2. Crea tu cuenta en dos asistentes.</b> Basta la versión gratuita.</p>
+          <div className="mt-3"><Accesos /></div>
+        </div>
+        <p className="text-[16.5px] leading-[1.5] lg:col-span-2"><b className="font-semibold">3. Crea en Google Drive una carpeta llamada «Taller IA».</b> Ahí guardarás todo lo de la semana.</p>
+      </div>
+    </section>
+  );
+}
+
 /** Marcas de avance de esta persona, en este navegador. */
 function useHechos(slug: string) {
   const clave = `aula:${slug}`;
@@ -82,7 +131,7 @@ function useHechos(slug: string) {
   return { hechos, alternar };
 }
 
-export default function DiaAula({ dia, prompts, docente }: { dia: Dia; prompts: Prompt[]; docente: boolean }) {
+export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia; prompts: Prompt[]; docente: boolean; siguiente?: Pick<Dia, "slug" | "n" | "titulo"> }) {
   const [lugar, setLugar] = useState({ tema: 0, paso: 0 });
   const [recorrido, setRecorrido] = useState<RecorridoId | null>(null);
   const { hechos, alternar } = useHechos(dia.slug);
@@ -161,8 +210,22 @@ export default function DiaAula({ dia, prompts, docente }: { dia: Dia; prompts: 
               );
             })}
           </ul>
-          <p className="mt-3 rounded-2xl bg-[#F5F0FC] px-5 py-4 text-[16px] leading-[1.5]"><b className="font-semibold">Comprueba:</b> {t.comprueba}</p>
+          {t.accesos && <div className="mb-4 mt-1"><Accesos /></div>}
+          <div className="mt-3 rounded-2xl bg-[#F5F0FC] px-5 py-4 text-[16px] leading-[1.5]">
+            <p><b className="font-semibold">Comprueba:</b> {t.comprueba}</p>
+            {t.respuesta && (
+              <details key={tema} className="group mt-1">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 rounded-lg font-semibold text-[#7A04B3] underline-offset-4 hover:underline [&::-webkit-details-marker]:hidden">
+                  <span className="group-open:hidden">Ver respuesta</span><span className="hidden group-open:inline">Ocultar respuesta</span>
+                  <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />
+                </summary>
+                <p className="pb-1">{t.respuesta}</p>
+              </details>
+            )}
+          </div>
         </section>
+
+        {dia.previa && tema === 0 && <AntesDeClase />}
 
         {t.recorridos && (
           <section className={tarjeta}>
@@ -212,6 +275,22 @@ export default function DiaAula({ dia, prompts, docente }: { dia: Dia; prompts: 
             <span><span className="block text-[14px] font-medium text-[#3A1160]">Siguiente tema</span>{dia.temas[tema + 1].titulo}</span>
             <ArrowRight aria-hidden="true" className="size-6 shrink-0" />
           </button>
+        )}
+
+        {tema === dia.temas.length - 1 && dia.cierre && (
+          <section className="rounded-[20px] bg-[#1A1426] p-6 text-white sm:p-7">
+            <h3 className={titulo}>Terminaste el Día {dia.n}</h3>
+            <p className="mt-2 text-[16.5px] leading-[1.5] text-[#DCCBEC]">Antes de salir, guarda:</p>
+            <ul className="mt-3 flex flex-col gap-2.5 text-[16.5px] leading-[1.5]">
+              {dia.cierre.map((x) => <li key={x} className="flex gap-3"><Check aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[#D6A9F5]" />{x}</li>)}
+            </ul>
+            {siguiente && (
+              <Link href={`/curso-ia/aula/${siguiente.slug}`} className="mt-5 flex items-center justify-between gap-4 rounded-2xl bg-[#E3D0F7] px-5 py-4 text-[17px] font-semibold text-[#1A1426] transition-colors hover:bg-white hover:text-[#1A1426]">
+                <span><span className="block text-[14px] font-medium text-[#3A1160]">Día {siguiente.n}</span>{siguiente.titulo}</span>
+                <ArrowRight aria-hidden="true" className="size-6 shrink-0" />
+              </Link>
+            )}
+          </section>
         )}
       </div>
       {recorrido && <RecorridoGuiado key={recorrido} id={recorrido} onClose={() => setRecorrido(null)} />}

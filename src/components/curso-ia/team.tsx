@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { TEAM } from "./content";
 import { sora } from "./fonts";
@@ -30,16 +31,19 @@ export default function Team() {
       <ul className="mt-11 grid gap-[26px] md:grid-cols-2">
         {TEAM.members.map((member) => (
           <li key={member.name} className="flex flex-col gap-5 rounded-[22px] bg-white p-7 sm:flex-row sm:gap-6">
-            {/* Iniciales hasta tener una foto real de cada docente. */}
-            <span
-              aria-hidden="true"
-              className={cn(
-                sora.className,
-                "grid size-[72px] shrink-0 place-items-center rounded-[20px] bg-[linear-gradient(135deg,var(--ia-accent-soft),var(--ia-accent))] text-[24px] font-semibold text-white",
-              )}
-            >
-              {member.initials}
-            </span>
+            {member.photo ? (
+              <Image src={member.photo} alt={`Retrato de ${member.name}`} width={120} height={120} className="size-[120px] shrink-0 rounded-[24px] object-cover" />
+            ) : (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  sora.className,
+                  "grid size-[120px] shrink-0 place-items-center rounded-[24px] bg-[linear-gradient(135deg,var(--ia-accent-soft),var(--ia-accent))] text-[36px] font-semibold text-white",
+                )}
+              >
+                {member.initials}
+              </span>
+            )}
             <div>
               <h3 className={cn(sora.className, "text-[20px] font-semibold tracking-[-0.01em] text-[#1A1426]")}>
                 {member.name}

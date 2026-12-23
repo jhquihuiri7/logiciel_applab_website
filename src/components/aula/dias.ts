@@ -15,29 +15,35 @@ export type Tema = {
   recorridos?: RecorridoId[];
   /** Pregunta de cierre para comprobar lo aprendido. */
   comprueba: string;
+  /** Se muestra al pulsar «Ver respuesta». */
+  respuesta?: string;
+  /** Muestra los enlaces oficiales de los cinco asistentes junto a la práctica. */
+  accesos?: true;
 };
-export type Dia = { slug: string; n: number; dia: string; fecha: string; titulo: string; producto: string; imagen: string; zip: RecursoId; temas: Tema[] };
+export type Dia = { slug: string; n: number; dia: string; fecha: string; titulo: string; producto: string; imagen: string; zip: RecursoId; temas: Tema[]; /** Qué guardar al terminar el día. */ cierre?: string[]; /** Muestra en el tema 1 lo que se prepara antes de la clase. */ previa?: true };
 
 const p = (t: string, x: string, di: string): Paso => ({ t, x, di });
 
 export const DIAS: Dia[] = [
   {
-    slug: "dia-1", n: 1, dia: "Lunes", fecha: "4 de enero", titulo: "Primeros pasos y prompts", imagen: "/images/curso-ia/dia-01.webp", zip: "zip1",
+    slug: "dia-1", n: 1, dia: "Lunes", fecha: "4 de enero", titulo: "Primeros pasos y prompts", imagen: "/images/curso-ia/dia-01.webp", zip: "zip1", previa: true,
+    cierre: ["La hoja de comparación completa, con tus 5 prompts.", "La prueba inicial: la repetirás el viernes.", "Todo dentro de tu carpeta «Taller IA» de Drive."],
     producto: "5 prompts reutilizables y una comparación entre dos respuestas.",
     temas: [
       {
-        titulo: "Qué es la IA generativa y cómo usarla con responsabilidad", minutos: 15, escena: "prediccion",
+        titulo: "Qué es la IA generativa y cómo usarla con responsabilidad", minutos: 10, escena: "prediccion",
         pasos: [
           p("Completa la frase", "¿Qué día pondrías tú?", "Pide que respondan en el chat. Nadie tiene el dato: solo están adivinando."),
           p("La IA hace lo mismo", "Elige la palabra que suena más probable.", "No consulta un archivo ni recuerda el informe. Calcula qué palabra suele venir después."),
           p("Probable no es verdadero", "Puede escribir algo falso con mucha seguridad.", "Aquí nace el error más común en oficina: copiar una fecha que nadie comprobó."),
           p("Tres reglas para toda la semana", "Valen con cualquier asistente.", "Repítelas cada día. Son la diferencia entre ahorrar tiempo y meterse en un problema."),
         ],
-        practica: ["Resuelve la prueba inicial de 10 preguntas. Guárdala: la repetirás el viernes.", "Descarga los materiales del día y crea en Drive una carpeta llamada «Taller IA».", "Escribe una tarea de tu oficina que te gustaría hacer más rápido."],
-        recursos: ["prueba", "zip1", "cuaderno"], comprueba: "¿Por qué la IA puede inventar una fecha?",
+        practica: ["Comprueba que ya tienes lista la preparación de abajo: prueba, carpeta y cuentas.", "Descarga los materiales del día y guárdalos en tu carpeta «Taller IA».", "Escribe una tarea de tu oficina que te gustaría hacer más rápido."],
+        recursos: ["zip1", "cuaderno"], comprueba: "¿Por qué la IA puede inventar una fecha?",
+        respuesta: "Porque no consulta un archivo: elige la palabra que suena más probable. Si nadie le dio la fecha, puede escribir una que parece correcta y es falsa.",
       },
       {
-        titulo: "Ingreso a ChatGPT, Gemini, Claude, Qwen y DeepSeek", minutos: 20, escena: "asistentes",
+        titulo: "Ingreso a ChatGPT, Gemini, Claude, Qwen y DeepSeek", minutos: 15, escena: "asistentes",
         pasos: [
           p("Cinco asistentes", "Se parecen más de lo que crees.", "No hay que aprender cinco programas. Se aprende una forma de pedir y se usa en todos."),
           p("Entra por la dirección oficial", "Escríbela tú en el navegador.", "Avisa sobre las páginas que imitan a estos servicios y piden pagos o contraseñas."),
@@ -45,7 +51,8 @@ export const DIAS: Dia[] = [
           p("Cuatro botones que usarás siempre", "Nuevo chat, adjuntar, escribir y enviar.", "Haz el recorrido guiado con ellos antes de abrir la herramienta real."),
         ],
         practica: ["Haz el recorrido guiado «Tu primer prompt».", "Entra a dos asistentes con tu cuenta.", "En cada uno abre un chat nuevo y escribe: «Explícame en dos líneas qué es un memorando»."],
-        recorridos: ["primer-prompt"], comprueba: "¿Dónde se adjunta un archivo?",
+        accesos: true, recorridos: ["primer-prompt"], comprueba: "¿Dónde se adjunta un archivo?",
+        respuesta: "En el botón «+» o el clip, junto a la caja donde escribes el mensaje.",
       },
       {
         titulo: "La fórmula R-O-C-I-F-V", minutos: 20, escena: "formula",
@@ -55,8 +62,9 @@ export const DIAS: Dia[] = [
           p("En qué situación y con qué datos", "Contexto e insumos.", "«Usa solo la matriz adjunta» es la frase que más errores evita."),
           p("Cómo lo entrega y cómo lo reviso", "Formato y verificación.", "[POR CONFIRMAR] será nuestra marca durante toda la semana."),
         ],
-        practica: ["Abre el prompt P04 y complétalo para la tarea que escribiste al inicio.", "Envíalo a un asistente.", "Señala en tu prompt cada una de las seis partes."],
+        practica: ["Copia el prompt P04 y complétalo para la tarea que escribiste al inicio. Usa nombres, cifras e institución inventados.", "¿No se te ocurre una? Usa esta: un memorando de la Institución Alfa que recuerda al equipo completar la matriz de actividades.", "Envíalo a un asistente.", "Señala en tu prompt cada una de las seis partes."],
         prompts: ["P04"], recursos: ["guiaPrompt"], comprueba: "¿Qué parte evita que use información de fuera?",
+        respuesta: "Los insumos: «usa únicamente el archivo adjunto». La verificación ayuda, porque marca con [POR CONFIRMAR] lo que falta.",
       },
       {
         titulo: "De una consigna vaga a un prompt estructurado", minutos: 20, escena: "mejora",
@@ -68,6 +76,7 @@ export const DIAS: Dia[] = [
         ],
         practica: ["Escribe un prompt de una línea y guarda la respuesta.", "Usa P05 para saber qué le falta.", "Envía la versión mejorada y compara las dos respuestas."],
         prompts: ["P05"], comprueba: "¿Qué cambió más la respuesta: el rol, los insumos o el formato?",
+        respuesta: "Casi siempre los insumos, porque la respuesta deja de ser genérica y habla de tus datos. El rol cambia el tono y el formato cambia el orden. Compáralo con lo que viste en la tuya.",
       },
       {
         titulo: "Redacción, vacíos y extracción de hechos", minutos: 30, escena: "hechos",
@@ -78,7 +87,8 @@ export const DIAS: Dia[] = [
           p("Una tabla de hechos", "Primero se ordena, después se redacta.", "Este orden es el que usaremos en todos los documentos del curso."),
         ],
         practica: ["Descarga los antecedentes y adjúntalos, o pega el texto.", "Usa P01 para redactar, P02 para encontrar vacíos y P03 para extraer hechos.", "Resalta en amarillo lo que la IA no pudo comprobar.", "Hay una contradicción escondida. Encuéntrala."],
-        prompts: ["P01", "P02", "P03"], recursos: ["antecedentes"], comprueba: "¿Cuántos talleres se hicieron en Isla Sur: 3 o 4? ¿Cómo lo sabes?",
+        prompts: ["P01", "P02", "P03"], recursos: ["antecedentes"], comprueba: "¿Cuál es la contradicción y qué escribirías en el informe?",
+        respuesta: "Los talleres de Isla Sur: las notas dicen 3 de 6 y también que ya se hicieron 4. Solo con las notas no se puede saber cuál vale. Se escribe [POR CONFIRMAR] y se revisa la matriz de actividades.",
       },
       {
         titulo: "Comparación crítica entre asistentes", minutos: 15, escena: "comparar",
@@ -88,8 +98,9 @@ export const DIAS: Dia[] = [
           p("Un dato que nadie dio", "Una sola cifra inventada invalida la respuesta.", "Enséñales a buscar primero las cifras y los nombres."),
           p("Decide y combina", "Elige una base y corrige.", "No se trata de coronar al mejor asistente: depende de la tarea."),
         ],
-        practica: ["Envía P03 a dos asistentes distintos, en chats nuevos.", "Completa la hoja de comparación.", "Guarda tus 5 mejores prompts del día en la misma hoja."],
+        practica: ["Envía P03, con los mismos antecedentes, a otro asistente. La respuesta del tema anterior es la A; esta es la B.", "Pega el texto original y las dos respuestas en P06.", "Comprueba tú lo que dice P06 y completa la hoja de comparación.", "Guarda tus 5 mejores prompts del día en la misma hoja."],
         prompts: ["P06"], recursos: ["comparacion"], recorridos: ["comparar"], comprueba: "¿Qué frase demuestra que una respuesta inventó algo?",
+        respuesta: "Cualquiera con un nombre, una cifra o una fecha que no está en los antecedentes. Por ejemplo, dar un día exacto para la reunión: la nota solo dice «creo que el lunes». Si no encuentras ninguna, también es un resultado válido.",
       },
     ],
   },
