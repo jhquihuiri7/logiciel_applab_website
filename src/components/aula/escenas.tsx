@@ -210,6 +210,38 @@ const Tacha = ({ ver, children, d = 0 }: { ver: boolean; children: ReactNode; d?
 
 // ================================================================== Día 1
 
+const DOCENTES = [["docente-jhonatan", "Jhonatan Quihuiri", "Prompts y documentos"], ["docente-jackson", "Jackson Bautista", "Actas, datos y láminas"]];
+const SEMANA = [["Lunes", "5 prompts reutilizables"], ["Martes", "Informe, oficio y correo"], ["Miércoles", "Acta y compromisos"], ["Jueves", "Indicadores y gráficos"], ["Viernes", "Presentación final"]];
+const bienvenida: Escena = ({ p }) => (
+  <>
+    {DOCENTES.map(([f, n, x], i) => (
+      <Caja key={f} ver={p === 0} x={50 + i * 370} y={90} w={330} h={420} d={i * 0.2} fondo={K.b} borde="#D9CDE9" r={26} relleno="24px" centro>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={`/images/curso-ia/${f}.webp`} alt="" width={240} height={240} style={{ borderRadius: 24, marginBottom: 20 }} />
+        <span style={{ fontSize: 28, fontWeight: 700 }}>{n}</span>
+        <span style={{ fontSize: 21, color: K.g, marginTop: 4 }}>{x}</span>
+      </Caja>
+    ))}
+    {SEMANA.map(([d, x], i) => (
+      <Caja key={d} ver={p === 1} x={50} y={24 + i * 112} w={700} h={98} d={i * 0.14} fondo={i === 0 ? K.a : K.b} color={i === 0 ? K.b : K.t} borde={i === 0 ? K.a : "#D9CDE9"} r={20} relleno="0 28px" desde="izquierda">
+        <Fila sep={20}><span style={{ fontSize: 24, fontWeight: 600, width: 150 }}>{d}</span><span style={{ fontSize: 28, fontWeight: 700 }}>{x}</span></Fila>
+      </Caja>
+    ))}
+    <Papel ver={p === 2} x={50} y={60} w={330} h={400} titulo="Tus 5 prompts" tono={K.a} desde="izquierda">
+      {[1, 2, 3, 4, 5].map((i) => <Fila key={i}><span style={{ fontSize: 24, fontWeight: 700, color: K.a, width: 24, lineHeight: 2.1 }}>{i}</span><Renglon ver={p === 2} d={0.2 + i * 0.12} w={i % 2 ? "82%" : "66%"} h={14} /></Fila>)}
+    </Papel>
+    <Papel ver={p === 2} x={420} y={60} w={330} h={400} titulo="Una comparación" tono={K.a} d={0.25} desde="derecha">
+      {["Respuesta A", "Respuesta B"].map((t, i) => <div key={t} style={{ marginTop: 14 }}><Fila><Signo si={i === 0} t={38} /><span style={{ fontSize: 24, fontWeight: 600 }}>{t}</span></Fila><div style={{ display: "flex", flexDirection: "column", gap: 10, marginTop: 16 }}><Renglon ver={p === 2} d={0.5 + i * 0.2} h={14} /><Renglon ver={p === 2} d={0.6 + i * 0.2} w="60%" h={14} /></div></div>)}
+    </Papel>
+    <Caja ver={p === 2} x={50} y={490} w={700} d={0.8} centro tam={26} peso={600} color={K.a}>Los guardas y los usas en tu oficina</Caja>
+    {[["Prueba al mismo tiempo", "Ten el asistente abierto junto a la clase"], ["Pregunta cuando quieras", "Por el chat o con el micrófono"], ["Si te atrasas, avisa", "Las láminas y los archivos quedan en el aula"]].map(([t, x], i) => (
+      <Caja key={t} ver={p >= 3} x={50} y={50 + i * 172} w={700} h={150} d={i * 0.18} fondo={i === 1 ? K.a : K.o} color={K.b} r={24} relleno="0 34px" desde="derecha">
+        <b style={{ fontSize: 31 }}>{t}</b><span style={{ fontSize: 23, marginTop: 4 }}>{x}</span>
+      </Caja>
+    ))}
+  </>
+);
+
 const prediccion: Escena = ({ p }) => {
   const op = [["lunes", 0.42], ["viernes", 0.31], ["martes", 0.18], ["12 de marzo", 0.09]] as const;
   return (
@@ -280,7 +312,7 @@ const LETRAS = [
   ["R", "Rol", "Actúa como analista administrativo."],
   ["O", "Objetivo", "Redacta un informe de seguimiento."],
   ["C", "Contexto", "Es para la coordinación. Caso ficticio."],
-  ["I", "Insumos", "Usa solo la matriz adjunta."],
+  ["I", "Insumos", "Usa solo los antecedentes adjuntos."],
   ["F", "Formato", "Una página, con resultados y conclusiones."],
   ["V", "Verificación", "Escribe [POR CONFIRMAR] en lo que falte."],
 ] as const;
@@ -308,7 +340,7 @@ const formula: Escena = ({ p }) => {
 };
 
 const mejora: Escena = ({ p }) => {
-  const partes = ["Actúa como analista.", "Es para la coordinación.", "Usa solo la matriz adjunta.", "Una página, con resultados.", "Marca lo que falte."];
+  const partes = ["Actúa como analista.", "Es para la coordinación.", "Usa solo los antecedentes.", "Una página, con tabla.", "Marca lo que falte."];
   const n = [0, 2, 4, 5][p];
   return (
     <>
@@ -319,7 +351,7 @@ const mejora: Escena = ({ p }) => {
         ))}
       </Papel>
       <Papel x={420} y={20} w={360} h={440} titulo="Lo que recibo" tono={K.g}>
-        {[["Resumen general", 0], ["Resultados por isla", 1], ["Tabla: meta y ejecutado", 2], ["Datos por confirmar", 3]].map(([t, en], i) => (
+        {[["Resumen general", 0], ["Avances por isla", 1], ["Tabla de datos", 2], ["Datos por confirmar", 3]].map(([t, en], i) => (
           <motion.div key={t} initial={false} animate={{ opacity: p >= (en as number) ? 1 : 0.12 }} style={{ marginTop: 4 }}>
             <div style={{ fontSize: 21, fontWeight: 600, marginBottom: 7, color: i === 3 && p >= 3 ? K.am : K.t }}>{t}</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
@@ -919,6 +951,7 @@ const rubrica: Escena = ({ p }) => {
 };
 
 export const ESCENAS = {
+  bienvenida,
   prediccion, asistentes, formula, mejora, hechos, comparar,
   semaforo, informe, oficioMemo, correo, resumen, formato, control,
   consentimiento, escucha, audioTexto, revision, acta, matriz, triangulo,

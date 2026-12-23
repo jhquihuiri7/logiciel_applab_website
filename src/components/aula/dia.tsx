@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, Copy, Download, FileArchive, FileAudio, FileSpreadsheet, FileText, MousePointerClick, Presentation } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronDown, Clock, Copy, Download, FileArchive, FileAudio, FileSpreadsheet, FileText, Hand, MousePointerClick, Presentation } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sora } from "@/components/curso-ia/fonts";
 import { enlace, RECURSOS, type RecursoId } from "@/lib/aula/recursos";
@@ -138,22 +138,24 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
   const practica = useRef<HTMLElement>(null);
   const { tema, paso } = lugar;
   const t = dia.temas[tema];
+  // La bienvenida no cuenta como tema: es el número 0.
+  const base = dia.temas[0].escena === "bienvenida" ? 0 : 1;
 
   // El tema va en la dirección (#tema-3) para poder compartirlo o recargar la página.
   useEffect(() => {
     const leer = () => {
       const n = Number(/^#tema-(\d+)$/.exec(window.location.hash)?.[1]);
-      if (n >= 1 && n <= dia.temas.length) setLugar((l) => (l.tema === n - 1 ? l : { tema: n - 1, paso: 0 }));
+      if (window.location.hash && n >= base && n < dia.temas.length + base) setLugar((l) => (l.tema === n - base ? l : { tema: n - base, paso: 0 }));
     };
     leer();
     window.addEventListener("hashchange", leer);
     return () => window.removeEventListener("hashchange", leer);
-  }, [dia]);
+  }, [dia, base]);
 
   const ir = useCallback((nTema: number, nPaso: number) => {
     setLugar({ tema: nTema, paso: nPaso });
-    window.history.replaceState(window.history.state, "", `#tema-${nTema + 1}`);
-  }, []);
+    window.history.replaceState(window.history.state, "", `#tema-${nTema + base}`);
+  }, [base]);
   const verPractica = useCallback(() => {
     requestAnimationFrame(() => {
       practica.current?.scrollIntoView({ block: "start" });
@@ -161,7 +163,7 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
     });
   }, []);
 
-  const completo = (i: number) => dia.temas[i].practica.every((_, k) => hechos.includes(`${i}-${k}`));
+  const completo = (i: number) => dia.temas[i].practica.every((_, k) => hechos.includes(`${i + base - 1}-${k}`));
 
   return (
     <div className="grid items-start gap-5 lg:grid-cols-[270px_minmax(0,1fr)]">
@@ -179,7 +181,7 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
                 )}
               >
                 <span className={cn("mt-px grid size-6 shrink-0 place-items-center rounded-full text-[13px] font-semibold", completo(i) ? "bg-[#17683A] text-white" : i === tema ? "bg-white text-[#1A1426]" : "bg-[#E3D0F7] text-[#3A1160]")}>
-                  {completo(i) ? <Check aria-label="Completado" className="size-3.5" strokeWidth={3} /> : i + 1}
+                  {completo(i) ? <Check aria-label="Completado" className="size-3.5" strokeWidth={3} /> : i + base || <Hand aria-hidden="true" className="size-3.5" strokeWidth={2.5} />}
                 </span>
                 {x.titulo}
               </button>
@@ -198,7 +200,7 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
           </div>
           <ul className="mt-4 flex flex-col">
             {t.practica.map((x, k) => {
-              const id = `${tema}-${k}`;
+              const id = `${tema + base - 1}-${k}`;
               const si = hechos.includes(id);
               return (
                 <li key={id} className="border-t border-[#EEE6F7] first:border-0">
@@ -211,7 +213,7 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
             })}
           </ul>
           {t.accesos && <div className="mb-4 mt-1"><Accesos /></div>}
-          <div className="mt-3 rounded-2xl bg-[#F5F0FC] px-5 py-4 text-[16px] leading-[1.5]">
+          {t.comprueba && <div className="mt-3 rounded-2xl bg-[#F5F0FC] px-5 py-4 text-[16px] leading-[1.5]">
             <p><b className="font-semibold">Comprueba:</b> {t.comprueba}</p>
             {t.respuesta && (
               <details key={tema} className="group mt-1">
@@ -222,7 +224,7 @@ export default function DiaAula({ dia, prompts, docente, siguiente }: { dia: Dia
                 <p className="pb-1">{t.respuesta}</p>
               </details>
             )}
-          </div>
+          </div>}
         </section>
 
         {dia.previa && tema === 0 && <AntesDeClase />}
