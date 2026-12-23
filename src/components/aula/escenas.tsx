@@ -231,7 +231,7 @@ const prediccion: Escena = ({ p }) => {
       ))}
       <Caja ver={p === 1} x={60} y={500} w={680} tam={20} color={K.g}>Porcentajes de ejemplo: así elige la palabra que suena más probable.</Caja>
       <Caja ver={p === 2} x={130} y={490} w={540} h={78} fondo={K.amf} color={K.am} tam={27} peso={700} centro giro={-2} desde="centro">Suena bien. ¿Alguien lo comprobó?</Caja>
-      {[["Usa datos ficticios", "Nada real, ni con los nombres borrados"], ["Comprueba cada dato", "Compara con el documento original"], ["Tú respondes", "Quien firma eres tú, no la IA"]].map(([t, x], i) => (
+      {[["Practica con el caso inventado", "En tu trabajo, pregunta antes qué puedes subir"], ["Compara con el original", "Sobre todo fechas, cifras y nombres"], ["Lee todo antes de firmar", "El documento sale con tu nombre"]].map(([t, x], i) => (
         <Caja key={t} ver={p >= 3} x={50} y={130 + i * 148} w={700} h={128} d={i * 0.18} fondo={i === 1 ? K.a : K.o} color={K.b} r={22} relleno="0 28px" desde="derecha">
           <Fila sep={24}><span style={{ fontSize: 58, fontWeight: 700, color: K.s, width: 50 }}>{i + 1}</span><span><b style={{ fontSize: 30, display: "block" }}>{t}</b><span style={{ fontSize: 22 }}>{x}</span></span></Fila>
         </Caja>

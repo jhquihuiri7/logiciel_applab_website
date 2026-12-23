@@ -36,7 +36,7 @@ export const DIAS: Dia[] = [
           p("Completa la frase", "¿Qué día pondrías tú?", "Pide que respondan en el chat. Nadie tiene el dato: solo están adivinando."),
           p("La IA hace lo mismo", "Elige la palabra que suena más probable.", "No consulta un archivo ni recuerda el informe. Calcula qué palabra suele venir después."),
           p("Probable no es verdadero", "Puede escribir algo falso con mucha seguridad.", "Aquí nace el error más común en oficina: copiar una fecha que nadie comprobó."),
-          p("Tres reglas para toda la semana", "Valen con cualquier asistente.", "Repítelas cada día. Son la diferencia entre ahorrar tiempo y meterse en un problema."),
+          p("Tres recomendaciones para empezar", "Sirven con cualquier asistente.", "¿Recuerdan el informe que se entregó el lunes? Nadie dio ese día: la IA lo inventó y sonaba bien. Por eso recomendamos tres cosas. Uno: aquí practicamos con una institución inventada, así nadie expone información de su oficina; en su trabajo, pregunten antes qué documentos se pueden subir. Dos: comparen fechas, cifras y nombres con el documento original. Tres: lean todo antes de firmar, porque sale con su nombre."),
         ],
         practica: ["Comprueba que ya tienes lista la preparación de abajo: prueba, carpeta y cuentas.", "Descarga los materiales del día y guárdalos en tu carpeta «Taller IA».", "Escribe una tarea de tu oficina que te gustaría hacer más rápido."],
         recursos: ["zip1", "cuaderno"], comprueba: "¿Por qué la IA puede inventar una fecha?",

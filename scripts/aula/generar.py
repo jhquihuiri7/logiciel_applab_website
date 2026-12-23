@@ -126,8 +126,8 @@ d.tabla(["Letra", "Pregunta que responde", "Ejemplo"], [
  ["V · Verificación", "¿Cómo reviso que esté bien?", "Escribe [POR CONFIRMAR] en lo que falte y lista los datos por revisar."]], [3.2, 5.6, 7.6])
 d.h("Antes y después")
 d.caja("**Antes:** Hazme un informe de las actividades.\n**Después:** Actúa como analista administrativo. Redacta un informe de seguimiento para la coordinación de la Institución Alfa. Usa solo la matriz adjunta. Una página, con antecedentes, resultados y conclusiones. Escribe [POR CONFIRMAR] en todo dato ausente y termina con una lista de lo que debo revisar.")
-d.h("Tres reglas que no cambian")
-d.li(["**No subas datos reales:** ni documentos internos, ni datos personales, ni grabaciones sin autorización.", "**Comprueba cada dato:** la IA puede escribir algo falso con mucha seguridad.", "**Tú respondes por el documento:** la respuesta de la IA es un borrador."])
+d.h("Tres recomendaciones para empezar")
+d.li(["**Practica con el caso inventado.** En tu trabajo, pregunta antes qué documentos puedes subir a un asistente.", "**Compara con el original,** sobre todo fechas, cifras y nombres. La IA puede escribir algo falso que suena bien.", "**Lee todo antes de firmar.** El documento sale con tu nombre."])
 d.guardar("D1-guia-rocifv", "solo")
 
 d = Doc("Hoja de comparación de respuestas", "Día 1 · Entregable")
