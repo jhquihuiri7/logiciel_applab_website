@@ -14,7 +14,7 @@ export type Tema = {
   recursos?: RecursoId[];
   recorridos?: RecorridoId[];
   /** Pregunta de cierre para comprobar lo aprendido. */
-  comprueba: string;
+  comprueba?: string;
   /** Se muestra al pulsar «Ver respuesta». */
   respuesta?: string;
   /** Muestra los enlaces oficiales de los cinco asistentes junto a la práctica. */
@@ -31,16 +31,26 @@ export const DIAS: Dia[] = [
     producto: "5 prompts reutilizables y una comparación entre dos respuestas.",
     temas: [
       {
+        titulo: "Bienvenida", minutos: 5, escena: "bienvenida",
+        pasos: [
+          p("Bienvenidos al taller", "Las dos personas que te acompañan.", "Buenas noches y gracias por estar aquí. Preséntense en una frase cada uno: nombre, a qué se dedican y qué parte del taller guían. Después pidan que cada persona escriba en el chat su nombre y dónde trabaja."),
+          p("Cinco días, un producto por día", "Cada clase termina con algo hecho.", "No es un curso de teoría. Cada noche terminan con un documento que pueden usar como modelo en su trabajo. El viernes juntamos todo en un solo expediente."),
+          p("Hoy terminas con esto", "Dos cosas para guardar.", "Al final de esta clase tendrán cinco prompts que podrán usar muchas veces, y habrán comparado dos respuestas para saber en cuál confiar."),
+          p("Cómo vamos a trabajar", "La mayor parte es práctica.", "Tengan un asistente abierto al lado de esta reunión. No hace falta saber de tecnología. Si algo no les sale, escriban en el chat: uno explica y el otro ayuda."),
+        ],
+        practica: ["Escribe en el chat tu nombre y dónde trabajas.", "Anota una tarea de tu oficina que te gustaría hacer más rápido. La usarás en el tema 3.", "Comprueba que ya tienes la preparación de abajo: prueba, cuentas y carpeta."],
+      },
+      {
         titulo: "Qué es la IA generativa y cómo usarla con responsabilidad", minutos: 10, escena: "prediccion",
         pasos: [
           p("Completa la frase", "¿Qué día pondrías tú?", "Pide que respondan en el chat. Nadie tiene el dato: solo están adivinando."),
-          p("La IA hace lo mismo", "Elige la palabra que suena más probable.", "No consulta un archivo ni recuerda el informe. Calcula qué palabra suele venir después."),
+          p("La IA hace lo mismo", "Elige la palabra que suena más probable.", "Si no le das el archivo, adivina: calcula qué palabra suele venir después. Por eso más adelante siempre le adjuntaremos el documento."),
           p("Probable no es verdadero", "Puede escribir algo falso con mucha seguridad.", "Aquí nace el error más común en oficina: copiar una fecha que nadie comprobó."),
           p("Tres recomendaciones para empezar", "Sirven con cualquier asistente.", "¿Recuerdan el informe que se entregó el lunes? Nadie dio ese día: la IA lo inventó y sonaba bien. Por eso recomendamos tres cosas. Uno: aquí practicamos con una institución inventada, así nadie expone información de su oficina; en su trabajo, pregunten antes qué documentos se pueden subir. Dos: comparen fechas, cifras y nombres con el documento original. Tres: lean todo antes de firmar, porque sale con su nombre."),
         ],
-        practica: ["Comprueba que ya tienes lista la preparación de abajo: prueba, carpeta y cuentas.", "Descarga los materiales del día y guárdalos en tu carpeta «Taller IA».", "Escribe una tarea de tu oficina que te gustaría hacer más rápido."],
+        practica: ["Descarga los materiales del día y guárdalos en tu carpeta «Taller IA».", "Piensa en el último documento que enviaste. ¿Qué fecha, cifra o nombre comprobarías dos veces?"],
         recursos: ["zip1", "cuaderno"], comprueba: "¿Por qué la IA puede inventar una fecha?",
-        respuesta: "Porque no consulta un archivo: elige la palabra que suena más probable. Si nadie le dio la fecha, puede escribir una que parece correcta y es falsa.",
+        respuesta: "Porque, si no le das el archivo con la fecha, adivina: elige la palabra que suena más probable. Parece correcta y puede ser falsa.",
       },
       {
         titulo: "Ingreso a ChatGPT, Gemini, Claude, Qwen y DeepSeek", minutos: 15, escena: "asistentes",
@@ -59,23 +69,23 @@ export const DIAS: Dia[] = [
         pasos: [
           p("Un buen pedido tiene seis partes", "Rol, objetivo, contexto, insumos, formato y verificación.", "Compáralo con encargar un trabajo a alguien que llegó hoy a la oficina."),
           p("Quién responde y qué quieres", "Rol y objetivo.", "El rol ajusta el tono. El objetivo evita que responda otra cosa."),
-          p("En qué situación y con qué datos", "Contexto e insumos.", "«Usa solo la matriz adjunta» es la frase que más errores evita."),
+          p("En qué situación y con qué datos", "Contexto e insumos.", "«Usa solo los antecedentes adjuntos» es la frase que más errores evita."),
           p("Cómo lo entrega y cómo lo reviso", "Formato y verificación.", "[POR CONFIRMAR] será nuestra marca durante toda la semana."),
         ],
-        practica: ["Copia el prompt P04 y complétalo para la tarea que escribiste al inicio. Usa nombres, cifras e institución inventados.", "¿No se te ocurre una? Usa esta: un memorando de la Institución Alfa que recuerda al equipo completar la matriz de actividades.", "Envíalo a un asistente.", "Señala en tu prompt cada una de las seis partes."],
+        practica: ["Copia el prompt P04 y complétalo para la tarea que anotaste en la bienvenida. Usa nombres, cifras e institución inventados.", "¿No se te ocurre una? Usa esta: un memorando de la Institución Alfa que recuerda al equipo completar la matriz de actividades.", "Envíalo a un asistente.", "Señala en tu prompt cada una de las seis partes."],
         prompts: ["P04"], recursos: ["guiaPrompt"], comprueba: "¿Qué parte evita que use información de fuera?",
         respuesta: "Los insumos: «usa únicamente el archivo adjunto». La verificación ayuda, porque marca con [POR CONFIRMAR] lo que falta.",
       },
       {
         titulo: "De una consigna vaga a un prompt estructurado", minutos: 20, escena: "mejora",
         pasos: [
-          p("«Hazme un informe»", "Pides poco, recibes algo genérico.", "Hazlo en vivo: envía esta frase y lee la respuesta en voz alta."),
-          p("Agrega rol y contexto", "La respuesta ya habla de tu caso.", "Envía la segunda versión en el mismo chat."),
-          p("Agrega insumos y formato", "Aparecen datos y orden.", "Señala que la mejora no vino de escribir más, sino de escribir lo que faltaba."),
-          p("Agrega la verificación", "Ahora te dice qué no sabe.", "Se mejora por pasos. Nadie escribe el prompt perfecto a la primera."),
+          p("«Hazme un informe»", "Pides poco, recibes algo genérico.", "Hazlo en vivo, en un chat nuevo. Envía: «Hazme un informe de la Institución Alfa». Lee la respuesta en voz alta y pregunta de dónde salió cada dato: no le dimos ninguno."),
+          p("Agrega rol y contexto", "La respuesta ya habla de tu caso.", "Abre otro chat y envía: «Actúa como analista administrativo. Haz un informe de seguimiento de la Institución Alfa para la coordinación». Suena mejor, pero todavía adivina los datos."),
+          p("Agrega insumos y formato", "Aparecen datos y orden.", "Abre otro chat, adjunta los antecedentes y agrega: «Usa solo los antecedentes adjuntos. Una página, con avances por isla y una tabla de datos». Ahora los datos son del caso. La mejora no vino de escribir más, sino de escribir lo que faltaba."),
+          p("Agrega la verificación", "Ahora te dice qué no sabe.", "En el mismo chat agrega: «Escribe [POR CONFIRMAR] en lo que falte y dime si algo se contradice». Se mejora por pasos: nadie escribe el prompt perfecto a la primera."),
         ],
-        practica: ["Escribe un prompt de una línea y guarda la respuesta.", "Usa P05 para saber qué le falta.", "Envía la versión mejorada y compara las dos respuestas."],
-        prompts: ["P05"], comprueba: "¿Qué cambió más la respuesta: el rol, los insumos o el formato?",
+        practica: ["En un chat nuevo envía solo esto: «Hazme un informe de la Institución Alfa». Guarda la respuesta.", "Pega esa misma línea en P05 para saber qué le falta.", "Descarga los antecedentes. En otro chat, adjúntalos y envía la versión mejorada.", "Compara las dos respuestas."],
+        prompts: ["P05"], recursos: ["antecedentes"], comprueba: "¿Qué cambió más la respuesta: el rol, los insumos o el formato?",
         respuesta: "Casi siempre los insumos, porque la respuesta deja de ser genérica y habla de tus datos. El rol cambia el tono y el formato cambia el orden. Compáralo con lo que viste en la tuya.",
       },
       {
@@ -86,7 +96,7 @@ export const DIAS: Dia[] = [
           p("Lo que no se puede afirmar", "Es una opinión o alguien duda.", "«Creo que el lunes» no es una fecha. Se escribe [POR CONFIRMAR]."),
           p("Una tabla de hechos", "Primero se ordena, después se redacta.", "Este orden es el que usaremos en todos los documentos del curso."),
         ],
-        practica: ["Descarga los antecedentes y adjúntalos, o pega el texto.", "Usa P01 para redactar, P02 para encontrar vacíos y P03 para extraer hechos.", "Resalta en amarillo lo que la IA no pudo comprobar.", "Hay una contradicción escondida. Encuéntrala."],
+        practica: ["Abre un chat nuevo y adjunta los mismos antecedentes del tema anterior, o pega el texto.", "Usa P01 para redactar, P02 para encontrar vacíos y P03 para extraer hechos.", "Resalta en amarillo lo que la IA no pudo comprobar.", "Hay una contradicción escondida. Encuéntrala."],
         prompts: ["P01", "P02", "P03"], recursos: ["antecedentes"], comprueba: "¿Cuál es la contradicción y qué escribirías en el informe?",
         respuesta: "Los talleres de Isla Sur: las notas dicen 3 de 6 y también que ya se hicieron 4. Solo con las notas no se puede saber cuál vale. Se escribe [POR CONFIRMAR] y se revisa la matriz de actividades.",
       },

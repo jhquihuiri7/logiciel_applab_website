@@ -34,7 +34,7 @@ export default async function Aula({ searchParams }: { searchParams: Promise<{ d
                 <span className="text-[15px] font-medium text-[var(--ia-accent)]">Día {d.n} · {d.dia} {d.fecha}</span>
                 <span className={cn(sora.className, "mt-2 text-[21px] font-semibold leading-[1.3] tracking-[-0.02em]")}>{d.titulo}</span>
                 <span className="mt-2.5 text-[15.5px] leading-[1.55] text-[#59565F]">Terminas con: {d.producto.charAt(0).toLowerCase() + d.producto.slice(1)}</span>
-                <span className="mt-auto flex items-center justify-between pt-5 text-[15px] font-medium">{d.temas.length} temas<ArrowRight aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-1" /></span>
+                <span className="mt-auto flex items-center justify-between pt-5 text-[15px] font-medium">{d.temas.filter((t) => t.escena !== "bienvenida").length} temas<ArrowRight aria-hidden="true" className="size-5 transition-transform group-hover:translate-x-1" /></span>
               </span>
             </Link>
           </li>
