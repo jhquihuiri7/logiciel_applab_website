@@ -16,18 +16,18 @@ export default function Hero() {
   return (
     <header
       id="inicio"
-      className="mx-auto grid w-full max-w-[1408px] gap-7 rounded-[28px] bg-[linear-gradient(180deg,#E3D9F5_0%,#ECE6F8_40%,#F7F5FC_76%,#FEFDFF_100%)] p-3.5 lg:grid-cols-2"
+      className="mx-auto grid w-full max-w-[1408px] gap-7 rounded-[28px] bg-[linear-gradient(180deg,#E3D9F5_0%,#ECE6F8_40%,#F7F5FC_76%,#FEFDFF_100%)] p-3.5 lg:grid-cols-[450px_minmax(0,1fr)]"
     >
-      <div className="relative min-h-[540px] overflow-hidden rounded-[22px] bg-[#BCA6E0] sm:min-h-[640px] lg:min-h-[772px]">
+      <div className="relative mx-auto aspect-[9/16] w-full max-w-[450px] self-center overflow-hidden rounded-[22px] bg-[#D9CFC4]">
         <Image
           src={photo.src}
           alt={photo.alt}
           fill
           priority
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 480px) 450px, 100vw"
           className="object-cover"
         />
-        {photo.video ? <VideoPortada src={photo.video} /> : photo.bucle && <FotoViva src={photo.bucle} />}
+        {photo.video ? <VideoPortada src={photo.video} enlace={LINKS.enroll} /> : photo.bucle && <FotoViva src={photo.bucle} />}
       </div>
 
       <div className="flex min-w-0 flex-col px-2 pb-3.5 pt-1 lg:pl-5">

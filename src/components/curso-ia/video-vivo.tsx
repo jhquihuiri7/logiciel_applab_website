@@ -1,8 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Volume2, VolumeX } from "lucide-react";
+import { RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+/** Segundo en que el video muestra su botón "Inscríbete aquí". */
+const BOTON_DESDE = 20;
 
 const movimientoReducido = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -50,12 +53,15 @@ export function FotoViva({ src }: { src: string }) {
  * Video de la portada, sin controles de reproducción. Suena solo cuando el
  * navegador lo permite; si no, empieza en silencio y activa el sonido con el
  * primer clic o toque en la página. Al salir de pantalla se pausa y, al volver,
- * continúa donde quedó.
+ * continúa donde quedó. Al terminar se queda en el cierre, con el botón de
+ * inscripción que trae dibujado: encima va un enlace real.
  */
-export function VideoPortada({ src }: { src: string }) {
+export function VideoPortada({ src, enlace }: { src: string; enlace: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [mudo, setMudo] = useState(true);
   const [visible, setVisible] = useState(false);
+  const [terminado, setTerminado] = useState(false);
+  const [cierre, setCierre] = useState(false);
   /** Lo que la persona eligió con el botón manda sobre lo automático. */
   const eligio = useRef(false);
 
@@ -135,20 +141,34 @@ export function VideoPortada({ src }: { src: string }) {
         disablePictureInPicture
         preload="auto"
         aria-label="Video de presentación del curso"
-        onPlaying={() => setVisible(true)}
-        onEnded={() => setVisible(false)}
+        onPlaying={() => {
+          setVisible(true);
+          setTerminado(false);
+        }}
+        onEnded={() => setTerminado(true)}
+        onTimeUpdate={(e) => setCierre(e.currentTarget.currentTime >= BOTON_DESDE)}
         onVolumeChange={(e) => setMudo(e.currentTarget.muted)}
         className={cn("absolute inset-0 size-full object-cover transition-opacity duration-500", visible ? "opacity-100" : "opacity-0")}
       />
+      {visible && cierre && (
+        <a
+          href={enlace}
+          aria-label="Inscríbete aquí"
+          className="absolute left-[13%] top-[78.5%] z-10 h-[13%] w-[74%] rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]"
+        />
+      )}
       <button
         type="button"
         data-sonido
         onClick={alternar}
-        aria-label={!visible ? "Ver el video con sonido" : mudo ? "Activar sonido" : "Silenciar"}
-        className="absolute bottom-5 right-5 z-10 inline-flex h-12 min-w-12 items-center justify-center gap-2 rounded-full bg-white/90 px-3.5 text-[14px] font-medium text-[#1A1426] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]"
+        aria-label={!visible ? "Ver el video con sonido" : terminado ? "Ver el video otra vez" : mudo ? "Activar sonido" : "Silenciar"}
+        className="absolute bottom-3 right-3 z-10 inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-white/90 px-3.5 text-[14px] font-medium text-[#1A1426] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]"
       >
-        {visible && !mudo ? <Volume2 aria-hidden="true" className="size-5" strokeWidth={1.8} /> : <VolumeX aria-hidden="true" className="size-5" strokeWidth={1.8} />}
-        {!visible ? "Ver video" : mudo ? "Activar sonido" : null}
+        {terminado ? <RotateCcw aria-hidden="true" className="size-5" strokeWidth={1.8} /> : visible && !mudo ? <Volume2 aria-hidden="true" className="size-5" strokeWidth={1.8} /> : <VolumeX aria-hidden="true" className="size-5" strokeWidth={1.8} />}
+        {/* En el celular, al final queda solo el ícono para no tapar la dirección escrita en el video. */}
+        <span className={cn("empty:hidden", visible && cierre && "max-sm:hidden")}>
+          {!visible ? "Ver video" : terminado ? "Ver otra vez" : mudo ? "Activar sonido" : null}
+        </span>
       </button>
     </>
   );

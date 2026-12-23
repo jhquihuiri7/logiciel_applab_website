@@ -111,9 +111,11 @@ export const contentsLabel = (item: CourseModule) => `${item.syllabus.length} co
 /** Fotos del hero y de la sección de metodología. */
 export const IMAGES: { hero: CourseImage; mentor: CourseImage } = {
   hero: {
-    src: "/images/curso-ia/hero.webp",
-    alt: "Profesional sonriente sosteniendo una tableta sobre fondo lavanda",
-    // Cuando esté el video grabado, agrega `video: "/videos/curso-ia/portada.mp4"`.
+    // Cuadro del propio video: es lo que se ve mientras carga.
+    src: "/images/curso-ia/portada-video.webp",
+    alt: "Docente del taller en una oficina con libros y plantas, con los brazos abiertos",
+    // Vertical 9:16. Trae escritas la fecha y la dirección: si cambian, hay que rehacerlo.
+    video: "/videos/curso-ia/portada.mp4",
   },
   mentor: {
     src: "/images/curso-ia/instructor.webp",
