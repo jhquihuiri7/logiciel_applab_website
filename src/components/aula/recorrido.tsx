@@ -186,7 +186,7 @@ function Oficina({ v, foco, tocar }: { v: Record<string, string | boolean | unde
 }
 
 /** Ventana con el recorrido. Se avanza pulsando la zona iluminada, como en el tutorial de un juego. */
-export default function RecorridoGuiado({ id, onClose }: { id: RecorridoId; onClose: () => void }) {
+export default function RecorridoGuiado({ id, onClose }: { id: RecorridoId; onClose: (terminado: boolean) => void }) {
   const r: Recorrido = RECORRIDOS[id];
   const dialogo = useRef<HTMLDialogElement>(null);
   const [n, setN] = useState(0);
@@ -216,7 +216,7 @@ export default function RecorridoGuiado({ id, onClose }: { id: RecorridoId; onCl
     <dialog
       ref={dialogo}
       data-recorrido
-      onClose={onClose}
+      onClose={() => onClose(fin)}
       aria-labelledby="recorrido-titulo"
       className="m-auto max-h-[96dvh] w-[calc(100%_-_20px)] max-w-[980px] overflow-y-auto rounded-[24px] bg-white p-4 text-[#1A1426] backdrop:bg-[#1A1426]/70 sm:p-6"
     >

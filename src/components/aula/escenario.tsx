@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
-import { ArrowLeft, ArrowRight, Hammer, Maximize2, Minimize2, NotebookPen } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Hammer, Maximize2, Minimize2, NotebookPen } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { sora } from "@/components/curso-ia/fonts";
 import type { Dia } from "./dias";
 import { ESCENAS } from "./escenas";
+import "./guia.css";
 import Lienzo from "./lienzo";
 
 type Props = {
@@ -16,13 +17,17 @@ type Props = {
   ir: (tema: number, paso: number) => void;
   notas: boolean;
   alPracticar: () => void;
+  /** La práctica del tema está sin hacer: después de la última lámina se pasa a ella. */
+  pendiente: boolean;
+  /** Con la guía abierta, el teclado no mueve las láminas. */
+  quieto: boolean;
 };
 
 const redondo =
   "grid size-12 shrink-0 place-items-center rounded-full border border-[#1A1426]/20 bg-white text-[#1A1426] transition-colors hover:border-[#1A1426] disabled:opacity-35 disabled:hover:border-[#1A1426]/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]";
 
 /** Diapositiva animada. Avanza con clic, flechas, barra espaciadora o un control de presentaciones. */
-export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: Props) {
+export default function Escenario({ dia, tema, paso, ir, notas, alPracticar, pendiente, quieto }: Props) {
   const caja = useRef<HTMLElement>(null);
   const [grande, setGrande] = useState(false);
   const [verNotas, setVerNotas] = useState(false);
@@ -31,12 +36,8 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
   const ultimo = paso === t.pasos.length - 1;
   const Escena = ESCENAS[t.escena];
   const primero = tema === 0 && paso === 0;
-  const final = tema === dia.temas.length - 1 && ultimo;
+  const final = tema === dia.temas.length - 1 && ultimo && !pendiente;
 
-  const sigue = useCallback(() => {
-    if (!ultimo) ir(tema, paso + 1);
-    else if (!final) ir(tema + 1, 0);
-  }, [ultimo, final, ir, tema, paso]);
   const vuelve = useCallback(() => {
     if (paso > 0) ir(tema, paso - 1);
     else if (tema > 0) ir(tema - 1, dia.temas[tema - 1].pasos.length - 1);
@@ -46,6 +47,15 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
     setGrande(false);
     if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
   }, []);
+  const practicar = useCallback(() => {
+    cerrar();
+    alPracticar();
+  }, [cerrar, alPracticar]);
+  const sigue = useCallback(() => {
+    if (!ultimo) ir(tema, paso + 1);
+    else if (pendiente) practicar();
+    else if (!final) ir(tema + 1, 0);
+  }, [ultimo, pendiente, practicar, final, ir, tema, paso]);
   const alternar = useCallback(() => {
     if (grande) return cerrar();
     setGrande(true);
@@ -72,6 +82,7 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
   }, [grande]);
 
   useEffect(() => {
+    if (quieto) return;
     const tecla = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement;
       if (e.ctrlKey || e.metaKey || e.altKey || el.closest("input, textarea, select, audio, dialog, [data-recorrido]")) return;
@@ -86,7 +97,7 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
     };
     window.addEventListener("keydown", tecla);
     return () => window.removeEventListener("keydown", tecla);
-  }, [sigue, vuelve, alternar, cerrar, grande]);
+  }, [sigue, vuelve, alternar, cerrar, grande, quieto]);
 
   return (
     <MotionConfig reducedMotion="user">
@@ -125,15 +136,18 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
               <button
                 type="button"
                 tabIndex={ultimo ? 0 : -1}
-                onClick={() => {
-                  cerrar();
-                  alPracticar();
-                }}
-                className="inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--ia-accent)] px-5 text-[16px] font-semibold text-white hover:bg-[#8305BE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]"
+                onClick={practicar}
+                className={cn(ultimo && pendiente && "aula-pulso", "inline-flex h-12 items-center gap-2.5 rounded-full bg-[var(--ia-accent)] px-5 text-[16px] font-semibold text-white hover:bg-[#8305BE] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1426]")}
               >
                 <Hammer aria-hidden="true" className="size-5" strokeWidth={2} />
                 Ir a la práctica
               </button>
+              {pendiente && (
+                <span className="inline-flex basis-full items-center gap-2 pl-5 text-[15px] font-semibold text-[#7A04B3]">
+                  <motion.span aria-hidden="true" animate={{ y: [0, -5, 0] }} transition={{ duration: 1.1, repeat: Infinity }}><ArrowUp className="size-5" /></motion.span>
+                  Haz clic aquí
+                </span>
+              )}
             </div>
           </div>
           <div aria-hidden="true" className={cn("order-1 select-none md:order-2", grande && "landscape:order-2 md:h-full landscape:h-full")}>
@@ -155,7 +169,7 @@ export default function Escenario({ dia, tema, paso, ir, notas, alPracticar }: P
           <button type="button" onClick={vuelve} disabled={primero} aria-label="Anterior" className={redondo}>
             <ArrowLeft aria-hidden="true" className="size-5" />
           </button>
-          <button type="button" onClick={sigue} disabled={final} aria-label={ultimo ? "Siguiente tema" : "Siguiente"} className={cn(redondo, "border-[var(--ia-accent)] bg-[var(--ia-accent)] text-white hover:bg-[#8305BE]")}>
+          <button type="button" onClick={sigue} disabled={final} aria-label={!ultimo ? "Siguiente" : pendiente ? "Pasar a la práctica" : "Siguiente tema"} className={cn(redondo, "border-[var(--ia-accent)] bg-[var(--ia-accent)] text-white hover:bg-[#8305BE]")}>
             <ArrowRight aria-hidden="true" className="size-5" />
           </button>
           <div className="flex items-center" role="group" aria-label="Pasos">

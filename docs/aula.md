@@ -16,12 +16,15 @@ Sin `AULA_CODIGO_DOCENTE`, nadie ve el material docente en producción. En las v
 - Avanza con clic, flechas, barra espaciadora o un control de presentaciones. `F` abre la pantalla completa.
 - El botón de notas muestra qué decir en cada paso. Al compartir pantalla, usa la pantalla completa: ahí no aparecen.
 - «Ir a la práctica» sale de la pantalla completa y baja a los ejercicios del tema.
+- Después de la última lámina, avanzar una vez más también lleva a la práctica. Si ya pasaste por ella, va al siguiente tema.
+- En la práctica empieza la guía paso a paso (driver.js): ilumina la tarea, el prompt, el archivo o la herramienta que toca. Se cierra con la X o Esc y se retoma con «Continuar donde me quedé». El avance se guarda en el navegador de cada persona.
 
 ## Cambiar contenido
 
 - Textos, notas, tiempos y ejercicios: `src/components/aula/dias.ts`.
 - Animaciones: `src/components/aula/escenas.tsx` (una por tema, lienzo de 800 × 600).
 - Tutoriales guiados: `src/components/aula/recorridos-datos.ts`.
+- Guía paso a paso: cada tarea se escribe en `dias.ts` con `h("texto", ...acciones)`; los tipos de acción están en `Accion`. Los textos de los globos están en `src/components/aula/pasos-guia.ts`.
 - Prompts: `contenido/aula/prompts.json`.
 - Archivos descargables: `contenido/aula/recursos`. Se generan con `scripts/aula/generar.py` a partir de `scripts/aula/caso.py`, para que las cifras coincidan en todos. Si reemplazas uno a mano, conserva el nombre.
 
