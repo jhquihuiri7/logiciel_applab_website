@@ -1,0 +1,32 @@
+/* Globo de la guía, con el estilo del aula. */
+.driver-popover.aula-guia {
+  width: min(350px, calc(100vw - 24px));
+  max-width: none;
+  padding: 20px;
+  border-radius: 20px;
+  color: #1a1426;
+  box-shadow: 0 18px 50px rgb(26 20 38 / 0.35);
+}
+.aula-guia .driver-popover-title { font-size: 18px; font-weight: 600; line-height: 1.3; padding-right: 34px; }
+.aula-guia .driver-popover-description { margin-top: 6px; font-size: 16px; line-height: 1.5; color: #4a4650; }
+.aula-guia .driver-popover-close-btn { width: 44px; height: 44px; top: 6px; right: 6px; line-height: 44px; font-size: 24px; color: #59565f; border-radius: 22px; }
+.aula-guia .driver-popover-close-btn:focus-visible { outline: 2px solid #1a1426; }
+.aula-guia .driver-popover-footer { margin-top: 16px; gap: 10px; flex-wrap: wrap; }
+.aula-guia .driver-popover-progress-text { font-size: 14px; color: #59565f; white-space: nowrap; }
+.aula-guia .driver-popover-navigation-btns { gap: 8px; }
+.aula-guia .driver-popover-footer-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 22px; border: 1px solid rgb(26 20 38 / 0.2); font-size: 15px; font-weight: 500; text-shadow: none; }
+.aula-guia .driver-popover-navigation-btns button + button { margin: 0; }
+.aula-guia .driver-popover-footer-btn:focus-visible { outline: 2px solid #1a1426; outline-offset: 2px; }
+.aula-guia .driver-popover-next-btn { background: #9e06e4; border-color: #9e06e4; color: #fff; font-weight: 600; }
+.aula-guia .driver-popover-next-btn:hover, .aula-guia .driver-popover-next-btn:focus-visible { background: #8305be; color: #fff; }
+/* Si lo que toca es pulsar el elemento iluminado, el botón del globo pasa a segundo plano. */
+.aula-guia-clic .driver-popover-next-btn { background: #fff; border-color: rgb(26 20 38 / 0.2); color: #1a1426; }
+.aula-guia-clic .driver-popover-next-btn:hover, .aula-guia-clic .driver-popover-next-btn:focus-visible { background: #f5f0fc; color: #1a1426; }
+
+/* Señal sobre «Ir a la práctica». */
+@keyframes aula-pulso {
+  0% { box-shadow: 0 0 0 0 rgb(158 6 228 / 0.55); }
+  70%, 100% { box-shadow: 0 0 0 16px rgb(158 6 228 / 0); }
+}
+.aula-pulso { animation: aula-pulso 1.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .aula-pulso { animation: none; box-shadow: 0 0 0 4px rgb(158 6 228 / 0.3); } }
