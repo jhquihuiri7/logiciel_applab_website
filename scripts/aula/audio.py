@@ -2,9 +2,9 @@
 import sys, json, wave, io, subprocess, glob
 import numpy as np
 from piper import PiperVoice, SynthesisConfig
-from caso import REUNION, T, E, D, M
+from caso3 import REUNION, L, A, P, S, R
 V, OUT = sys.argv[1], sys.argv[2]
-VOCES = {M: ("es_AR-daniela-high", 0, 1.0), T: ("es_MX-ald-medium", 0, 1.0), E: ("es_ES-sharvard-medium", 1, 1.05), D: ("es_ES-davefx-medium", 0, 1.0)}
+VOCES = {L: ("es_AR-daniela-high", 0, 1.0), A: ("es_MX-ald-medium", 0, 1.0), P: ("es_ES-sharvard-medium", 1, 1.05), S: ("es_ES-davefx-medium", 0, 1.0), R: ("es_MX-claude-high", 0, 1.0)}
 SR = 22050
 cargadas = {}
 def voz(n):

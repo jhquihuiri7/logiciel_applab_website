@@ -616,7 +616,7 @@ const consentimiento: Escena = ({ p }) => (
 );
 
 const escucha: Escena = ({ p }) => {
-  const B = [["Propongo comprar dos escáneres", "Tomás", "Propuesta", "am"], ["Hoy no lo podemos aprobar", "Elena", "No aprobado", "ro"], ["Entrego la matriz el viernes 13", "Tomás", "Compromiso", "ok"], ["Comunicado sin cifras. Aprobado", "Marina", "Acuerdo", "ok"]] as const;
+  const B = [["Propongo colocar piedras en la playa", "Rosa, vecina", "Propuesta", "am"], ["Hoy no lo podemos aprobar", "Paula, Parque Nacional", "No aprobado", "ro"], ["Entrego el plano el viernes 8", "Andrés, Municipio", "Compromiso", "ok"], ["Se compararán tres opciones", "Lucía, Consejo de Gobierno", "Acuerdo", "ok"]] as const;
   const F = { am: [K.am, K.amf], ro: [K.ro, K.rof], ok: [K.ok, K.okf] } as const;
   return (
     <>
@@ -639,12 +639,12 @@ const escucha: Escena = ({ p }) => {
 
 const audioTexto: Escena = ({ p }) => (
   <>
-    <Caja x={p === 0 ? 150 : 20} y={p === 0 ? 170 : 30} w={p === 0 ? 500 : 300} h={p === 0 ? 220 : 170} fondo={K.o} r={26} color={K.b} centro><Onda x={p === 0 ? 60 : 30} y={p === 0 ? 40 : 28} w={p === 0 ? 380 : 240} h={p === 0 ? 100 : 66} n={28} c={K.s} vivo={p < 2} /><span style={{ marginTop: p === 0 ? 142 : 92, fontSize: 22 }}>Reunión, 4 min 14 s</span></Caja>
+    <Caja x={p === 0 ? 150 : 20} y={p === 0 ? 170 : 30} w={p === 0 ? 500 : 300} h={p === 0 ? 220 : 170} fondo={K.o} r={26} color={K.b} centro><Onda x={p === 0 ? 60 : 30} y={p === 0 ? 40 : 28} w={p === 0 ? 380 : 240} h={p === 0 ? 100 : 66} n={28} c={K.s} vivo={p < 2} /><span style={{ marginTop: p === 0 ? 142 : 92, fontSize: 22 }}>Reunión, 4 min 52 s</span></Caja>
     <Flecha ver={p >= 1} de={[170, 208]} a={[170, 262]} />
     <Caja ver={p >= 1} x={70} y={272} w={200} h={150} fondo={K.b} borde="#D9CDE9" r={24} centro tam={24} peso={600}><Logo n="gemini" t={62} /><span style={{ marginTop: 8 }}>Gemini</span></Caja>
     <Flecha ver={p >= 2} de={[276, 346]} a={[356, 300]} />
     <Papel ver={p >= 2} x={370} y={30} w={410} h={p >= 3 ? 390 : 540} titulo="Transcripción" tono={K.a} desde="derecha">
-      {[["00:18", "Tomás Vera, técnico de campo."], ["01:05", "¿Ya podemos informar el avance?"], ["01:09", "Todavía no. Faltan datos."], ["01:33", "La entrego el viernes trece."]].map(([m, t], i) => (
+      {[["00:16", "Andrés Molina, de obras públicas."], ["01:17", "¿Cuántos metros mediría el muro?"], ["01:22", "Todavía no. Falta un plano."], ["01:37", "Lo entrego el viernes ocho."]].map(([m, t], i) => (
         <div key={m} style={{ fontSize: 22, marginTop: 7 }}><motion.b initial={{ opacity: 0 }} animate={{ opacity: p >= 2 ? 1 : 0 }} transition={{ delay: 0.2 + i * 0.4 }} style={{ color: K.a, fontWeight: 600 }}>{m} </motion.b><Escribe t={t} ver={p >= 2} d={0.3 + i * 0.4} /></div>
       ))}
     </Papel>
@@ -653,7 +653,7 @@ const audioTexto: Escena = ({ p }) => (
 );
 
 const revision: Escena = ({ p }) => {
-  const E = [["Tomás", "Rivera", "Vera", "Nombre", 1], ["viernes", "quince", "trece", "Fecha", 2], ["La compra", "queda", "NO queda", "Negación", 3]] as const;
+  const E = [["Andrés", "Medina", "Molina", "Nombre", 1], ["viernes", "diez", "ocho", "Fecha", 2], ["Poner piedras", "queda", "NO queda", "Negación", 3]] as const;
   return (
     <>
       <Caja x={30} y={14} tam={24} peso={600} color={K.g}>Lo que escribió la IA</Caja>
@@ -661,7 +661,7 @@ const revision: Escena = ({ p }) => {
         <Caja key={t} x={30} y={62 + i * 172} w={740} h={150} d={i * 0.15} fondo={K.b} borde={p >= en ? K.ok : "#D9CDE9"} r={22} relleno="0 30px">
           <Fila sep={14}>
             <motion.span initial={false} animate={{ backgroundColor: p >= en ? K.a : K.s, color: p >= en ? K.b : K.o }} style={{ borderRadius: 10, padding: "6px 14px", fontSize: 21, fontWeight: 600, width: 128, textAlign: "center" }}>{t}</motion.span>
-            <span style={{ fontSize: 30, fontWeight: 600, marginLeft: 14 }}>{a} <Tacha ver={p >= en}>{m}</Tacha>{i === 2 ? " aprobada" : ""}</span>
+            <span style={{ fontSize: 30, fontWeight: 600, marginLeft: 14 }}>{a} <Tacha ver={p >= en}>{m}</Tacha>{i === 2 ? " aprobado" : ""}</span>
           </Fila>
           <motion.div initial={false} animate={{ opacity: p >= en ? 1 : 0, y: p >= en ? 0 : 14 }} transition={{ delay: p >= en ? 0.35 : 0 }} style={{ marginLeft: 156, marginTop: 8, fontSize: 28, fontWeight: 700, color: K.ok }}>{b}</motion.div>
         </Caja>
@@ -671,7 +671,7 @@ const revision: Escena = ({ p }) => {
 };
 
 const acta: Escena = ({ p }) => {
-  const S = [["Fecha y asistentes", "Lunes 9 de noviembre, 4 personas", 0], ["Acuerdos", "No informar porcentajes. Comunicado sin cifras.", 1], ["Compromisos", "4, con responsable y fecha", 2], ["No se aprobó", "Compra de dos escáneres", 3]] as const;
+  const S = [["Fecha y asistentes", "Martes 22 de diciembre, 5 personas", 0], ["Acuerdos", "Sin cifras hasta tener el plano. Comparar tres opciones.", 1], ["Compromisos", "4, con responsable y fecha", 2], ["No se aprobó", "Construir el muro ni colocar piedras", 3]] as const;
   return (
     <>
       <Papel x={110} y={10} w={580} h={580} titulo="Acta de reunión" tono={K.o}>
@@ -687,7 +687,7 @@ const acta: Escena = ({ p }) => {
   );
 };
 
-const COMP = [["Matriz completa", "Tomás", "vie 13"], ["Consolidado de gasto", "Elena", "lun 16"], ["Borrador del comunicado", "Diego", "mié 18"], ["Oficio a Beta", "Marina", "vie 20"]] as const;
+const COMP = [["Plano con medidas", "Andrés", "vie 8"], ["Requisitos y mapa", "Paula", "lun 11"], ["Lista de casas y negocios", "Rosa", "mié 13"], ["Borrador del perfil", "Lucía", "vie 22"]] as const;
 const matriz: Escena = ({ p }) => (
   <>
     <Caja x={20} y={20} w={760} h={64} fondo={K.o} color={K.b} relleno="0 24px"><div style={{ display: "grid", gridTemplateColumns: "1fr 170px 130px", fontSize: 23, fontWeight: 600 }}><span>Qué</span><span>Quién</span><span>Cuándo</span></div></Caja>
@@ -698,8 +698,8 @@ const matriz: Escena = ({ p }) => (
         </div>
       </Caja>
     ))}
-    <Caja ver={p === 2} x={20} y={486} w={760} h={92} fondo={K.amf} color={K.am} tam={23} centro peso={600} d={0.6}>«El quince… no, perdón. El viernes trece». Vale la última fecha.</Caja>
-    <Caja ver={p >= 3} x={20} y={486} w={760} h={92} fondo={K.rof} color={K.ro} tam={25} centro peso={600}><Fila sep={16}><Signo si={false} /><Tacha ver d={0.5}>Comprar dos escáneres</Tacha><span>no entra</span></Fila></Caja>
+    <Caja ver={p === 2} x={20} y={486} w={760} h={92} fondo={K.amf} color={K.am} tam={23} centro peso={600} d={0.6}>«El diez… no, perdón. El viernes ocho». Vale la última fecha.</Caja>
+    <Caja ver={p >= 3} x={20} y={486} w={760} h={92} fondo={K.rof} color={K.ro} tam={25} centro peso={600}><Fila sep={16}><Signo si={false} /><Tacha ver d={0.5}>Colocar piedras en la playa</Tacha><span>no entra</span></Fila></Caja>
   </>
 );
 
@@ -709,13 +709,13 @@ const triangulo: Escena = ({ p }) => {
     <>
       {N.map(([t, x, y], i) => (
         <Papel key={t} ver={i < 3 || p >= 1} x={x} y={y} w={220} h={150} d={i * 0.12} titulo={t} tono={K.a}>
-          <motion.span key={`${i}-${p === 2 && i === 3}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ fontSize: 27, fontWeight: 700, marginTop: 8 }}><Marca ver={p === 2 || p >= 3} tono={p === 2 && i === 3 ? "ro" : "ok"} d={i * 0.15}>{p === 2 && i === 3 ? "viernes 15" : "viernes 13"}</Marca></motion.span>
+          <motion.span key={`${i}-${p === 2 && i === 3}`} initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ fontSize: 27, fontWeight: 700, marginTop: 8 }}><Marca ver={p === 2 || p >= 3} tono={p === 2 && i === 3 ? "ro" : "ok"} d={i * 0.15}>{p === 2 && i === 3 ? "viernes 10" : "viernes 8"}</Marca></motion.span>
         </Papel>
       ))}
       <Flecha de={[300, 176]} a={[170, 244]} d={0.5} /><Flecha de={[400, 176]} a={[400, 244]} d={0.6} />
       <Flecha ver={p >= 1} de={[500, 176]} a={[640, 244]} d={0.3} />
       <Caja ver={p === 1} x={90} y={450} w={620} h={90} fondo={K.a} color={K.b} centro tam={26} peso={600}>El correo copia la matriz, sin reescribirla</Caja>
-      <Caja ver={p === 2} x={90} y={450} w={620} h={90} fondo={K.ro} color={K.b} centro tam={26} peso={600} d={0.5}>Diferencia: el correo dice 15</Caja>
+      <Caja ver={p === 2} x={90} y={450} w={620} h={90} fondo={K.ro} color={K.b} centro tam={26} peso={600} d={0.5}>Diferencia: el correo dice 10</Caja>
       <Caja ver={p >= 3} x={90} y={450} w={620} h={90} fondo={K.ok} color={K.b} centro tam={26} peso={600} d={0.5}>Los cuatro dicen lo mismo. Ya se puede enviar</Caja>
     </>
   );
@@ -861,7 +861,7 @@ const plan: Escena = ({ p }) => {
 
 const consistencia: Escena = ({ p }) => (
   <>
-    {([["Acta", "La compra NO se aprobó"], ["Informe", p >= 2 ? "La compra NO se aprobó" : "Se comprarán dos escáneres"], ["Correo", "La compra NO se aprobó"]] as const).map(([t, x], i) => (
+    {([["Acta", "Las piedras NO se aprobaron"], ["Informe", p >= 2 ? "Las piedras NO se aprobaron" : "Se colocarán piedras"], ["Correo", "Las piedras NO se aprobaron"]] as const).map(([t, x], i) => (
       <Papel key={t} x={15 + i * 262} y={60} w={246} h={260} titulo={t} tono={K.a} d={i * 0.15}>
         <Renglon /><div style={{ fontSize: 25, fontWeight: 600, margin: "8px 0" }}><Marca ver={p >= 1} tono={i === 1 && p === 1 ? "ro" : "ok"} d={i * 0.15}>{x}</Marca></div><Renglon w="80%" /><Renglon w="55%" />
       </Papel>

@@ -252,7 +252,7 @@ export const MODULES: {
         "Correo de seguimiento y auditoría del acta.",
       ],
       workshop:
-        "Transcribir el audio de una reunión simulada de unos cinco minutos y elaborar el acta, la matriz de cuatro compromisos y el correo de seguimiento, sin registrar como aprobado lo que solo se propuso.",
+        "Transcribir el audio de una reunión simulada sobre la erosión de la playa en Isabela y elaborar el acta, la matriz de cuatro compromisos y el correo de seguimiento, sin registrar como aprobado lo que solo se propuso.",
       product: "Transcripción cotejada, borrador de acta, matriz de 4 compromisos y correo de seguimiento.",
     },
     {
@@ -387,9 +387,9 @@ export const PROMPTS: {
     },
     {
       label: "P15",
-      title: "Acta de reunión",
+      title: "Acta con tu plantilla",
       slug: "actas",
-      text: "Elabora un BORRADOR de acta de reunión con fecha, modalidad, asistentes, orden del día, desarrollo resumido, acuerdos, compromisos, observaciones y cierre. Utiliza únicamente la transcripción adjunta. Lo no identificado debe figurar [POR CONFIRMAR]. Incluye una alerta si se confunde propuesta con acuerdo.",
+      text: "Te adjunto la transcripción corregida y mi plantilla de acta. Llena la plantilla sin cambiar sus títulos ni su orden. Usa solo la transcripción. En «Acuerdos aprobados» incluye únicamente lo que se aceptó de forma expresa, y en «Temas tratados que NO se aprobaron», cada propuesta rechazada con su motivo. Escribe [POR CONFIRMAR] en lo que no conste. Mantén la palabra BORRADOR. Entrégala en Word; si no puedes crear el archivo, escribe el texto completo, sección por sección.",
     },
     {
       label: "P22",
