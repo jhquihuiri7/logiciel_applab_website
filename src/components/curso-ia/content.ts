@@ -211,7 +211,7 @@ export const MODULES: {
       slug: "redaccion",
       day: "02",
       focus: "Martes",
-      title: "Informes, memorandos, oficios y correos institucionales",
+      title: "Informes, memorandos y oficios con tu formato",
       duration: "2 horas",
       image: {
         src: "/images/curso-ia/dia-02.webp",
@@ -220,16 +220,16 @@ export const MODULES: {
       },
       syllabus: [
         "Lectura crítica del caso: qué está confirmado y qué queda [POR CONFIRMAR].",
-        "Informe de seguimiento con antecedentes, resultados y evidencias.",
-        "Oficio y memorando: estructura y diferencias de uso.",
-        "Correo institucional breve, específico y verificable.",
-        "Revisión y resumen de documentos extensos con Claude.",
-        "Edición y formato del documento en Google Docs o Word.",
-        "Control de calidad cruzado del borrador.",
+        "Resumen de normas y documentos extensos con Claude.",
+        "Revisión de un inventario de Excel con ayuda de la IA.",
+        "Informe técnico hecho con el formato de tu institución.",
+        "Memorando y oficio con la estructura de Quipux.",
+        "Control de calidad cruzado antes de enviar.",
+        "El mismo trámite con otra oficina, para medir el tiempo que ahorras.",
       ],
       workshop:
-        "Convertir los antecedentes del caso ficticio de la Institución Alfa en un informe, un oficio o memorando y un correo, sin inventar números, firmas ni normas.",
-      product: "Expediente con informe, oficio o memorando y correo revisados.",
+        "Revisar un inventario simulado de 40 filas y obtener el informe, el memorando y el oficio con formatos que ya existen, sin inventar números, firmas ni normas.",
+      product: "Inventario revisado, informe, memorando y oficio listos para enviar.",
     },
     {
       slug: "actas",
@@ -381,9 +381,9 @@ export const PROMPTS: {
   items: [
     {
       label: "P07",
-      title: "Informe técnico",
+      title: "Informe con tu formato",
       slug: "redaccion",
-      text: "Actúa como analista administrativo. Usando exclusivamente el caso ficticio adjunto y el archivo de registros, redacta un informe de seguimiento con antecedentes, objetivo, metodología, actividades, resultados, conclusiones, recomendaciones y anexos. Cada cifra debe poder calcularse desde la matriz. Para campos ausentes escribe [POR CONFIRMAR].",
+      text: "Actúa como analista administrativo. Te adjunto mi formato de informe y los datos del caso. Llena el formato completo sin cambiar sus títulos, su orden ni su redacción fija. Usa solo los archivos adjuntos y los resultados que ya revisé. Cada cifra debe salir de esos datos. No inventes normas, nombres ni números de documento: escribe [POR CONFIRMAR]. Entrégalo en Word con el mismo formato; si no puedes crear el archivo, escribe el texto completo, sección por sección. Al final, fuera del informe, dime qué debo revisar.",
     },
     {
       label: "P15",
@@ -584,7 +584,7 @@ export const FAQ: { title: string; description: string; items: Faq[] } = {
     {
       question: "¿Qué obtengo al terminar?",
       answer:
-        "Un producto por día: 5 prompts reutilizables; un expediente con informe, oficio o memorando y correo; un acta con su matriz de compromisos; una hoja con indicadores, gráfico y formulario; y un expediente integrado con presentación ejecutiva de 5 diapositivas.",
+        "Un producto por día: 5 prompts reutilizables; un inventario revisado con su informe, memorando y oficio; un acta con su matriz de compromisos; una hoja con indicadores, gráfico y formulario; y un expediente integrado con presentación ejecutiva de 5 diapositivas.",
     },
     {
       question: "¿Cómo se evalúa?",

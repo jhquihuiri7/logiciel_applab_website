@@ -41,10 +41,10 @@ export const RECORRIDOS = {
     nombre: "Resumir un PDF con Claude", resumen: "Subir, resumir y comprobar la página", logo: "claude", sitio: "claude.ai", abrir: "https://claude.ai/", tipo: "chat",
     pasos: [
       { foco: "mas", t: "Pulsa el botón +", x: "También puedes arrastrar el PDF hasta la caja de mensaje." },
-      { foco: "subir", t: "Sube el documento", x: "Usa el documento extenso del día 2.", ve: { menu: true } },
-      { foco: "caja", t: "Pega el prompt P12", x: "Di para quién es el resumen y pide las páginas.", ve: { adjunto: "D2-documento-extenso.pdf", texto: "Resume para una autoridad que tiene tres minutos. Cinco puntos con su número de página." } },
-      { foco: "enviar", t: "Envía", x: "", ve: { adjunto: "D2-documento-extenso.pdf", texto: "Resume para una autoridad que tiene tres minutos. Cinco puntos con su número de página." } },
-      { foco: "respuesta", t: "Comprueba una página", x: "Abre el PDF en la página 2 y busca esa frase.", ve: { pregunta: "D2-documento-extenso.pdf · Resume.", respuesta: "La matriz es la única fuente para reportar avances (página 2).\nLas compras no previstas necesitan una cotización (página 3)." } },
+      { foco: "subir", t: "Sube el documento", x: "Usa la guía del archivo central.", ve: { menu: true } },
+      { foco: "caja", t: "Pega el prompt P12", x: "Di para quién es el resumen y pide las páginas.", ve: { adjunto: "D2-guia-archivo-central.pdf", texto: "Resume para una autoridad que tiene tres minutos. Cinco puntos con su número de página." } },
+      { foco: "enviar", t: "Envía", x: "", ve: { adjunto: "D2-guia-archivo-central.pdf", texto: "Resume para una autoridad que tiene tres minutos. Cinco puntos con su número de página." } },
+      { foco: "respuesta", t: "Comprueba una página", x: "Abre el PDF en la página 2 y busca ese punto.", ve: { pregunta: "D2-guia-archivo-central.pdf · Resume.", respuesta: "Sin numerar las hojas no se puede transferir (página 2).\nEl archivo central compara cada expediente con el inventario (página 3)." } },
     ],
   },
   comparar: {

@@ -148,76 +148,194 @@ d.h("Mis 5 prompts reutilizables"); d.tabla(["N.º", "Para qué sirve", "Prompt"
 d.guardar("D1-hoja-comparacion")
 
 # ------------------------------------------------------------------ Día 2
+import caso2 as K2
 r, t, est = resumen()
-d = Doc("Caso: Institución Alfa", "Día 2 · Antecedentes para el informe, el oficio, el memorando y el correo")
-d.h("La institución")
-d.p("La Institución Alfa atiende trámites ciudadanos en tres islas: Norte, Centro y Sur. En 2026 ejecuta un Plan de Modernización de archivo y atención ciudadana. La coordinación está a cargo de Marina Salas.")
-d.h("Lo que consta por escrito")
-d.li(["La matriz registra 30 actividades: 11 en Isla Norte, 10 en Isla Centro y 9 en Isla Sur, contando un posible registro duplicado.",
-      "En Isla Centro se digitalizaron 430 de 450 expedientes. En Isla Norte, 360 de 400. En Isla Sur, 140 de 350.",
-      "El gasto registrado suma 17 380 dólares. Todavía no se ha cotejado con las facturas.",
-      "Tres registros están incompletos: A-12 no tiene cantidad ejecutada, A-19 tiene la meta en cero y A-23 no tiene responsable.",
-      "La señalética se terminó en Isla Norte e Isla Centro. En Isla Sur van 6 de 10 letreros."])
-d.h("Lo que se dijo, sin respaldo")
-d.li(["Un técnico cree que el retraso en Isla Sur se debe a que solo hay un escáner.", "Se comenta que las quejas bajaron «como a la mitad».", "La Institución Beta tendría libre su sala de capacitación en diciembre."])
-d.h("Lo que hay que pedir")
-d.p("Se necesita que la Institución Beta preste su sala de capacitación por un día. No se sabe todavía cuántas personas asistirán ni la fecha exacta. El oficio lo firma la coordinación y debe pedir respuesta. A nivel interno, el área técnica debe completar los tres registros incompletos.")
-d.h("Tu entrega")
-d.li(["Un informe de seguimiento de una o dos páginas (prompt P07).", "Un oficio a la Institución Beta (P09) o un memorando al área técnica (P10).", "Un correo de máximo 120 palabras (P11).", "La revisión cruzada de los tres documentos (P13)."], num=True)
-d.caja("**Recuerda:** no inventes números de documento, normas, firmas ni fechas. Lo que falte se escribe [POR CONFIRMAR].")
-d.guardar("D2-caso-institucion-alfa")
+SIM = "EJERCICIO DE CAPACITACIÓN · SIN VALIDEZ OFICIAL"
+AV2 = "Ejercicio de capacitación, sin validez oficial. El Consejo de Gobierno no participó en su elaboración. Los expedientes, las cifras y las personas son inventados. Las siglas y la norma de archivo son reales y públicas."
+F2, C2 = K2.principal(); T2 = K2.totales(F2, C2); R2, X2 = K2.revisar(F2, C2)
+F3, C3 = K2.isabela(); T3 = K2.totales(F3, C3)
+FALTAN = [f for f, e in zip(F2, R2) if e[1] == "No está en la caja"]
+NORMA = "Regla Técnica Nacional para la Organización y Mantenimiento de los Archivos Públicos (Acuerdo SGPR-2019-0107)"
 
-d = Doc("Plan de Modernización de archivo y atención ciudadana 2026", "Institución Alfa · Documento base para el ejercicio de resumen (Día 2)")
-SEC = [
-("1. Presentación", ["Este documento reúne los fundamentos, el alcance y la organización del Plan de Modernización de la Institución Alfa para 2026. Está dirigido a la coordinación, a las áreas responsables y a quienes deben autorizar los recursos.",
- "La institución recibe trámites en tres islas. Durante años cada oficina organizó su archivo con criterios propios. Como resultado, un mismo expediente puede tener nombres distintos según la isla y encontrarlo toma más tiempo del necesario.",
- "El plan no busca cambiar los requisitos de los trámites. Busca que la información esté completa, que se encuentre rápido y que la ciudadanía reciba la misma orientación en cualquier oficina."]),
-("2. Diagnóstico", ["El diagnóstico se hizo entre enero y febrero de 2026 mediante visitas a las tres oficinas y conversaciones con el personal de ventanilla. No se realizó una encuesta a usuarios en esa etapa, por lo que la percepción ciudadana no forma parte de la línea base.",
- "Se encontraron cuatro problemas. Primero, la mayor parte de los expedientes activos existe solo en papel. Segundo, los inventarios no coinciden con lo que hay en los estantes. Tercero, los formularios impresos piden datos que la institución ya tiene. Cuarto, la señalética de las oficinas no indica con claridad dónde se inicia cada trámite.",
- "La situación no es igual en las tres islas. Isla Centro cuenta con más personal y con dos equipos de digitalización. Isla Norte tiene un equipo y un archivo mejor ordenado. Isla Sur dispone de un equipo compartido con otras tareas."]),
-("3. Objetivos", ["El objetivo general es mejorar la organización del archivo y la atención en ventanilla en las tres islas durante 2026.",
- "Los objetivos específicos son digitalizar los expedientes activos, actualizar los inventarios, capacitar al personal de atención, simplificar los formularios e instalar una señalética común.",
- "No es objetivo de este plan digitalizar el archivo histórico. Ese trabajo requiere un proyecto propio, con criterios de conservación y un presupuesto que hoy no existe."]),
-("4. Actividades y metas", ["El plan tiene 30 actividades registradas en una matriz única. Cada registro contiene la isla, la actividad, la persona responsable, la meta, lo ejecutado, el gasto y el estado. La matriz es la única fuente válida para reportar avances.",
- "Las metas se expresan en unidades distintas: expedientes, personas, letreros, talleres o equipos. Por eso el avance global se calcula dividiendo la suma de lo ejecutado para la suma de las metas, y se acompaña siempre del avance por isla. Las actividades con metas muy grandes, como la digitalización, pesan más en ese resultado."]),
-("5. Organización y responsabilidades", ["La coordinación aprueba los informes, convoca las reuniones y firma las comunicaciones externas. El área técnica mantiene la matriz y supervisa la digitalización. El área administrativa registra el gasto y lo coteja con las facturas. El área de comunicación prepara los materiales para la ciudadanía.",
- "Cada registro de la matriz debe tener una persona responsable. Cuando un registro no la tenga, la coordinación la designará en la siguiente reunión de seguimiento. El documento no fija un plazo máximo para esa designación."]),
-("6. Presupuesto", ["El gasto se registra por actividad en la matriz. Antes de incluirlo en un informe, el área administrativa lo coteja con las facturas y lo entrega como consolidado.",
- "Las compras no previstas necesitan al menos una cotización y la confirmación de que hay presupuesto. Una propuesta comentada en una reunión no autoriza ningún gasto."]),
-("7. Riesgos", ["El primer riesgo es que la información llegue incompleta y se reporten porcentajes equivocados. Para evitarlo, ningún porcentaje se publica mientras existan registros incompletos sin explicar.",
- "El segundo riesgo es la dependencia de un solo equipo de digitalización en Isla Sur. Si el equipo falla, la actividad se detiene. El plan no define un equipo de reemplazo.",
- "El tercer riesgo es la confusión entre propuestas y acuerdos. Las actas deben separar con claridad lo que se conversó de lo que se aprobó."]),
-("8. Protección de la información", ["Los expedientes contienen datos personales. No deben copiarse en cuentas personales ni cargarse en servicios externos sin autorización. Para capacitaciones y pruebas se usan solo datos ficticios.",
- "Las reuniones se graban únicamente con el consentimiento de quienes participan. La grabación sirve para elaborar el acta y se conserva según la política interna."]),
-("9. Seguimiento", ["La coordinación convoca una reunión de seguimiento cada mes. De cada reunión salen un acta, una matriz de compromisos y un correo de confirmación. Los tres documentos deben contener los mismos responsables y las mismas fechas.",
- "Al cierre del año se presentará un informe final con los resultados, las dificultades y las actividades que continúan."]),
-("10. Decisiones que se solicitan", ["Se pide a la autoridad: aprobar la matriz como única fuente de información; autorizar que las compras no previstas se traten solo con cotización; y definir la fecha del informe final, que este documento deja abierta."])]
-for i, (h, ps) in enumerate(SEC):
+d = Doc("Caso: expedientes para el archivo central", "Día 2 · Consejo de Gobierno del Régimen Especial de Galápagos (simulación)", aviso=AV2)
+d.h("La situación")
+d.p("Dos oficinas del Consejo de Gobierno quieren pasar expedientes cerrados al archivo central: Gestión de Territorio, Ambiente y Riesgos, en San Cristóbal, y la Gestión Distrital, en Santa Cruz. Gestión Documental, que pertenece a la Dirección Administrativa Financiera (DAF), recibió el inventario y contó las cajas una por una.")
+d.p("Ahora hay que comparar el inventario con las cajas, informar el resultado y pedir las correcciones. **Es un trámite que se repite con cada oficina, siempre con los mismos formatos.**")
+d.h("Las personas del caso")
+d.tabla(["Persona ficticia", "Función"], [["Marina Salas", "Responsable de Gestión Documental. Firma el informe y el memorando"], ["Elena Ruiz", "Directora Administrativa Financiera. Recibe el informe y el memorando"], ["Tomás Vera", "Responsable del archivo de la oficina de San Cristóbal"], ["Diego Paredes", "Responsable del archivo de la oficina de Santa Cruz"]], [4.4, 12])
+d.h("Lo que consta por escrito")
+d.li(["El conteo físico se hizo el lunes 4 de enero de 2027. La fecha de corte para calcular los plazos es el martes 5 de enero de 2027.",
+      "El inventario tiene 40 filas y las cajas son 5.",
+      "Un expediente puede pasar al archivo central cuando está cerrado y cumplió dos años en la oficina. Con esta fecha de corte, debe haberse cerrado hasta el 5 de enero de 2025.",
+      "Los trámites de residencia son de acceso confidencial.",
+      "Las oficinas deben entregar las correcciones hasta el viernes 15 de enero de 2027.",
+      f"Los expedientes {FALTAN[0]['num']} y {FALTAN[1]['num']} indican que se envió una copia al Parque Nacional Galápagos."])
+d.h("Lo que alguien comentó, sin respaldo")
+d.li(["Tomás dice que son 40 expedientes.", "Diego cree que los expedientes que faltan «se quedaron en Santa Cruz».", "Alguien comentó que en el archivo central «ya casi no hay espacio»."])
+d.h("Los documentos que se necesitan")
+d.li(["**Informe técnico** de Marina Salas para Elena Ruiz, con el resultado de la revisión.",
+      "**Memorando** de Marina Salas para Elena Ruiz. Envía el informe y pide que disponga las correcciones.",
+      "**Oficio** de la Secretaría Técnica a la Dirección del Parque Nacional Galápagos. Pide copia certificada de los dos expedientes que no aparecen. El caso no dice quién dirige el Parque ni en qué plazo debe responder."], num=True)
+d.caja("**Recuerda:** Quipux pone el número de cada documento. Escribe [POR CONFIRMAR] en los números, nombres, cargos y plazos que no estén en este caso.")
+d.guardar("D2-caso-transferencia")
+
+d = Doc("Guía para pasar expedientes al archivo central", "Día 2 · Documento largo para resumir con Claude", aviso="Guía escrita para el curso a partir de la " + NORMA + ". Los números de artículo son reales. Para un trámite real, consulta el texto oficial y comprueba si tiene reformas.")
+GUIA = [
+("1. Para qué sirve esta guía", ["Las oficinas públicas producen expedientes todos los días. Mientras un trámite está activo, el expediente permanece cerca de quien lo usa. Cuando termina, ocupa espacio y casi nadie lo consulta, pero sigue siendo una prueba de lo que hizo la institución.",
+ "Esta guía explica cómo pasar esos expedientes desde la oficina hasta el archivo central. La norma llama a este paso «transferencia primaria».",
+ "Está dirigida a quienes manejan el archivo de cada oficina, a las jefaturas que aprueban el inventario y a quienes reciben las cajas en el archivo central."]),
+("2. Los cuatro archivos", ["La norma distingue cuatro archivos, según la edad y el uso del expediente (artículo 11).",
+ "El archivo de gestión está en la oficina y guarda lo que se usa a diario. El archivo central recibe lo que ya cumplió dos años en la oficina. Hay excepciones para los expedientes que la oficina todavía necesita.",
+ "El archivo intermedio recibe expedientes que pasaron al menos 15 años en el archivo central. El archivo histórico conserva de forma permanente lo que tiene valor para la memoria del país."]),
+("3. Preparar el expediente", ["Se abre un expediente por cada asunto o trámite, y los documentos se agregan a medida que se producen o se reciben. No se debe desarmar ni empastar (artículo 31).",
+ "Los documentos van en orden de fecha. Si el expediente ocupa varios volúmenes, se numeran 1/3, 2/3 y 3/3 (artículo 32).",
+ "Cuando el trámite se cierra, se retiran borradores, copias repetidas, notas, grapas y clips (artículo 34).",
+ "Después se numeran las hojas útiles en la esquina superior derecha del anverso. No se repiten números ni se añaden letras. Sin esta numeración, el expediente no puede transferirse (artículo 35)."]),
+("4. Armar las cajas", ["Cada oficina numera sus cajas desde el 1. La etiqueta indica la institución, la sección, la serie, la cantidad de expedientes y las fechas de inicio y fin (artículo 38).",
+ "Un expediente no se reparte entre dos cajas, salvo que sea inevitable. En ese caso se deja una señal que indique dónde continúa (artículo 48)."]),
+("5. Llenar el inventario", ["El inventario es la lista de lo que hay en las cajas. Contiene la sección, la serie, el número de expediente, la descripción, las fechas de apertura y cierre, el valor documental, el tipo de acceso, el plazo de conservación, el destino final, las hojas, el tomo y la ubicación (artículo 39).",
+ "El acceso puede ser público, reservado o confidencial. Los expedientes con datos personales necesitan especial cuidado: una marca equivocada puede exponer información de una persona.",
+ "Los plazos y el destino final se toman de la tabla de plazos aprobada por cada institución. No se deciden caso por caso."]),
+("6. Entregar y recibir", ["La persona que maneja el archivo de la oficina firma el inventario y lo presenta a su jefatura para que lo apruebe. Luego se envía un memorando a Gestión Documental con el inventario adjunto (artículo 48).",
+ "El archivo central compara cada expediente con el inventario. Si encuentra diferencias, la oficina las resuelve en presencia de la persona que recibe.",
+ "Cuando todo coincide, las cajas ingresan, el archivo central firma el recibido y entrega una copia a la oficina. Al final registra la ubicación de cada caja en el inventario general.",
+ "Los expedientes siguen perteneciendo a la oficina que los produjo hasta que se eliminan o pasan al archivo histórico."]),
+("7. Prestar un expediente", ["Todo préstamo se registra en una ficha con el plazo y las firmas de quien entrega y de quien recibe. El expediente se presta completo (artículo 60).",
+ "Si no se devuelve a tiempo, se pide por escrito. Si se pierde o se daña, la persona que lo recibió debe presentar un informe."]),
+("8. Decisiones que se solicitan (simuladas)", ["Para el ejercicio, Gestión Documental pide tres decisiones a la autoridad: aprobar un calendario anual de transferencias; exigir que el inventario se entregue en Excel; y nombrar una persona responsable del archivo en cada oficina."])]
+for i, (h, ps) in enumerate(GUIA):
     d.h(h)
     for p in ps: d.p(p)
-    if h.startswith("4."): d.tabla(["Isla", "Actividades", "Suma de metas", "Mayor meta"], [[N, 11, r[N]["meta"], "Depurar 500 documentos"], [C, 10, r[C]["meta"], "Depurar 480 documentos"], [S, 9, r[S]["meta"], "Digitalizar 350 expedientes"]], [3.6, 3, 3.6, 6])
-    if i in (2, 4, 7): d.salto()
-d.guardar("D2-documento-extenso", "solo")
+    if h.startswith("2."): d.tabla(["Archivo", "Dónde está", "Qué recibe"], [["De gestión", "En la oficina", "Expedientes en uso"], ["Central", "En la institución", "Expedientes con dos años en la oficina"], ["Intermedio", "Entidad nacional de archivo", "Expedientes con 15 años en el central"], ["Histórico", "Archivo Nacional", "Expedientes de conservación permanente"]], [3.6, 5.2, 7.6])
+    if i in (1, 3, 5): d.salto()
+d.guardar("D2-guia-archivo-central", "solo")
 
-d = Doc("Informe de seguimiento", "Plantilla · Borra las indicaciones en cursiva cuando termines", cab="Institución Alfa · BORRADOR")
-d.tabla(["Campo", "Contenido"], [["Número", PC], ["Fecha", ""], ["Para", ""], ["De", ""], ["Asunto", ""]], [4, 12.4])
-for h, x in (("1. Antecedentes", "Qué plan es, desde cuándo y por qué se informa."), ("2. Objetivo", "Qué se quiere mostrar con este informe."), ("3. Metodología", "De dónde salen los datos y cómo se calcularon."), ("4. Actividades", "Qué se hizo, por isla."), ("5. Resultados", "Cada cifra con su operación: ejecutado, meta y porcentaje."), ("6. Conclusiones", "Qué significan los resultados, sin datos nuevos."), ("7. Recomendaciones", "Qué se propone, quién lo haría y para cuándo."), ("8. Anexos", "Matriz, actas u otros respaldos.")):
-    d.h(h); q = d.p(x, gris=True); q.runs[0].italic = True; d.p("")
-d.h("Datos por confirmar"); d.tabla(["Dato", "A quién preguntar", "Resuelto"], [["", "", ""]] * 3, [7, 6, 3.4], alto=.9)
-d.guardar("D2-plantilla-informe")
+# Formatos con la estructura de los documentos de Quipux. {clave} se reemplaza en el modelo del docente.
+SERIF = "Times New Roman"
+def hoja(d, primera):
+    if primera:
+        for x in list(d.d.element.body):
+            if x.tag != qn("w:sectPr"): d.d.element.body.remove(x)
+    else: d.salto()
+def lin(d, t, der=False, just=False, esp=6, tam=11.5):
+    q = d.d.add_paragraph(); q.paragraph_format.space_after = Pt(esp); q.paragraph_format.line_spacing = 1.08
+    if der: q.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    if just: q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    for i, l in enumerate(t.split("\n")):
+        if i: q.add_run().add_break()
+        for k, x in enumerate(re.split(r"\*\*", l)):
+            if x: u = q.add_run(x); u.bold = bool(k % 2); u.font.name = SERIF; u.font.size = Pt(tam); u.font.color.rgb = RGBColor(0, 0, 0)
+    return q
+INST = "Consejo de Gobierno del Régimen Especial de Galápagos"
+def cabeza(d, num, asunto=None):
+    q = lin(d, f"**{INST}**", tam=12.5, esp=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q = lin(d, SIM, tam=9, esp=16); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    lin(d, f"**{num}**\n**Puerto Baquerizo Moreno, {asunto or '[día] de [mes] de [año]'}**", der=True, esp=14)
+def firma(d, v, k):
+    lin(d, "Con sentimientos de distinguida consideración.", esp=10); lin(d, "Atentamente,", esp=14); lin(d, "[Firma electrónica en Quipux]", esp=6)
+    lin(d, v.get(k, "[Nombre de quien firma]\n**[CARGO DE QUIEN FIRMA]**"), esp=14)
+def memo(d, v={}, primera=True):
+    hoja(d, primera); cabeza(d, v.get("mnum", "Memorando Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-M"), v.get("fecha"))
+    lin(d, "**PARA:**\t" + v.get("mpara", "[Nombre de quien recibe]\n\t**[Cargo de quien recibe]**"), esp=10).paragraph_format.tab_stops.add_tab_stop(Cm(2.8))
+    q = lin(d, "**ASUNTO:**\t" + v.get("masunto", "[Envío de + nombre del informe]"), esp=14); q.paragraph_format.tab_stops.add_tab_stop(Cm(2.8)); q.paragraph_format.left_indent = Cm(2.8); q.paragraph_format.first_line_indent = Cm(-2.8)
+    lin(d, "De mi consideración:", esp=10)
+    for x in v.get("mcuerpo", ["Para su conocimiento y fines pertinentes, remito el [nombre y número del informe], correspondiente a [asunto en una línea].", "Como resultado de la revisión, [dos o tres cifras principales].", "Por lo expuesto, solicito se disponga [qué se pide y a quién] hasta el [fecha].", "Particular que comunico para los fines pertinentes."]): lin(d, x, just=True, esp=9)
+    firma(d, v, "mfirma"); lin(d, "Anexos:\n" + v.get("manexos", "- [Nombre de cada archivo adjunto]"), tam=10); lin(d, "Copia:\n" + v.get("mcopia", "[Nombre y cargo]"), tam=10); lin(d, v.get("ini", "[iniciales]"), tam=10)
+def oficio(d, v={}, primera=True):
+    hoja(d, primera); cabeza(d, v.get("onum", "Oficio Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-OF"), v.get("fecha"))
+    lin(d, "**Asunto:** " + v.get("oasunto", "[Solicitud de + qué se pide]"), esp=14)
+    lin(d, v.get("opara", "[Título y nombre de quien recibe]\n**[Cargo]**\n**[INSTITUCIÓN]**") + "\nEn su Despacho", esp=14); lin(d, "De mi consideración:", esp=10)
+    for x in v.get("ocuerpo", ["Reciba un cordial saludo de parte del Consejo de Gobierno del Régimen Especial de Galápagos.", "En el marco de [proceso o actividad], [antecedente en una o dos oraciones].", "Con este antecedente, solicito [qué se pide, con sus datos exactos] hasta el [fecha].", "Para coordinar la entrega, agradeceré comunicarse con [nombre, cargo y contacto]."]): lin(d, x, just=True, esp=9)
+    firma(d, v, "ofirma"); lin(d, "Anexos:\n" + v.get("oanexos", "- [Nombre de cada archivo adjunto]"), tam=10); lin(d, "Copia:\n" + v.get("ocopia", "[Nombre y cargo]"), tam=10); lin(d, v.get("ini", "[iniciales]"), tam=10)
+def tablaS(d, cab, filas, anchos):
+    tb = d.tabla(cab, filas, anchos, tam=10)
+    for i, f in enumerate(tb.rows):
+        for c in f.cells:
+            for p in c.paragraphs:
+                for u in p.runs: u.font.name = SERIF; u.font.color.rgb = RGBColor(0, 0, 0)
+            if i == 0: c._tc.tcPr.remove(c._tc.tcPr.find(qn("w:shd"))); fondo(c, "D9D9D9")
+SECI = [("1. Antecedentes", ["[Qué oficina pidió la revisión, qué documentos entregó y en qué fecha se hizo el conteo.]"]), ("2. Base normativa", ["La revisión se realizó conforme a la " + NORMA + "."]), ("3. Objetivo", ["Verificar que los expedientes entregados por [oficinas] coincidan con su inventario, previo a su ingreso al archivo central."]),
+        ("4. Análisis", ["Se comparó el inventario con el conteo físico de las cajas. [Qué se revisó y con qué fecha de corte.]"]), ("5. Resultados", ["TABLA", "NOVEDADES"]), ("6. Conclusiones", ["[Qué significan los resultados. Sin datos nuevos.]"]), ("7. Recomendaciones", ["[Qué debe hacer cada oficina y hasta qué fecha.]"]), ("8. Anexos", ["- [Inventario revisado]"])]
+def informe2(d, v={}, primera=True):
+    hoja(d, primera); q = lin(d, f"**{INST}**", tam=12.5, esp=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q = lin(d, SIM, tam=9, esp=12); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    q = lin(d, f"**{v.get('inum', 'INFORME TÉCNICO Nro. [SIGLAS]-[POR CONFIRMAR]-[AÑO]')}**", tam=13, esp=10); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    tablaS(d, ["Dato", "Detalle"], v.get("idatos", [["Para", "[Nombre y cargo]"], ["De", "[Nombre y cargo]"], ["Asunto", "[Tema en una línea]"], ["Fecha", "[Día, mes y año]"]]), [3, 13.4])
+    for t_, ps in SECI:
+        h = d.h(t_, 2)
+        for u in h.runs: u.font.name = SERIF; u._r.rPr.rFonts.set(qn("w:ascii"), SERIF); u._r.rPr.rFonts.set(qn("w:hAnsi"), SERIF); u.font.color.rgb = RGBColor(0, 0, 0); u.font.size = Pt(12)
+        for x in v.get(t_[0], ps):
+            if x == "TABLA": tablaS(d, ["Resultado", "Expedientes"], v.get("itabla", [["Listos para ingresar", "[n]"], ["Por corregir", "[n]"], ["Todavía no se transfieren", "[n]"], ["Total de expedientes", "[n]"]]), [11.4, 5])
+            elif x == "NOVEDADES": tablaS(d, ["N.º de expediente", "Novedad", "Quién corrige"], v.get("inov", [["[número]", "[qué pasa]", "[oficina]"]]), [4, 8, 4.4])
+            else: lin(d, x, just=True)
+    d.d.paragraphs[-1].paragraph_format.space_after = Pt(6)
+    tablaS(d, ["Elaborado por", "Revisado por"], v.get("ifirmas", [["[Nombre]\n[Cargo]\n[Firma]", "[Nombre]\n[Cargo]\n[Firma]"]]), [8.2, 8.2])
+def nuevo(titulo):
+    d = Doc(titulo, cab=SIM, aviso=False); d.d.sections[0].top_margin = d.d.sections[0].bottom_margin = Cm(1.7); return d
+d = nuevo("Formato de informe técnico"); informe2(d); d.guardar("D2-formato-informe")
+d = nuevo("Formato de memorando"); memo(d); d.guardar("D2-formato-memorando")
+d = nuevo("Formato de oficio"); oficio(d); d.guardar("D2-formato-oficio")
+d = nuevo("Formatos institucionales"); informe2(d); memo(d, primera=False); oficio(d, primera=False); d.guardar("D2-formatos-institucionales")
 
-d = Doc("Oficio", "", cab="Institución Alfa · BORRADOR")
-d.p(f"**Oficio N.º** {PC}"); d.p("[Ciudad], [día] de [mes] de [año]"); d.p("Señor(a)\n[Nombre]\n[Cargo]\n[Institución]\nPresente"); d.p("**Asunto:** [En una línea, qué se solicita]"); d.p("De mi consideración:")
-d.p("[Antecedente: un párrafo con el motivo.]"); d.p("[Solicitud: qué se pide, para cuándo y qué respuesta se espera.]"); d.p("[Contacto para coordinar.]"); d.p("Atentamente,"); d.p(""); d.p("_______________________________\n[Nombre]\n[Cargo]")
-d.guardar("D2-plantilla-oficio")
-d = Doc("Memorando", "", cab="Institución Alfa · BORRADOR · Uso interno")
-d.tabla(["Campo", "Contenido"], [["Número", PC], ["Para", ""], ["De", ""], ["Fecha", ""], ["Asunto", ""]], [4, 12.4])
-for x in ("[Qué se necesita, en la primera línea.]", "[Quién lo hace y para cuándo.]", "[Qué respaldo debe entregar.]"): d.p(x)
-d.p(""); d.p("_______________________________\n[Nombre y cargo]"); d.guardar("D2-plantilla-memorando")
+# Inventarios en Excel
+MOR, LIN = PatternFill("solid", fgColor="3A1160"), Side(style="thin", color="D9CDE9")
+def libro(nombre, F, C, lugar, resuelto=False):
+    w = Workbook(); a = w.active; a.title = "Léeme"
+    for i, (x, b) in enumerate([("Inventario para el archivo central: " + lugar, True), (AV2, False), ("", False), ("Hoja «Inventario»: lo que la oficina dice que entregó.", False), ("Hoja «Conteo de cajas»: lo que se encontró al abrir las cajas el 4 de enero de 2027.", False), ("Hoja «Plazos»: el acceso y los años que corresponden a cada serie. Los plazos son inventados: cada institución aprueba los suyos.", False),
+                                ("Hoja «Resumen»: cuenta sola los resultados cuando completes la columna «Resultado» del inventario.", False), ("Completa solo las dos columnas amarillas del inventario. Ejemplo: Resultado = CORREGIR; Novedad = No tiene fecha de cierre.", False), ("Fecha de corte: 5 de enero de 2027. Pueden pasar los expedientes cerrados hasta el 5 de enero de 2025.", True)], 1):
+        c = a.cell(i, 1, x); c.font = Font(name="Arial", size=15 if i == 1 else 11, bold=b); c.alignment = Alignment(wrap_text=True, vertical="top")
+    a.column_dimensions["A"].width = 100
+    def cab(h, cols, anchos):
+        for j, (x, an) in enumerate(zip(cols, anchos), 1):
+            c = h.cell(1, j, x); c.font = Font(name="Arial", size=10, bold=True, color="FFFFFF"); c.fill = MOR; c.alignment = Alignment(wrap_text=True, vertical="center", horizontal="center"); h.column_dimensions[c.column_letter].width = an
+        h.row_dimensions[1].height = 34; h.freeze_panes = "A2"
+    def pinta(h, izq=()):
+        for f in h.iter_rows(min_row=2):
+            for c in f: c.font = Font(name="Arial", size=10); c.border = Border(bottom=LIN); c.alignment = Alignment(vertical="center", horizontal="left" if c.column in izq else "center")
+            for c in f:
+                if hasattr(c.value, "year"): c.number_format = "dd/mm/yyyy"
+    a = w.create_sheet("Inventario"); cab(a, K2.COLS + ["Resultado", "Novedad"], [6, 40, 18, 36, 18, 76, 13, 13, 15, 14, 10, 10, 15, 9, 8, 7, 10, 18, 18, 48])
+    R_, X_ = K2.revisar(F, C)
+    for i, (f, e) in enumerate(zip(F, R_), 1): a.append([i, f["secc"], f["sub"], f["serie"], f["num"], f["desc"], f["ap"], f["ci"], f["val"], f["acc"], f["g"], f["c"], f["des"], f["fojas"], f["tomo"], f["caja"], f["sop"], f["ubi"]] + (list(e) if resuelto else [None, None]))
+    pinta(a, (2, 4, 6, 20)); n = len(F) + 1; a.freeze_panes = "F2"; a.auto_filter.ref = f"A1:T{n}"
+    for f in range(2, n + 1):
+        for c in "ST": a[f"{c}{f}"].fill = PatternFill("solid", fgColor="FFF3C4")
+    dv = DataValidation(type="list", formula1='"LISTO,CORREGIR,NO TRANSFERIR,REPETIDO"', allow_blank=True); a.add_data_validation(dv); dv.add(f"S2:S{n}")
+    a = w.create_sheet("Conteo de cajas"); cab(a, ["N.º de expediente", "Caja", "Fojas contadas", "Observación"], [20, 8, 12, 46])
+    for c in C: a.append(c)
+    pinta(a, (4,))
+    a = w.create_sheet("Plazos"); cab(a, ["Serie documental", "Código", "Acceso", "Años en gestión", "Años en central", "Destino final"], [42, 10, 16, 12, 12, 18])
+    for k, x in K2.SERIES.items(): a.append([k] + list(x[:5]))
+    pinta(a, (1,))
+    a = w.create_sheet("Resumen"); cab(a, ["Resultado", "Expedientes"], [36, 16])
+    for x, q in (("Listos para ingresar", "LISTO"), ("Por corregir", "CORREGIR"), ("Todavía no se transfieren", "NO TRANSFERIR")): a.append([x, f'=COUNTIF(Inventario!$S$2:$S${n},"{q}")'])
+    a.append(["Total de expedientes", "=SUM(B2:B4)"]); a.append(["Filas repetidas", f'=COUNTIF(Inventario!$S$2:$S${n},"REPETIDO")']); a.append(["Filas sin revisar", f"=COUNTBLANK(Inventario!$S$2:$S${n})"]); pinta(a, (1,)); a["A5"].font = a["B5"].font = Font(name="Arial", size=10, bold=True)
+    for h in w: h.sheet_view.showGridLines = False; h.page_setup.orientation = "landscape"; h.page_setup.fitToWidth = 1; h.page_setup.fitToHeight = 0; h.sheet_properties.pageSetUpPr.fitToPage = True
+    w.active = 0 if not resuelto else 1; w.save(R + nombre)
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.environ["SOFFICE"]), "..", "recalc.py"), R + nombre], check=True, capture_output=True)
+libro("D2-inventario-expedientes.xlsx", F2, C2, "San Cristóbal y Santa Cruz"); libro("D2-inventario-isabela.xlsx", F3, C3, "Isabela"); libro("Docente-D2-inventario-resuelto.xlsx", F2, C2, "San Cristóbal y Santa Cruz (resuelto)", True)
 
-d = Doc("Lista de control antes de enviar", "Día 2 · Sirve para cualquier documento hecho con apoyo de IA", aviso=False)
-d.tabla(["Reviso que…", "Sí", "No", "Qué corrijo"], [[x, "", "", ""] for x in ("Cada cifra aparece en el caso o se puede calcular desde la matriz", "Los nombres y cargos están escritos igual que en el original", "Las fechas existen y el día de la semana coincide", "No hay normas ni números de documento inventados", "Todo lo que falta dice [POR CONFIRMAR]", "Las opiniones no aparecen como hechos", "Queda claro qué se pide, a quién y para cuándo", "El informe, el oficio y el correo dicen lo mismo", "No hay datos personales innecesarios", "Lo leí completo antes de enviarlo")], [9.2, 1.3, 1.3, 4.6], alto=1)
+d = Doc("Lista de control antes de enviar", "Día 2 · Cinco minutos de revisión para cualquier documento hecho con IA", aviso=False)
+d.tabla(["Reviso que…", "Sí", "No", "Qué corrijo"], [[x, "", "", ""] for x in ("Cada cifra coincide con el inventario revisado", "Los nombres y cargos están escritos igual que en el original", "Las fechas existen y el día de la semana coincide", "No hay normas ni números de documento inventados", "Todo lo que falta dice [POR CONFIRMAR]", "Las opiniones no aparecen como hechos", "Queda claro qué se pide, a quién y para cuándo", "El informe, el memorando y el oficio dicen lo mismo", "Se conservaron los títulos y el orden de mi formato", "Lo leí completo antes de enviarlo")], [9.2, 1.3, 1.3, 4.6], alto=1)
 d.guardar("D2-lista-control")
+
+# Modelo resuelto para el docente
+OF = lambda f: "San Cristóbal" if f["secc"] == K2.TER else "Santa Cruz"
+nov = [[f["num"], e[1], OF(f)] for f, e in zip(F2, R2) if e[0] == "CORREGIR"]
+MS, ER = "Marina Salas\n**RESPONSABLE DE GESTIÓN DOCUMENTAL**", "Elena Ruiz\n\t**Directora Administrativa Financiera**"
+ff = " y ".join(f["num"] for f in FALTAN)
+V = dict(fecha="05 de enero de 2027", inum="INFORME TÉCNICO Nro. DAF-[POR CONFIRMAR]-2027", idatos=[["Para", "Elena Ruiz, Directora Administrativa Financiera"], ["De", "Marina Salas, Responsable de Gestión Documental"], ["Asunto", "Revisión de expedientes para el archivo central"], ["Fecha", "5 de enero de 2027"]],
+ itabla=[["Listos para ingresar", T2["listos"]], ["Por corregir", T2["corregir"]], ["Todavía no se transfieren", T2["espera"]], ["Total de expedientes", T2["exp"]]], inov=nov, ifirmas=[["Marina Salas\nResponsable de Gestión Documental\n\n[Firma]", "Elena Ruiz\nDirectora Administrativa Financiera\n\n[Firma]"]],
+ mnum="Memorando Nro. CGREG-DAF-2027-[POR CONFIRMAR]-M", mpara=ER, masunto="Envío del informe de revisión de expedientes para el archivo central", mfirma=MS, manexos="- Informe técnico\n- Inventario revisado", mcopia="[POR CONFIRMAR]", ini="ms",
+ mcuerpo=["Para su conocimiento y fines pertinentes, remito el Informe Técnico Nro. DAF-[POR CONFIRMAR]-2027, correspondiente a la revisión de los expedientes de San Cristóbal y Santa Cruz.", f"Como resultado de la revisión, {T2['listos']} de {T2['exp']} expedientes están listos para ingresar al archivo central, {T2['corregir']} necesitan correcciones y {T2['espera']} todavía no cumplen dos años en la oficina.", "Por lo expuesto, solicito se disponga a las dos oficinas entregar las correcciones hasta el viernes 15 de enero de 2027.", "Particular que comunico para los fines pertinentes."],
+ onum="Oficio Nro. CGREG-ST-2027-[POR CONFIRMAR]-OF", oasunto="Solicitud de copia certificada de dos expedientes", opara="[POR CONFIRMAR]\n**[POR CONFIRMAR]**\n**DIRECCIÓN DEL PARQUE NACIONAL GALÁPAGOS**", ofirma="[POR CONFIRMAR]\n**SECRETARÍA TÉCNICA**", oanexos="- Ninguno.", ocopia="[POR CONFIRMAR]",
+ ocuerpo=["Reciba un cordial saludo de parte del Consejo de Gobierno del Régimen Especial de Galápagos.", f"En el marco de la transferencia de expedientes al archivo central, se verificó que los expedientes {ff} no se encuentran en las cajas revisadas. El inventario indica que se envió una copia de cada uno a su institución.", f"Con este antecedente, solicito copia certificada de los expedientes {ff} hasta el [POR CONFIRMAR].", "Para coordinar la entrega, agradeceré comunicarse con Marina Salas, Responsable de Gestión Documental, al [POR CONFIRMAR]."])
+V["1"] = ["Las oficinas de San Cristóbal y Santa Cruz entregaron 5 cajas y un inventario de 40 filas para su ingreso al archivo central. El conteo físico se realizó el 4 de enero de 2027."]
+V["3"] = [SECI[2][1][0].replace("[oficinas]", "las oficinas de San Cristóbal y Santa Cruz")]
+V["4"] = ["Se comparó el inventario con el conteo físico de las cajas. Se revisaron las fechas, el número de fojas, el tipo de acceso y el tiempo de permanencia en la oficina, con corte al 5 de enero de 2027. Una fila está repetida; por eso los expedientes son 39 y no 40."]
+V["5"] = ["TABLA", "Expedientes por corregir:", "NOVEDADES", "Además, el expediente AIV-2023-009 está en la caja 4 y no consta en el inventario."]
+V["6"] = [f"{T2['listos']} expedientes pueden ingresar al archivo central. Los {T2['corregir']} con novedades deben corregirse antes. Los {T2['espera']} cerrados hace menos de dos años deben permanecer en la oficina."]
+V["7"] = ["Disponer que las oficinas entreguen las correcciones hasta el viernes 15 de enero de 2027.", f"Solicitar al Parque Nacional Galápagos copia de los expedientes {ff}.", "Eliminar la fila repetida y registrar el expediente AIV-2023-009."]
+V["8"] = ["- Inventario revisado"]
+d = nuevo("Modelo resuelto del Día 2"); informe2(d, V); memo(d, V, False); oficio(d, V, False); d.guardar("Docente-D2-documentos-modelo")
 
 # ------------------------------------------------------------------ Día 3
 mm = lambda s: f"{int(s)//60:02d}:{int(s)%60:02d}"
@@ -403,8 +521,8 @@ pr.core_properties.title = "Plantilla de presentación ejecutiva"; pr.save(R + "
 # ------------------------------------------------------------------ Cuaderno y solucionario
 d = Doc("Cuaderno del participante", "Taller virtual de IA aplicada a la gestión administrativa y la ofimática")
 d.h("Cómo usar este cuaderno"); d.li(["Copia el prompt, reemplaza lo que está entre corchetes y adjunta el archivo que corresponda.", "Trabaja solo con el material ficticio del curso.", "Revisa cada respuesta con el documento original antes de usarla."])
-d.tabla(["Día", "Tema", "Prompts"], [["1", "Primeros pasos y prompts", "P01 a P06"], ["2", "Informes, oficios, memorandos y correos", "P07 a P13"], ["3", "De audio a acta y compromisos", "P14 a P20"], ["4", "Datos, indicadores y formularios", "P21 a P25"], ["5", "Presentación y expediente", "P26 a P30"]], [1.6, 10.4, 4.4])
-T5 = {1: "Primeros pasos y prompts", 2: "Informes, oficios, memorandos y correos", 3: "De audio a acta y compromisos", 4: "Datos, indicadores y formularios", 5: "Presentación y expediente"}
+d.tabla(["Día", "Tema", "Prompts"], [["1", "Primeros pasos y prompts", "P01 a P06"], ["2", "Informes, memorandos y oficios", "P07 a P13"], ["3", "De audio a acta y compromisos", "P14 a P20"], ["4", "Datos, indicadores y formularios", "P21 a P25"], ["5", "Presentación y expediente", "P26 a P30"]], [1.6, 10.4, 4.4])
+T5 = {1: "Primeros pasos y prompts", 2: "Informes, memorandos y oficios", 3: "De audio a acta y compromisos", 4: "Datos, indicadores y formularios", 5: "Presentación y expediente"}
 for dia in range(1, 6):
     h = d.h(f"Día {dia}. {T5[dia]}"); h.paragraph_format.page_break_before = True
     for p in (p for p in PROMPTS if p["dia"] == dia): d.h(f"{p['id']} · {p['titulo']}", 2); d.caja(p["texto"], tam=10)
@@ -414,7 +532,10 @@ d.guardar("Cuaderno-del-participante", True)
 pc = lambda a, b: f"{100*a/b:.1f} %".replace(".", ",")
 d = Doc("Solucionario del docente", "No compartir con participantes", cab="LogicielAi · SOLO DOCENTES", aviso=False)
 d.h("Día 1. Antecedentes"); d.li(["**Contradicción:** los albergues abiertos en Santa Cruz aparecen como 3 y como 4. El informe n.º 160 de Gestión de Riesgos registra 3; un cuarto, en el Colegio Nacional Galápagos, cerró el 4 de noviembre.", "**Opinión, no hecho:** en San Cristóbal la gente está «mucho más tranquila».", "**Sin confirmar:** el día de la próxima reunión, la compra de dos tabletas y quién pide a los municipios las cifras por isla.", "**Con fuente:** 24 eventos, 8442 personas impactadas, 3310 viviendas afectadas, la emergencia en Santa Cruz, los 189 litros por metro cuadrado, las cañadas de San Cristóbal y la vía Antonio Gil en Isabela."])
-d.h("Día 2. Caso"); d.li(["**Debe decir [POR CONFIRMAR]:** número de oficio, número de participantes, fecha de uso de la sala y nombre del destinatario en la Institución Beta.", "**No se puede afirmar:** que el retraso se deba al escáner ni que las quejas bajaran a la mitad.", "**El resumen del documento extenso** debe recoger las tres decisiones de la sección 10. Preguntas sin respuesta: plazo para designar responsables, equipo de reemplazo en Isla Sur y fecha del informe final."])
+d.h("Día 2. Archivo central"); d.p(f"**Totales:** {T2['filas']} filas, {T2['exp']} expedientes, {T2['listos']} listos, {T2['corregir']} por corregir y {T2['espera']} que todavía no se transfieren. Tomás dice 40 porque cuenta una fila repetida.")
+d.tabla(["Expediente", "Resultado", "Novedad"], [[f["num"], e[0].capitalize(), e[1]] for f, e in zip(F2, R2) if e[0] != "LISTO"] + [[c[0], "Sin inventariar", f"Está en la caja {c[1]} y no en el inventario"] for c in X2], [4, 3.6, 8.8])
+d.li(["**Debe decir [POR CONFIRMAR]:** los números de los tres documentos, el nombre y el cargo de quien dirige el Parque Nacional, el nombre de quien firma el oficio y el plazo de respuesta.", "**No se puede afirmar:** que sean 40 expedientes, que los que faltan estén en Santa Cruz ni que el archivo central esté lleno.", "**Preguntas que la guía no responde:** los días para resolver diferencias, quién paga las cajas y qué hacer si se pierde un expediente que nunca se prestó.",
+      f"**Isabela:** {T3['exp']} expedientes, {T3['listos']} listos, {T3['corregir']} por corregir y {T3['espera']} que todavía no se transfiere."])
 d.h("Día 3. Errores de la transcripción"); d.tabla(["Dice", "Debe decir"], [[b, f"{a}. {n}"] for a, b, n in ERR], [7.4, 9])
 d.h("Compromisos correctos", 2); d.tabla(["N.º", "Compromiso", "Responsable", "Fecha"], [[i, a, b, c] for i, (a, b, c, _) in enumerate(COMPROMISOS, 1)], [1.2, 7.4, 3.3, 4.5])
 d.p("**No se aprobó:** la compra de dos escáneres. **Solo fue una idea:** ampliar el horario en diciembre. **Acuerdos:** no informar porcentajes hasta completar la matriz y publicar el comunicado sin cifras.")
