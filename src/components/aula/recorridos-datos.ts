@@ -31,10 +31,10 @@ export const RECORRIDOS = {
     pasos: [
       { foco: "mas", t: "Pulsa el botón +", x: "Está junto a la caja de mensaje. Sirve para agregar archivos." },
       { foco: "subir", t: "Elige «Subir archivos»", x: "Se abrirá la carpeta de tu computadora.", ve: { menu: true } },
-      { foco: "adjunto", t: "Comprueba que el audio cargó", x: "Espera a que termine. La cuenta gratuita admite hasta 10 minutos de audio.", ve: { adjunto: "D3-audio-reunion.mp3" } },
-      { foco: "caja", t: "Pega el prompt P14", x: "Pide nombres, minutos y que marque lo inaudible.", ve: { adjunto: "D3-audio-reunion.mp3", texto: "Transcribe el audio. Identifica a cada persona y agrega el minuto. Si algo no se entiende, escribe [INAUDIBLE]." } },
-      { foco: "enviar", t: "Envía", x: "Puede tardar cerca de un minuto.", ve: { adjunto: "D3-audio-reunion.mp3", texto: "Transcribe el audio. Identifica a cada persona y agrega el minuto. Si algo no se entiende, escribe [INAUDIBLE]." } },
-      { foco: "respuesta", t: "Busca nombres, fechas y «no»", x: "Vuelve a escuchar esas partes en el audio original.", ve: { pregunta: "D3-audio-reunion.mp3 · Transcribe el audio.", respuesta: "[00:18] Tomás Vera: Buenos días. Tomás Vera, técnico de campo.\n[01:33] Tomás Vera: …La entrego el viernes trece de noviembre." } },
+      { foco: "adjunto", t: "Comprueba que el audio cargó", x: "Espera a que termine. La cuenta gratuita admite hasta 10 minutos de audio.", ve: { adjunto: "D3-audio-reunion-simulada.mp3" } },
+      { foco: "caja", t: "Pega el prompt P14", x: "Pide nombres, minutos y que marque lo inaudible.", ve: { adjunto: "D3-audio-reunion-simulada.mp3", texto: "Transcribe el audio. Identifica a cada persona y agrega el minuto. Si algo no se entiende, escribe [INAUDIBLE]." } },
+      { foco: "enviar", t: "Envía", x: "Puede tardar cerca de un minuto.", ve: { adjunto: "D3-audio-reunion-simulada.mp3", texto: "Transcribe el audio. Identifica a cada persona y agrega el minuto. Si algo no se entiende, escribe [INAUDIBLE]." } },
+      { foco: "respuesta", t: "Busca nombres, fechas y «no»", x: "Vuelve a escuchar esas partes en el audio original.", ve: { pregunta: "D3-audio-reunion-simulada.mp3 · Transcribe el audio.", respuesta: "[00:16] Andrés Molina: Buenos días. Andrés Molina, de obras públicas…\n[01:37] Andrés Molina: …Lo entrego el viernes ocho de enero." } },
     ],
   },
   "claude-documento": {

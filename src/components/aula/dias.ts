@@ -278,45 +278,46 @@ export const DIAS: Dia[] = [
     ],
   },
   {
-    slug: "dia-3", n: 3, dia: "Miércoles", fecha: "6 de enero", titulo: "De audio a acta y compromisos", imagen: "/images/curso-ia/dia-03.webp", zip: "zip3",
+    slug: "dia-3", n: 3, dia: "Miércoles", fecha: "6 de enero", titulo: "De la reunión al acta y los compromisos", imagen: "/images/curso-ia/dia-03.webp", zip: "zip3",
     cierre: ["La transcripción corregida.", "El acta en borrador, la matriz con 4 compromisos y el correo.", "Todo dentro de tu carpeta «Taller IA» de Drive."],
     producto: "Transcripción cotejada, acta en borrador, matriz de 4 compromisos y correo de seguimiento.",
     temas: [
       {
-        titulo: "Consentimiento y reglas para grabar", minutos: 8, escena: "consentimiento",
+        titulo: "La reunión y las reglas para grabar", minutos: 10, escena: "consentimiento",
         pasos: [
-          p("Trabajamos con un audio simulado", "Las voces son sintéticas.", "Presenta a la Institución Alfa: es el caso que usaremos desde hoy hasta el viernes. Aclara que ninguna de las cuatro personas existe."),
+          p("Trabajamos con un audio simulado", "Las voces son sintéticas.", "Cinco participantes hablan sobre la erosión de la playa de Puerto Villamil, en Isabela. Las personas son inventadas y no hablan por sus instituciones. Lo que ocurre en la costa sí es real y tiene fuente."),
           p("Una reunión real es distinta", "Hay personas, cargos y datos.", "Subir una grabación real es entregar información a un servicio externo."),
           p("Tres preguntas antes de grabar", "Consentimiento, finalidad y custodia.", "Invita a revisar la política de su propia institución."),
           p("Si falta una respuesta, no se sube", "Se toma nota a mano.", "La regla es simple para que todos la recuerden."),
         ],
         practica: [
+          h("Lee el contexto: qué pasa en Isabela y qué le corresponde a cada participante.", "auto", "baja:contexto"),
           h("Escribe la frase con la que pedirías consentimiento al iniciar una reunión."),
           h("Descarga el audio y la plantilla de acta.", "auto", "baja:audio", "baja:acta"),
         ],
-        recursos: ["audio", "acta", "zip3"], comprueba: "¿Qué dice Marina sobre la grabación al inicio del audio?",
-        respuesta: "Que la reunión se graba con el consentimiento de los cuatro participantes. Lo dice en los primeros segundos.",
+        recursos: ["contexto", "audio", "acta", "zip3"], comprueba: "¿Quién autoriza una obra en la costa: la Junta Ciudadana o el Parque Nacional?",
+        respuesta: "El Parque Nacional emite la autorización ambiental. La Junta Ciudadana opina y propone, pero no autoriza. Saberlo te ayuda a distinguir después una propuesta de un acuerdo.",
       },
       {
         titulo: "Escuchar la reunión: propuesta o acuerdo", minutos: 12, escena: "escucha",
         pasos: [
-          p("Primero se escucha", "Sin escribir todavía.", "Reproduce el audio completo. Son poco más de cuatro minutos."),
-          p("Una propuesta no es un acuerdo", "Aunque nadie se oponga.", "Los escáneres se propusieron y luego se dijo que no."),
-          p("Un compromiso tiene nombre", "Alguien dice «yo lo entrego».", "Hay cuatro en esta reunión."),
-          p("¿Quién lo aceptó?", "Solo cuenta si tenía autoridad.", "Esta distinción evita gastos y reclamos."),
+          p("Primero se escucha", "Sin escribir todavía.", "Reproduce el audio completo. Son casi cinco minutos."),
+          p("Una propuesta no es un acuerdo", "Aunque nadie se oponga.", "Rosa propuso colocar piedras en la playa y luego se dijo que no."),
+          p("Un compromiso tiene nombre", "Alguien dice «yo lo entrego» y da una fecha.", "Hay cuatro en esta reunión. Esteban ofrece ayuda, pero no da una fecha."),
+          p("¿Quién lo aceptó?", "Solo cuenta si le corresponde decidir.", "Vuelve a la tabla de roles del contexto. En una reunión con varias instituciones, esta distinción evita conflictos."),
         ],
         practica: [
           h("Escucha el audio completo una vez.", "escucha"),
           h("Escúchalo de nuevo y anota cuatro compromisos.", "escucha"),
           h("Anota también lo que NO se aprobó."),
         ],
-        recursos: ["audio"], comprueba: "¿Se aprobó ampliar el horario en diciembre?",
-        respuesta: "No. Diego lo mencionó y Marina dijo que quedaba como una idea para otra reunión, no como acuerdo (minuto 03:11).",
+        recursos: ["audio"], comprueba: "¿Se aprobó construir el muro?",
+        respuesta: "No. Se acordó comparar tres opciones: el muro, la recuperación de la duna y la reposición de arena (minuto 02:41). Lucía lo repite al cierre (minuto 04:38).",
       },
       {
         titulo: "Transcripción con Gemini", minutos: 20, escena: "audioTexto",
         pasos: [
-          p("El audio de la reunión", "Un archivo MP3 de 2 MB.", "Comprueba que todos lo hayan descargado."),
+          p("El audio de la reunión", "Un archivo MP3 de unos 2 MB.", "Comprueba que todos lo hayan descargado."),
           p("Se sube a Gemini", "Con el botón de agregar archivos.", "La cuenta gratuita admite hasta 10 minutos de audio en total. Los límites pueden cambiar."),
           p("Pide nombres y minutos", "Así podrás volver a escuchar cada parte.", "Una transcripción sin minutos es difícil de comprobar."),
           p("¿No se puede subir?", "Usa la transcripción de respaldo.", "Nadie se queda atrás: el ejercicio sigue igual."),
@@ -326,16 +327,16 @@ export const DIAS: Dia[] = [
           h("Sube el audio y usa P14.", "baja:audio", "copia:P14", "abre:gemini"),
           h("¿Tu cuenta no lo permite? Descarga la transcripción de respaldo y sigue con ella.", "baja:transcripcion"),
         ],
-        prompts: ["P14"], recursos: ["audio", "transcripcion"], recorridos: ["gemini-audio"], comprueba: "¿Tu transcripción tiene los cuatro nombres?",
-        respuesta: "Deben aparecer Marina Salas, Tomás Vera, Elena Ruiz y Diego Paredes. Si falta uno, vuelve a escuchar el primer minuto.",
+        prompts: ["P14"], recursos: ["audio", "transcripcion"], recorridos: ["gemini-audio"], comprueba: "¿Tu transcripción tiene los cinco nombres?",
+        respuesta: "Deben aparecer Lucía Andrade, Andrés Molina, Paula Rivas, Esteban Lara y Rosa Cedeño. Si falta uno, vuelve a escuchar el primer minuto.",
       },
       {
         titulo: "Revisar nombres, fechas y negaciones", minutos: 20, escena: "revision",
         pasos: [
           p("Tres lugares donde se equivoca", "Nombres, fechas y la palabra «no».", "Son también los tres que más daño hacen en un acta."),
-          p("Un apellido", "Rivera en lugar de Vera.", "Coteja con la presentación al inicio del audio."),
-          p("Una fecha corregida", "«El quince… no, perdón, el trece».", "Vale la última fecha que se dijo."),
-          p("Un «no» que desaparece", "Y la compra queda aprobada.", "Busca siempre los «no» y vuelve a escuchar esa parte."),
+          p("Un apellido", "Medina en lugar de Molina.", "Coteja con la presentación al inicio del audio."),
+          p("Una fecha corregida", "«El diez… no, perdón, el ocho».", "Vale la última fecha que se dijo."),
+          p("Un «no» que desaparece", "Y las piedras quedan aprobadas.", "Busca siempre los «no» y vuelve a escuchar esa parte."),
         ],
         practica: [
           h("Abre la transcripción con errores.", "auto", "baja:errores"),
@@ -343,31 +344,31 @@ export const DIAS: Dia[] = [
           h("Usa P16 en tu propia transcripción y corrígela.", "copia:P16", "abre"),
         ],
         prompts: ["P16"], recursos: ["errores", "audio"], comprueba: "¿Cuál de los cinco errores tendría la peor consecuencia?",
-        respuesta: "La compra de los escáneres: al perderse el «no», el acta aprobaría un gasto que no se aprobó. Los otros cuatro: es Vera, no Rivera; la meta está en cero, no en cien; es el viernes 13, no el 15; y es el miércoles 18, no el 8.",
+        respuesta: "Las piedras en la playa: al perderse el «no», el acta aprobaría una obra sin autorización y en plena anidación. Los otros cuatro: es Molina, no Medina; la inundación fue el 26 de noviembre, no el 16; es el viernes 8, no el 10; y es el miércoles 13, no el 3.",
       },
       {
-        titulo: "Borrador de acta", minutos: 25, escena: "acta",
+        titulo: "El acta, con tu plantilla", minutos: 23, escena: "acta",
         pasos: [
           p("Empieza por lo seguro", "Fecha, modalidad y asistentes.", "Todo eso se dice en el primer minuto."),
-          p("Los acuerdos", "Solo lo que se aceptó de forma expresa.", "Son dos: no informar porcentajes y publicar el comunicado sin cifras."),
+          p("Los acuerdos", "Solo lo que se aceptó de forma expresa.", "Son dos: no informar longitudes ni costos hasta tener el plano, y comparar tres opciones."),
           p("Los compromisos", "Con responsable y fecha.", "Van en una tabla aparte, que verán en el siguiente tema."),
-          p("Lo que no se aprobó también consta", "Protege a todos.", "Elena lo pide al final de la reunión: que conste en el acta."),
+          p("Lo que no se aprobó también consta", "Protege a todos.", "Esteban lo recuerda al final de la reunión: ni el muro ni las piedras se aprobaron."),
         ],
         practica: [
-          h("Adjunta la transcripción corregida y usa P15.", "copia:P15", "abre"),
-          h("Pasa el texto a la plantilla de acta.", "baja:acta"),
+          h("Adjunta la transcripción corregida y la plantilla de acta. Usa P15.", "baja:acta", "copia:P15", "abre"),
+          h("Guarda el acta en Word. Si la IA no te dio el archivo, pega el texto en la plantilla."),
           h("Usa P17 para comprobar que ninguna propuesta aparezca como acuerdo.", "copia:P17", "abre"),
         ],
         prompts: ["P15", "P17"], recursos: ["acta"], comprueba: "¿Tu acta dice qué no se aprobó?",
-        respuesta: "Debe decir que la compra de dos escáneres no se aprobó. Ampliar el horario en diciembre quedó solo como una idea.",
+        respuesta: "Debe decir que no se aprobó construir el muro ni colocar piedras en la playa. La caminata con la comunidad quedó solo como una idea.",
       },
       {
         titulo: "Matriz de compromisos", minutos: 15, escena: "matriz",
         pasos: [
-          p("Qué", "Una acción que se pueda comprobar.", "«Apoyar con la matriz» no sirve. «Entregar la matriz completa» sí."),
+          p("Qué", "Una acción que se pueda comprobar.", "«Ayudar con el documento» no sirve. «Entregar el plano con medidas» sí."),
           p("Quién", "Una sola persona por compromiso.", "Si responden todos, no responde nadie."),
-          p("Cuándo", "La última fecha que se dijo.", "Recuerda el quince que se volvió trece."),
-          p("Lo que no entra", "Las propuestas se quedan fuera.", "Deben quedar exactamente cuatro filas."),
+          p("Cuándo", "La última fecha que se dijo.", "Recuerda el diez que se volvió ocho."),
+          p("Lo que no entra", "Las propuestas y los ofrecimientos sin fecha.", "Deben quedar exactamente cuatro filas."),
         ],
         practica: [
           h("Usa P18 con la transcripción corregida.", "copia:P18", "abre"),
@@ -375,14 +376,14 @@ export const DIAS: Dia[] = [
           h("Agrega el minuto del audio donde se dijo cada una.", "escucha"),
         ],
         prompts: ["P18"], recursos: ["matriz", "audio"], comprueba: "¿Tienes cuatro filas? Si hay cinco, ¿cuál sobra?",
-        respuesta: "Son cuatro: Tomás, la matriz, viernes 13; Elena, el consolidado de gasto, lunes 16; Diego, el borrador del comunicado, miércoles 18; y Marina, el oficio, viernes 20. Si hay una quinta, revisa si es la compra de escáneres: fue solo una propuesta.",
+        respuesta: "Son cuatro: Andrés, el plano, viernes 8; Paula, los requisitos y el mapa, lunes 11; Rosa, la lista de casas y negocios, miércoles 13; y Lucía, el borrador del perfil, viernes 22 de enero. Si hay una quinta, revisa si es la ayuda de Esteban: no dio una fecha.",
       },
       {
         titulo: "Correo de seguimiento y auditoría", minutos: 20, escena: "triangulo",
         pasos: [
           p("Tres documentos, un origen", "Todo sale de la transcripción.", "Muestra que el orden importa: primero la fuente."),
           p("El correo copia la matriz", "No la vuelve a redactar.", "Cada vez que se reescribe una fecha se puede cambiar."),
-          p("Aparece una diferencia", "¿Quién tiene razón?", "Pide que digan dónde buscar. La respuesta: el minuto 01:33 del audio."),
+          p("Aparece una diferencia", "¿Quién tiene razón?", "Pide que digan dónde buscar. La respuesta: el minuto 01:37 del audio."),
           p("Los cuatro coinciden", "Ahora sí se envía.", "Aclara que el acta sigue siendo un borrador hasta la firma."),
         ],
         practica: [
@@ -403,7 +404,7 @@ export const DIAS: Dia[] = [
       {
         titulo: "Importar la base a Google Sheets", minutos: 15, escena: "importar",
         pasos: [
-          p("Un archivo CSV", "Datos separados por comas.", "Muchos sistemas exportan así. Abrirlo con doble clic puede desordenarlo."),
+          p("Un archivo CSV", "Datos separados por comas.", "Presenta a la Institución Alfa, el caso ficticio de hoy: un plan con 30 actividades en tres islas. Muchos sistemas exportan así. Abrirlo con doble clic puede desordenarlo."),
           p("Se importa, no se pega", "Archivo, Importar, Subir.", "Al importar, Sheets reconoce las columnas."),
           p("Una fila, una actividad", "Una columna, un tipo de dato.", "Esta regla permite usar fórmulas y gráficos."),
           p("Comprueba antes de seguir", "30 filas y números que sean números.", "Los números se alinean a la derecha. Si están a la izquierda, son texto."),
@@ -524,7 +525,7 @@ export const DIAS: Dia[] = [
       {
         titulo: "Documentos consistentes entre sí", minutos: 20, escena: "consistencia",
         pasos: [
-          p("El mismo hecho, tres documentos", "Deberían decir lo mismo.", "Recuerda la compra de escáneres."),
+          p("El mismo hecho, tres documentos", "Deberían decir lo mismo.", "Recuerda las piedras en la playa."),
           p("Uno se contradice", "El informe dice que se comprarán.", "Quien reciba el expediente no sabrá cuál creer."),
           p("Se corrige desde la fuente", "No desde el documento más nuevo.", "La fuente es el audio, minuto 02:26."),
           p("Cuatro cosas que revisar", "Nombres, fechas, cifras y acuerdos.", "Con esa lista se encuentra casi todo."),
@@ -536,7 +537,7 @@ export const DIAS: Dia[] = [
           h("Corrige cada diferencia desde su fuente."),
         ],
         prompts: ["P07", "P27"], recursos: ["base", "informe", "expediente"], comprueba: "¿Cuántas diferencias encontraste?",
-        respuesta: "Depende de tus documentos. Mira sobre todo dos: que la entrega de la matriz diga viernes 13 y que la compra de escáneres no aparezca como aprobada.",
+        respuesta: "Depende de tus documentos. Mira sobre todo dos: que la entrega del plano diga viernes 8 y que las piedras en la playa no aparezcan como aprobadas.",
       },
       {
         titulo: "Indicadores rastreables", minutos: 20, escena: "rastreo",

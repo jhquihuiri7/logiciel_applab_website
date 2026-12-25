@@ -339,27 +339,51 @@ d = nuevo("Modelo resuelto del Día 2"); informe2(d, V); memo(d, V, False); ofic
 
 # ------------------------------------------------------------------ Día 3
 mm = lambda s: f"{int(s)//60:02d}:{int(s)%60:02d}"
-d = Doc("Transcripción de respaldo", "Día 3 · Reunión simulada del 9 de noviembre de 2026")
-d.p("Úsala si tu cuenta no permite subir el audio, o para cotejar la transcripción que obtengas.")
-for (p, x), s in zip(REUNION, MARCAS): d.p(f"**[{mm(s)}] {p}:** {x}")
-d.guardar("D3-transcripcion-respaldo")
-ERR = [("Tomás Vera, técnico de campo", "Tomás Rivera, técnico de campo", "Apellido cambiado: es Vera, no Rivera."), ("falta la cantidad ejecutada, en otro la meta está en cero", "falta la cantidad ejecutada, en otro la meta está en cien", "La meta está en cero, no en cien."), ("La entrego el viernes trece de noviembre", "La entrego el viernes quince de noviembre", "La fecha válida es el viernes 13; el 15 es domingo."), ("La compra de los escáneres no queda aprobada", "La compra de los escáneres queda aprobada", "Se perdió el «no»: la compra NO se aprobó."), ("el miércoles dieciocho de noviembre", "el miércoles ocho de noviembre", "Es el miércoles 18.")]
-d = Doc("Transcripción automática con errores", "Día 3 · Encuentra los 5 errores escuchando el audio")
-d.p("Este texto imita lo que puede entregar una transcripción automática. Contiene **cinco errores** en nombres, fechas, cifras y negaciones.")
-usados = 0
-for (p, x), s in zip(REUNION, MARCAS):
-    for a, b, _ in ERR:
-        if a in x and b not in x: x = x.replace(a, b); usados += 1
-    d.p(f"**[{mm(s)}] {p}:** {x}")
-assert usados == 5, usados
-d.h("Errores que encontré"); d.tabla(["Minuto", "Dice", "Debe decir"], [["", "", ""]] * 5, [2.4, 7, 7], alto=.9); d.guardar("D3-transcripcion-con-errores")
+import caso3 as K3
+REUNION, COMPROMISOS, ERR = K3.REUNION, K3.COMPROMISOS, K3.ERRORES
+AV3 = "Reunión simulada para el curso. Las personas y lo que dicen son inventados y no representan la posición de ninguna institución. Los hechos con número de fuente son reales."
+d = Doc("Contexto: la costa de Puerto Villamil, en Isabela", "Día 3 · Lee esto antes de escuchar la reunión", aviso=AV3)
+d.h("Qué está pasando")
+d.li(["El 26 de noviembre de 2026 la marea alta inundó la vía Antonio Gil y el sector de Concha de Perla. El agua llegó al pie de las edificaciones (fuente 1).",
+      "Para el 21 de diciembre, el Inocar advirtió oleaje fuerte en la Costa y en Galápagos, con riesgo de erosión e inundaciones en playas y zonas bajas (fuente 2).",
+      "En el sur de Isabela, las tortugas marinas anidan de diciembre a mayo. En Puerto Villamil, la comunidad ayuda a vigilar los nidos (fuente 3).",
+      "Las iguanas marinas también ponen sus huevos en la playa del pueblo. El Parque Nacional ya cercó 400 metros cuadrados junto al malecón para protegerlas (fuente 4)."])
+d.h("Qué se quiere resolver")
+d.p("En la reunión simulada se habla de preparar un proyecto para construir un muro de contención a lo largo de la costa. **Un muro puede proteger la calle, pero también puede aumentar la pérdida de arena delante o a los costados.** Por eso se comparan otras opciones.")
+d.h("Quién participa y qué le corresponde")
+d.tabla(["Participante", "Persona ficticia", "Qué le corresponde"], [
+ ["Municipio de Isabela", K3.A, "Regula el uso de las playas del cantón y construye la infraestructura de los espacios públicos (fuente 5)"],
+ ["Parque Nacional Galápagos", K3.P, "Administra el Parque y la Reserva Marina. Emite las autorizaciones ambientales de las obras (fuente 6)"],
+ ["Consejo de Gobierno", K3.L, "Planifica la provincia, dicta políticas de uso del suelo y coordina a las instituciones (fuente 7)"],
+ ["Grupo local de conservación", K3.S, "Aporta información y observaciones. No autoriza obras"],
+ ["Junta Ciudadana de Isabela", K3.R, "Lleva la voz de los vecinos. Opina y propone. No autoriza obras"]], [4.3, 3.3, 8.8])
+d.h("Qué no se sabe todavía")
+d.li(["Cuántos metros de playa se perdieron: no encontramos una medición publicada.", "Si existe un proyecto oficial de muro: no encontramos ninguno publicado.", "Cuánto mediría, cuánto costaría y quién lo pagaría.", "Si cada tramo está dentro del Parque o en la zona urbana. De eso depende parte del trámite."])
+d.h("Fuentes")
+d.li(["Diario El Universo, 26 de noviembre de 2026, con datos del ECU 911: eluniverso.com", "Ecuavisa, 18 de diciembre de 2026, con datos del Inocar: ecuavisa.com", "Parque Nacional Galápagos, seguimiento de la anidación de tortugas marinas: galapagos.gob.ec", "Parque Nacional Galápagos, protección de las áreas de anidación de iguanas marinas en Isabela: galapagos.gob.ec",
+      "Código de Organización Territorial (COOTAD), artículo 55, literales g) y j).", "Ley de Régimen Especial de Galápagos, artículos 20 y 21, y delegación del Ministerio del Ambiente citada en el Registro Oficial de 2026.", "Ley de Régimen Especial de Galápagos, artículo 5."], num=True)
+d.guardar("D3-contexto-isabela")
 
-d = Doc("Acta de reunión", "Plantilla", cab="Institución Alfa · BORRADOR")
-d.tabla(["Campo", "Contenido"], [["Acta N.º", PC], ["Fecha", ""], ["Hora de inicio y cierre", ""], ["Modalidad", ""], ["Preside", ""]], [5, 11.4])
-d.h("Asistentes"); d.tabla(["Nombre", "Área"], [["", ""]] * 4, [8.2, 8.2], alto=.8)
-for h in ("Orden del día", "Desarrollo resumido", "Acuerdos aprobados", "Temas tratados que NO se aprobaron"): d.h(h); d.p("")
-d.h("Compromisos"); d.tabla(["N.º", "Compromiso", "Responsable", "Fecha límite"], [[i, "", "", ""] for i in range(1, 5)], [1.3, 7.7, 3.7, 3.7], alto=1)
-d.h("Observaciones y cierre"); d.p(""); d.h("Firmas"); d.tabla(["Nombre", "Firma"], [["", ""]] * 4, [8.2, 8.2], alto=1.1); d.guardar("D3-plantilla-acta")
+d = Doc("Transcripción de respaldo", f"Día 3 · Reunión simulada del {K3.FECHA}", aviso=AV3.split(" Los hechos")[0])
+d.p("Úsala si tu cuenta no permite subir el audio, o para cotejar la transcripción que obtengas.")
+for (p, x), s_ in zip(REUNION, MARCAS): d.p(f"**[{mm(s_)}] {p}:** {x}")
+d.guardar("D3-transcripcion-respaldo")
+d = Doc("Transcripción automática con errores", "Día 3 · Encuentra los 5 errores escuchando el audio", aviso=AV3.split(" Los hechos")[0])
+d.p("Este texto imita lo que puede entregar una transcripción automática. Contiene **cinco errores** en nombres, fechas y negaciones.")
+usados = 0
+for (p, x), s_ in zip(REUNION, MARCAS):
+    for a, b, _ in ERR:
+        if a in x: x = x.replace(a, b); usados += 1
+    d.p(f"**[{mm(s_)}] {p}:** {x}")
+assert usados == 5, usados
+d.h("Errores que encontré").paragraph_format.page_break_before = True; d.tabla(["Minuto", "Dice", "Debe decir"], [["", "", ""]] * 5, [2.4, 7, 7], alto=.9); d.guardar("D3-transcripcion-con-errores")
+
+d = Doc("Acta de reunión interinstitucional", "BORRADOR · Plantilla", cab=SIM, aviso=False)
+d.tabla(["Campo", "Contenido"], [["Acta N.º", PC], ["Tema", ""], ["Fecha", ""], ["Hora de inicio y cierre", ""], ["Modalidad", ""], ["Dirige la reunión", ""]], [5, 11.4])
+d.h("Asistentes"); d.tabla(["Nombre", "Institución u organización"], [["", ""]] * 5, [7.2, 9.2], alto=.8)
+for h, x in (("Orden del día", "[Los puntos que se anunciaron al empezar]"), ("Desarrollo resumido", "[Un párrafo por punto. Di quién aportó cada dato.]"), ("Acuerdos aprobados", "[Solo lo que se aceptó de forma expresa]"), ("Temas tratados que NO se aprobaron", "[Cada propuesta y por qué no se aprobó]")): d.h(h); d.p(x)
+d.h("Compromisos").paragraph_format.page_break_before = True; d.tabla(["N.º", "Compromiso", "Responsable", "Fecha límite"], [[i, "", "", ""] for i in range(1, 5)], [1.3, 7.7, 3.7, 3.7], alto=1)
+d.h("Pendientes y cierre"); d.p("[Lo que quedó por confirmar y la próxima reunión]"); d.h("Firmas"); d.tabla(["Nombre", "Firma"], [["", ""]] * 5, [8.2, 8.2], alto=1); d.guardar("D3-plantilla-acta")
 
 F, BL = Font(name="Arial", size=10), Side(style="thin", color="D9D3E3")
 def hoja(ws, cab, anchos, fila=1):
@@ -374,7 +398,7 @@ def lista(ws, rango, xs):
     v = DataValidation(type="list", formula1='"' + ",".join(xs) + '"', allow_blank=True); ws.add_data_validation(v); v.add(rango)
 wb = Workbook(); ws = wb.active; ws.title = "Compromisos"
 hoja(ws, ["N.º", "Compromiso", "Responsable", "Fecha límite", "Evidencia de cumplimiento", "Minuto del audio", "Estado"], [6, 46, 20, 18, 36, 12, 16])
-ws.append(["Ej.", "Convocar a la reunión (ejemplo, bórralo)", "Marina Salas", "2026-11-06", "Correo enviado", "-", "Cumplido"])
+ws.append(["Ej.", "Convocar a la reunión (ejemplo, bórralo)", "Lucía Andrade", "2026-12-18", "Correo enviado", "-", "Cumplido"])
 for i in range(1, 5): ws.append([i])
 cuerpo(ws, 2, 6, 7); lista(ws, "G2:G30", ["Pendiente", "En proceso", "Cumplido", "Vencido"])
 for c in ws[2]: c.font = Font(name="Arial", size=10, italic=True, color="59565F")
@@ -448,7 +472,7 @@ d.p("No pidas cédula, teléfono ni dirección: no hacen falta para el seguimien
 d = Doc("Lista del expediente integrado", "Día 5 · Proyecto final")
 d.tabla(["Documento", "Sale de", "Revisado", "Falta"], [["Acta (borrador)", "Audio y transcripción", "", ""], ["Matriz de 4 compromisos", "Acta", "", ""], ["Hoja con indicadores y gráfico", "Base de 30 registros", "", ""], ["Informe de seguimiento", "Hoja con indicadores", "", ""], ["Oficio, memorando o correo", "Acta y matriz", "", ""], ["Presentación de 5 diapositivas", "Informe y matriz", "", ""]], [5.6, 5, 2.6, 3.2], alto=1)
 d.h("Prueba de consistencia"); d.p("Escribe el mismo dato como aparece en cada documento. Si no es idéntico, corrige desde la fuente.")
-d.tabla(["Dato", "Acta o matriz", "Informe", "Presentación"], [[x, "", "", ""] for x in ("Entrega de la matriz completa", "Entrega del consolidado de gasto", "¿Se aprobó la compra de escáneres?", "Avance global", "Avance de Isla Sur", "Gasto total")], [5.4, 3.7, 3.7, 3.7], alto=1)
+d.tabla(["Dato", "Acta o matriz", "Informe", "Presentación"], [[x, "", "", ""] for x in ("Entrega del plano de los tramos afectados", "Entrega del borrador del perfil", "¿Se aprobó colocar piedras en la playa?", "Avance global", "Avance de Isla Sur", "Gasto total")], [5.4, 3.7, 3.7, 3.7], alto=1)
 d.h("Mi exposición de 90 segundos"); d.tabla(["Tiempo", "Qué digo"], [["0 a 15 s · Situación", ""], ["15 a 60 s · Resultados", ""], ["60 a 90 s · Decisión que pido", ""]], [5, 11.4], alto=1.8); d.guardar("D5-lista-expediente")
 
 d = Doc("Rúbrica de evaluación", "100 puntos · Aprobación sugerida: 70/100 y 80 % de asistencia", aviso=False)
@@ -459,8 +483,8 @@ PRUEBA = [
 ("¿Qué significa la «I» de R-O-C-I-F-V?", ["Idioma", "Insumos", "Intención"], 1),
 ("Falta la fecha en un oficio. ¿Qué escribes?", ["La fecha de hoy", "La que sugiera la IA", "[POR CONFIRMAR]"], 2),
 ("¿Qué puedes subir a un asistente en este taller?", ["Expedientes reales, si borro los nombres", "Solo el material ficticio", "Cualquier archivo interno"], 1),
-("Alguien dice: «Propongo comprar dos escáneres». Nadie responde. ¿Qué registras?", ["Un acuerdo", "Una propuesta, no un acuerdo", "Un compromiso"], 1),
-("En una reunión se dice «el quince… no, perdón, el trece». ¿Qué fecha vale?", ["El 15", "El 13", "Las dos"], 1),
+("Alguien dice: «Propongo colocar piedras en la playa». Nadie responde. ¿Qué registras?", ["Un acuerdo", "Una propuesta, no un acuerdo", "Un compromiso"], 1),
+("En una reunión se dice «el diez… no, perdón, el ocho». ¿Qué fecha vale?", ["El 10", "El 8", "Las dos"], 1),
 ("¿Cómo se calcula el avance global?", ["Promedio de los porcentajes", "Suma de ejecutado entre suma de metas", "Ejecutado de la isla más grande"], 1),
 ("Una actividad tiene la meta en cero. ¿Qué haces?", ["Borro la fila", "Pongo 100 %", "Muestro «Sin meta» y lo explico"], 2),
 ("¿Cuál es la mejor forma de revisar un borrador de la IA?", ["Leerlo rápido", "Compararlo con el documento original", "Pedirle a la misma IA que diga si está bien"], 1),
@@ -526,7 +550,7 @@ T5 = {1: "Primeros pasos y prompts", 2: "Informes, memorandos y oficios", 3: "De
 for dia in range(1, 6):
     h = d.h(f"Día {dia}. {T5[dia]}"); h.paragraph_format.page_break_before = True
     for p in (p for p in PROMPTS if p["dia"] == dia): d.h(f"{p['id']} · {p['titulo']}", 2); d.caja(p["texto"], tam=10)
-h = d.h("Voces del audio"); d.p("La reunión simulada usa voces sintéticas de Piper: es_AR-daniela (datos OpenSLR 61, CC BY-SA 4.0), es_ES-sharvard (Universidad de Edimburgo, CC BY 3.0), es_ES-davefx (CC0) y es_MX-ald (Unlicense).", tam=9.5)
+h = d.h("Voces del audio"); d.p("La reunión simulada usa voces sintéticas de Piper: es_AR-daniela (datos OpenSLR 61, CC BY-SA 4.0), es_ES-sharvard (Universidad de Edimburgo, CC BY 3.0), es_ES-davefx (CC0), es_MX-ald (Unlicense) y es_MX-claude (Apache 2.0).", tam=9.5)
 d.guardar("Cuaderno-del-participante", True)
 
 pc = lambda a, b: f"{100*a/b:.1f} %".replace(".", ",")
@@ -538,14 +562,14 @@ d.li(["**Debe decir [POR CONFIRMAR]:** los números de los tres documentos, el n
       f"**Isabela:** {T3['exp']} expedientes, {T3['listos']} listos, {T3['corregir']} por corregir y {T3['espera']} que todavía no se transfiere."])
 d.h("Día 3. Errores de la transcripción"); d.tabla(["Dice", "Debe decir"], [[b, f"{a}. {n}"] for a, b, n in ERR], [7.4, 9])
 d.h("Compromisos correctos", 2); d.tabla(["N.º", "Compromiso", "Responsable", "Fecha"], [[i, a, b, c] for i, (a, b, c, _) in enumerate(COMPROMISOS, 1)], [1.2, 7.4, 3.3, 4.5])
-d.p("**No se aprobó:** la compra de dos escáneres. **Solo fue una idea:** ampliar el horario en diciembre. **Acuerdos:** no informar porcentajes hasta completar la matriz y publicar el comunicado sin cifras.")
+d.p("**No se aprobó:** construir el muro ni colocar piedras en la playa. **Solo fue una idea:** la caminata con la comunidad. **Sin fecha, no es compromiso:** la ayuda de Esteban para revisar el documento. **Acuerdos:** no informar longitudes ni costos hasta tener el plano, y comparar tres opciones: muro, recuperación de la duna y reposición de arena. **Por confirmar:** quién paga los estudios y la fecha de la próxima reunión.")
 d.h("Día 4. Indicadores"); d.tabla(["ID", "Columna", "Problema"], [list(p) for p in PROBLEMAS], [2, 3.6, 10.8])
 d.tabla(["Isla", "Actividades", "Meta", "Ejecutado", "Avance", "Gasto USD"], [[k, v["n"], v["meta"], v["ejec"], pc(v["ejec"], v["meta"]), v["gasto"]] for k, v in r.items()] + [["Total", t["n"], t["meta"], t["ejec"], pc(t["ejec"], t["meta"]), t["gasto"]]], [3.4, 2.6, 2.4, 2.6, 2.6, 2.8])
 val = [b[5]/b[4] for b in BASE if b[4] and b[5] is not None]
 d.p(f"**Estados:** " + ", ".join(f"{k} {v}" for k, v in est.items()) + ".")
 d.p(f"El avance global con los 30 registros es **{pc(t['ejec'], t['meta'])}**. El promedio simple de porcentajes da {pc(sum(val), len(val))}: es el error más común. Si se excluye A-12 por falta de dato, el avance es {pc(t['ejec'], t['meta']-180)}. Las dos cifras son válidas si se explica qué se incluyó.")
 d.h("Día 5. Prueba"); d.tabla(["Pregunta", "Respuesta"], [[i, f"{'abc'[k]}) {o[k]}"] for i, (_, o, k) in enumerate(PRUEBA, 1)], [2.6, 13.8])
-d.p("En la reunión se acordó no informar porcentajes hasta completar la matriz. En el expediente final, el porcentaje debe ir acompañado de los registros incompletos y de cómo se trataron."); d.guardar("Docente-solucionario")
+d.p("En el expediente final, el porcentaje de avance debe ir acompañado de los registros incompletos y de cómo se trataron."); d.guardar("Docente-solucionario")
 
 for n in a_pdf: subprocess.run([sys.executable, os.environ["SOFFICE"], "--headless", "--convert-to", "pdf", "--outdir", R, R + n + ".docx"], check=True, capture_output=True)
 for b in borrar: os.remove(b)

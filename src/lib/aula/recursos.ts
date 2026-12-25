@@ -18,6 +18,7 @@ export const RECURSOS = {
   oficio: r("D2-formato-oficio.docx", "Formato de oficio", "Con la estructura de Quipux"),
   isabela: r("D2-inventario-isabela.xlsx", "Inventario de Isabela", "12 expedientes para repetir el trámite"),
   control: r("D2-lista-control.docx", "Lista de control", "10 revisiones antes de enviar"),
+  contexto: r("D3-contexto-isabela.docx", "La costa de Puerto Villamil", "Qué pasa, quién participa y las fuentes"),
   audio: r("D3-audio-reunion-simulada.mp3", "Audio de la reunión", "4 min 14 s, voces sintéticas"),
   transcripcion: r("D3-transcripcion-respaldo.docx", "Transcripción de respaldo", "Con marcas de tiempo"),
   errores: r("D3-transcripcion-con-errores.docx", "Transcripción con errores", "Encuentra los 5 errores"),
