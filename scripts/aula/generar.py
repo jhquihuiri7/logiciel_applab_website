@@ -12,7 +12,6 @@ from openpyxl.chart import BarChart, Reference
 from openpyxl.chart.label import DataLabelList
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.comments import Comment
-from caso import *
 R = "contenido/aula/recursos/"
 PROMPTS = json.load(open("contenido/aula/prompts.json"))
 MARCAS = json.load(open("contenido/aula/marcas.json"))["marcas"]
@@ -149,7 +148,6 @@ d.guardar("D1-hoja-comparacion")
 
 # ------------------------------------------------------------------ Día 2
 import caso2 as K2
-r, t, est = resumen()
 SIM = "EJERCICIO DE CAPACITACIÓN · SIN VALIDEZ OFICIAL"
 AV2 = "Ejercicio de capacitación, sin validez oficial. El Consejo de Gobierno no participó en su elaboración. Los expedientes, las cifras y las personas son inventados. Las siglas y la norma de archivo son reales y públicas."
 F2, C2 = K2.principal(); T2 = K2.totales(F2, C2); R2, X2 = K2.revisar(F2, C2)
@@ -212,7 +210,7 @@ d.guardar("D2-guia-archivo-central", "solo")
 
 # Formatos con la estructura de los documentos de Quipux. {clave} se reemplaza en el modelo del docente.
 SERIF = "Times New Roman"
-def hoja(d, primera):
+def lienzo(d, primera):
     if primera:
         for x in list(d.d.element.body):
             if x.tag != qn("w:sectPr"): d.d.element.body.remove(x)
@@ -226,22 +224,22 @@ def lin(d, t, der=False, just=False, esp=6, tam=11.5):
         for k, x in enumerate(re.split(r"\*\*", l)):
             if x: u = q.add_run(x); u.bold = bool(k % 2); u.font.name = SERIF; u.font.size = Pt(tam); u.font.color.rgb = RGBColor(0, 0, 0)
     return q
-INST = "Consejo de Gobierno del Régimen Especial de Galápagos"
+INST, CIUDAD = "Consejo de Gobierno del Régimen Especial de Galápagos", "Puerto Baquerizo Moreno"
 def cabeza(d, num, asunto=None):
     q = lin(d, f"**{INST}**", tam=12.5, esp=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q = lin(d, SIM, tam=9, esp=16); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    lin(d, f"**{num}**\n**Puerto Baquerizo Moreno, {asunto or '[día] de [mes] de [año]'}**", der=True, esp=14)
+    lin(d, f"**{num}**\n**{CIUDAD}, {asunto or '[día] de [mes] de [año]'}**", der=True, esp=14)
 def firma(d, v, k):
     lin(d, "Con sentimientos de distinguida consideración.", esp=10); lin(d, "Atentamente,", esp=14); lin(d, "[Firma electrónica en Quipux]", esp=6)
     lin(d, v.get(k, "[Nombre de quien firma]\n**[CARGO DE QUIEN FIRMA]**"), esp=14)
 def memo(d, v={}, primera=True):
-    hoja(d, primera); cabeza(d, v.get("mnum", "Memorando Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-M"), v.get("fecha"))
+    lienzo(d, primera); cabeza(d, v.get("mnum", "Memorando Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-M"), v.get("fecha"))
     lin(d, "**PARA:**\t" + v.get("mpara", "[Nombre de quien recibe]\n\t**[Cargo de quien recibe]**"), esp=10).paragraph_format.tab_stops.add_tab_stop(Cm(2.8))
     q = lin(d, "**ASUNTO:**\t" + v.get("masunto", "[Envío de + nombre del informe]"), esp=14); q.paragraph_format.tab_stops.add_tab_stop(Cm(2.8)); q.paragraph_format.left_indent = Cm(2.8); q.paragraph_format.first_line_indent = Cm(-2.8)
     lin(d, "De mi consideración:", esp=10)
     for x in v.get("mcuerpo", ["Para su conocimiento y fines pertinentes, remito el [nombre y número del informe], correspondiente a [asunto en una línea].", "Como resultado de la revisión, [dos o tres cifras principales].", "Por lo expuesto, solicito se disponga [qué se pide y a quién] hasta el [fecha].", "Particular que comunico para los fines pertinentes."]): lin(d, x, just=True, esp=9)
     firma(d, v, "mfirma"); lin(d, "Anexos:\n" + v.get("manexos", "- [Nombre de cada archivo adjunto]"), tam=10); lin(d, "Copia:\n" + v.get("mcopia", "[Nombre y cargo]"), tam=10); lin(d, v.get("ini", "[iniciales]"), tam=10)
 def oficio(d, v={}, primera=True):
-    hoja(d, primera); cabeza(d, v.get("onum", "Oficio Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-OF"), v.get("fecha"))
+    lienzo(d, primera); cabeza(d, v.get("onum", "Oficio Nro. CGREG-[SIGLAS]-[AÑO]-[POR CONFIRMAR]-OF"), v.get("fecha"))
     lin(d, "**Asunto:** " + v.get("oasunto", "[Solicitud de + qué se pide]"), esp=14)
     lin(d, v.get("opara", "[Título y nombre de quien recibe]\n**[Cargo]**\n**[INSTITUCIÓN]**") + "\nEn su Despacho", esp=14); lin(d, "De mi consideración:", esp=10)
     for x in v.get("ocuerpo", ["Reciba un cordial saludo de parte del Consejo de Gobierno del Régimen Especial de Galápagos.", "En el marco de [proceso o actividad], [antecedente en una o dos oraciones].", "Con este antecedente, solicito [qué se pide, con sus datos exactos] hasta el [fecha].", "Para coordinar la entrega, agradeceré comunicarse con [nombre, cargo y contacto]."]): lin(d, x, just=True, esp=9)
@@ -256,20 +254,20 @@ def tablaS(d, cab, filas, anchos):
 SECI = [("1. Antecedentes", ["[Qué oficina pidió la revisión, qué documentos entregó y en qué fecha se hizo el conteo.]"]), ("2. Base normativa", ["La revisión se realizó conforme a la " + NORMA + "."]), ("3. Objetivo", ["Verificar que los expedientes entregados por [oficinas] coincidan con su inventario, previo a su ingreso al archivo central."]),
         ("4. Análisis", ["Se comparó el inventario con el conteo físico de las cajas. [Qué se revisó y con qué fecha de corte.]"]), ("5. Resultados", ["TABLA", "NOVEDADES"]), ("6. Conclusiones", ["[Qué significan los resultados. Sin datos nuevos.]"]), ("7. Recomendaciones", ["[Qué debe hacer cada oficina y hasta qué fecha.]"]), ("8. Anexos", ["- [Inventario revisado]"])]
 def informe2(d, v={}, primera=True):
-    hoja(d, primera); q = lin(d, f"**{INST}**", tam=12.5, esp=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q = lin(d, SIM, tam=9, esp=12); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    lienzo(d, primera); q = lin(d, f"**{INST}**", tam=12.5, esp=2); q.alignment = WD_ALIGN_PARAGRAPH.CENTER; q = lin(d, SIM, tam=9, esp=12); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     q = lin(d, f"**{v.get('inum', 'INFORME TÉCNICO Nro. [SIGLAS]-[POR CONFIRMAR]-[AÑO]')}**", tam=13, esp=10); q.alignment = WD_ALIGN_PARAGRAPH.CENTER
     tablaS(d, ["Dato", "Detalle"], v.get("idatos", [["Para", "[Nombre y cargo]"], ["De", "[Nombre y cargo]"], ["Asunto", "[Tema en una línea]"], ["Fecha", "[Día, mes y año]"]]), [3, 13.4])
-    for t_, ps in SECI:
+    for t_, ps in v.get("secs", SECI):
         h = d.h(t_, 2)
         for u in h.runs: u.font.name = SERIF; u._r.rPr.rFonts.set(qn("w:ascii"), SERIF); u._r.rPr.rFonts.set(qn("w:hAnsi"), SERIF); u.font.color.rgb = RGBColor(0, 0, 0); u.font.size = Pt(12)
         for x in v.get(t_[0], ps):
-            if x == "TABLA": tablaS(d, ["Resultado", "Expedientes"], v.get("itabla", [["Listos para ingresar", "[n]"], ["Por corregir", "[n]"], ["Todavía no se transfieren", "[n]"], ["Total de expedientes", "[n]"]]), [11.4, 5])
+            if x == "TABLA": tablaS(d, v.get("icab", ["Resultado", "Expedientes"]), v.get("itabla", [["Listos para ingresar", "[n]"], ["Por corregir", "[n]"], ["Todavía no se transfieren", "[n]"], ["Total de expedientes", "[n]"]]), v.get("ianch", [11.4, 5]))
             elif x == "NOVEDADES": tablaS(d, ["N.º de expediente", "Novedad", "Quién corrige"], v.get("inov", [["[número]", "[qué pasa]", "[oficina]"]]), [4, 8, 4.4])
             else: lin(d, x, just=True)
     d.d.paragraphs[-1].paragraph_format.space_after = Pt(6)
     tablaS(d, ["Elaborado por", "Revisado por"], v.get("ifirmas", [["[Nombre]\n[Cargo]\n[Firma]", "[Nombre]\n[Cargo]\n[Firma]"]]), [8.2, 8.2])
 def nuevo(titulo):
-    d = Doc(titulo, cab=SIM, aviso=False); d.d.sections[0].top_margin = d.d.sections[0].bottom_margin = Cm(1.7); return d
+    d = Doc(titulo, cab=SIM, aviso=False); d.d.sections[0].top_margin, d.d.sections[0].bottom_margin, d.d.sections[0].header_distance = Cm(1.9), Cm(1.6), Cm(.9); return d
 d = nuevo("Formato de informe técnico"); informe2(d); d.guardar("D2-formato-informe")
 d = nuevo("Formato de memorando"); memo(d); d.guardar("D2-formato-memorando")
 d = nuevo("Formato de oficio"); oficio(d); d.guardar("D2-formato-oficio")
@@ -406,77 +404,77 @@ for i in range(3, 7): ws.row_dimensions[i].height = 34
 wb.save(R + "D3-matriz-compromisos.xlsx")
 
 # ------------------------------------------------------------------ Día 4
-CAB = ["ID", "Isla", "Actividad", "Responsable", "Meta", "Ejecutado", "Gasto_USD", "Estado", "Fecha_corte"]; ANCH = [8, 15, 40, 18, 10, 12, 12, 16, 14]
-import datetime
-corte = datetime.date(2026, 10, 30)
-def base(ws):
-    hoja(ws, CAB, ANCH)
-    for b in BASE: ws.append(list(b[:3]) + [b[3] or None] + list(b[4:]) + [corte])
-    cuerpo(ws, 2, 31, 9)
-    for f in ws.iter_rows(2, 31): f[8].number_format = "yyyy-mm-dd"; f[6].number_format = '#,##0'
-wb = Workbook(); base(wb.active); wb.active.title = "Base"
-ws = wb.create_sheet("Leeme"); ws.column_dimensions["A"].width = 100
-for l in ("Base ficticia de 30 actividades. Úsala solo para practicar.", "Trabaja sobre una copia y no borres registros: anota los problemas en una columna nueva llamada Observacion.", "Meta y Ejecutado usan unidades distintas según la actividad (expedientes, personas, letreros, talleres o equipos).", "Avance global = suma de Ejecutado / suma de Meta. No es el promedio de los porcentajes de cada fila.", "Hay 6 registros con algún problema. Encuéntralos antes de calcular."): ws.append([l])
-for f in ws.iter_rows(): f[0].font = F; f[0].alignment = Alignment(wrap_text=True)
-wb.save(R + "D4-base-actividades.xlsx")
-with open(R + "D4-base-actividades.csv", "w", newline="", encoding="utf-8-sig") as f:
-    w = csv.writer(f); w.writerow(CAB); [w.writerow(["" if v is None else v for v in b] + [corte]) for b in BASE]
+import caso4 as K4, tablero as TB
+AV4 = "Los operativos son simulados y no corresponden a embarcaciones ni personas reales. El Parque Nacional Galápagos no participó en su elaboración."
+F4, E4 = K4.base()
+wb = Workbook(); TB.hoja_base(wb.active, F4, False); wb.active.title = "Base"
+ws = wb.create_sheet("Leeme"); ws.column_dimensions["A"].width = 105
+for i, l in enumerate(["Base de operativos de control y vigilancia, 2026", AV4, "Trabaja sobre una copia. No borres registros: los problemas se marcan en una columna nueva.", "Hay 8 registros con algún problema. Encuéntralos antes de calcular.", "Para comparar: cifras reales de 2025, del informe de rendición de cuentas del Parque Nacional Galápagos"] + [f"{n}: {v:,}".replace(",", ".") for n, v in K4.REALES], 1):
+    x = ws.cell(i, 1, l); x.font = Font(name="Arial", size=14 if i == 1 else 11, bold=i in (1, 5)); x.alignment = Alignment(wrap_text=True, vertical="top")
+wb.save(R + "D4-base-operativos.xlsx")
+with open(R + "D4-base-operativos.csv", "w", newline="", encoding="utf-8-sig") as f:
+    w = csv.writer(f); w.writerow(K4.COLS); [w.writerow(["" if v is None else v for v in b]) for b in F4]
+def recalcula(n): subprocess.run([sys.executable, os.path.join(os.path.dirname(os.environ["SOFFICE"]), "..", "recalc.py"), R + n, "90"], check=True, capture_output=True)
+TB.excel(R + "D4-dashboard-terminado.xlsx"); recalcula("D4-dashboard-terminado.xlsx")
+F5 = F4 + [K4.NUEVO + [None, None]]
+TB.excel(R + "D5-dashboard-actualizado.xlsx", F5); recalcula("D5-dashboard-actualizado.xlsx")
+open(R + "D4-codigo-sheets.txt", "w", encoding="utf-8").write(TB.sheets())
 
-def resuelta():
-    wb = Workbook(); ws = wb.active; ws.title = "Base"; base(ws)
-    for j, (c, a) in enumerate((("Isla_limpia", 15), ("Avance", 12), ("Observacion", 44)), 10):
-        x = ws.cell(1, j, c); x.font = Font(name="Arial", size=10, bold=True, color="FFFFFF"); x.fill = PatternFill("solid", fgColor="7A04B3"); ws.column_dimensions[x.column_letter].width = a
-    ob = {p[0]: p[2] for p in PROBLEMAS}
-    for i in range(2, 32):
-        ws[f"J{i}"] = f'=IF(ISNUMBER(SEARCH("norte",B{i})),"Isla Norte",IF(ISNUMBER(SEARCH("centro",B{i})),"Isla Centro","Isla Sur"))'
-        ws[f"K{i}"] = f'=IF(E{i}=0,"Sin meta",IF(F{i}="","Sin dato",F{i}/E{i}))'; ws[f"K{i}"].number_format = "0.0%"
-        ws[f"L{i}"] = ob.get(ws[f"A{i}"].value)
-        if ws[f"L{i}"].value:
-            for c in ws[i]: c.fill = PatternFill("solid", fgColor="FFEFC9")
-    cuerpo(ws, 2, 31, 12)
-    z = wb.create_sheet("Resumen"); hoja(z, ["Isla", "Actividades", "Suma de Meta", "Suma de Ejecutado", "Avance", "Gasto USD"], [22, 14, 16, 18, 12, 14])
-    for i, n in enumerate((N, C, S), 2):
-        z.append([n, f"=COUNTIF(Base!J$2:J$31,A{i})", f"=SUMIFS(Base!E$2:E$31,Base!J$2:J$31,A{i})", f"=SUMIFS(Base!F$2:F$31,Base!J$2:J$31,A{i})", f'=IF(C{i}=0,"Sin meta",D{i}/C{i})', f"=SUMIFS(Base!G$2:G$31,Base!J$2:J$31,A{i})"])
-    z.append(["Total", "=SUM(B2:B4)", "=SUM(C2:C4)", "=SUM(D2:D4)", '=IF(C5=0,"Sin meta",D5/C5)', "=SUM(F2:F4)"]); cuerpo(z, 2, 5, 6)
-    for i in range(2, 6): z[f"E{i}"].number_format = "0.0%"; z[f"F{i}"].number_format = "#,##0"
-    for c in z[5]: c.font = Font(name="Arial", size=10, bold=True)
-    hoja_est = [("Estado", "Actividades")] + [(e, f'=COUNTIF(Base!H$2:H$31,A{9+k})') for k, e in enumerate(("Finalizada", "En ejecución", "Retrasada", "No iniciada"))]
-    for k, f in enumerate(hoja_est): z.cell(8+k, 1, f[0]); z.cell(8+k, 2, f[1])
-    cuerpo(z, 8, 12, 2); pass
-    z["A14"] = "Cómo leerlo"; z["A14"].font = Font(name="Arial", size=10, bold=True)
-    for k, l in enumerate(("Incluye los 30 registros, también el posible duplicado A-27 y A-12, que tiene meta pero no ejecutado.", "Promedio simple de porcentajes por fila (referencia, no es el indicador pedido):", "Avance global si se excluye A-12 por falta de dato:", "Avance global si además se excluye A-27 por duplicado:")): z.cell(15+k, 1, l).font = F
-    z["H16"] = "=AVERAGE(Base!K2:K31)"; z["H17"] = "=D5/(C5-Base!E13)"; z["H18"] = "=(D5-Base!F28)/(C5-Base!E13-Base!E28)"
-    for k in (16, 17, 18): z[f"H{k}"].number_format = "0.0%"; z[f"H{k}"].font = Font(name="Arial", size=10, bold=True)
-    g = BarChart(); g.type = "col"; g.title = "Avance por isla"; g.add_data(Reference(z, min_col=5, min_row=2, max_row=4)); g.set_categories(Reference(z, min_col=1, min_row=2, max_row=4))
-    g.legend = None; g.title.overlay = False; g.roundedCorners = False; g.x_axis.delete = g.y_axis.delete = False; g.y_axis.scaling.min = 0; g.y_axis.scaling.max = 1; g.y_axis.number_format = "0%"; g.y_axis.majorGridlines = None
-    g.dataLabels = DataLabelList(); g.dataLabels.showVal = True; g.dataLabels.showSerName = g.dataLabels.showCatName = g.dataLabels.showLegendKey = False; g.series[0].graphicalProperties.solidFill = "9E06E4"; g.gapWidth = 70; g.width, g.height = 15, 8.5
-    z.add_chart(g, "H1" if False else "A21"); wb.save(R + "Docente-D4-base-resuelta.xlsx")
-resuelta()
+d = Doc("Guía del dashboard", "Día 4 · Google Sheets y Excel, paso a paso", aviso=AV4)
+d.h("Las hojas del libro")
+d.tabla(["Hoja", "Qué contiene"], [["Base", "Un operativo por fila. Las columnas L, M y N son fórmulas"], ["Calculos", "Los resultados que alimentan los gráficos. No se escribe aquí"], ["Cruces", "Operativos por isla y tipo de control. Infracciones por mes e isla"], ["Dashboard", "Los filtros, los indicadores y los gráficos"]], [3.6, 12.8])
+d.h("Las fórmulas que lo hacen automático")
+d.tabla(["Qué hace", "Fórmula"], [["Marca si un registro sirve", '=SI(CONTAR.SI(A$2:A2;A2)>1;"Repetido";SI(O(L2="";M2="";F2="";G2>F2);"Por confirmar";"Correcto"))'], ["Lee el filtro de isla", '=SI(Dashboard!B5="Todos";"*";Dashboard!B5)'], ["Cuenta operativos correctos de una isla", '=CONTAR.SI.CONJUNTO(Base!N2:N500;"Correcto";Base!L2:L500;"Isabela")'], ["Suma sus infracciones", '=SUMAR.SI.CONJUNTO(Base!G2:G500;Base!N2:N500;"Correcto";Base!L2:L500;"Isabela")'], ["Infracciones por cada 100 inspecciones", "=Infracciones/Inspecciones*100"]], [5.4, 11])
+d.p("El asterisco significa «cualquier valor». Por eso el filtro «Todos» incluye todas las islas. Si una fórmula da error, prueba con coma en lugar de punto y coma.")
+d.h("En Google Sheets: pegar el código")
+d.li(["Importa la base en una hoja nueva. «Codigo» debe quedar en la celda A1.", "Abre Extensiones y luego Apps Script.", "Borra lo que haya, pega el código completo y guarda.", "Pulsa Ejecutar. La primera vez, Google pide permiso.", "Si aparece «Google no ha verificado esta aplicación», abre «Configuración avanzada» y continúa. Hazlo solo con un código que pediste tú y que trabaje únicamente en tu hoja.", "Vuelve a la hoja: verás las pestañas nuevas."], num=True)
+d.h("En Excel: tabla dinámica con botones de filtro")
+d.li(["Abre el archivo que te dio la IA y entra en la hoja «Base».", "Pulsa cualquier dato. Abre Insertar y luego Tabla dinámica. Acepta la hoja nueva.", "Lleva «Isla_limpia» a Filas, «Tipo_infraccion» a Columnas e «Infracciones» a Valores.", "Lleva «Revision» a Filtros y elige «Correcto».", "Con la tabla seleccionada, abre Insertar y luego Segmentación de datos. Marca «Mes» y «Tipo_control».", "Cuando agregues registros, pulsa Datos y luego Actualizar todo. Las tablas dinámicas de Excel no se actualizan solas; las fórmulas del dashboard, sí."], num=True)
+d.h("Conectar el formulario")
+d.p("Vincula el formulario a tu misma hoja. Después escribe esta fórmula en la celda **A152** de la Base:")
+d.caja("=ARRAYFORMULA('Respuestas de formulario 1'!B2:J50)")
+d.p("Si tu pestaña de respuestas tiene otro nombre, cámbialo en la fórmula. Las nueve preguntas deben estar en el mismo orden que las columnas A a I. **En Excel**, escribe el operativo nuevo directamente en la fila 152.")
+d.h("Antes de usar una cifra"); d.li(["¿Qué filtros están activos?", "¿Cuántos registros quedaron fuera y por qué?", "¿Comparas cantidades o cantidades por cada 100 inspecciones?"])
+d.guardar("D4-guia-dashboard", "solo")
 
-d = Doc("Guía de indicadores", "Día 4 · Fórmulas para Google Sheets y Excel", aviso=False)
-d.p("Las fórmulas usan punto y coma como separador. Si tu hoja muestra un error, prueba con coma: depende de la configuración regional.")
-d.tabla(["Qué calculo", "Fórmula"], [["Avance de una fila", '=SI(E2=0;"Sin meta";SI(F2="";"Sin dato";F2/E2))'], ["Suma de metas", "=SUMA(E2:E31)"], ["Suma de ejecutado", "=SUMA(F2:F31)"], ["Avance global", "=SUMA(F2:F31)/SUMA(E2:E31)"], ["Actividades de una isla", '=CONTAR.SI(J2:J31;"Isla Sur")'], ["Meta de una isla", '=SUMAR.SI(J2:J31;"Isla Sur";E2:E31)'], ["Actividades por estado", '=CONTAR.SI(H2:H31;"Retrasada")'], ["Gasto total", "=SUMA(G2:G31)"]], [6, 10.4])
-d.p("La columna J es «Isla_limpia»: créala para corregir los nombres escritos de otra forma sin tocar la columna original.")
-d.h("Por qué no se promedian los porcentajes")
-d.tabla(["Actividad", "Meta", "Ejecutado", "Avance"], [["Talleres", 2, 1, "50 %"], ["Expedientes", 100, 90, "90 %"], ["Promedio de porcentajes", "", "", "70 %"], ["Avance global: 91 / 102", 102, 91, "89 %"]], [7.4, 3, 3, 3])
-d.p("El promedio trata igual a 2 talleres y a 100 expedientes. El avance global respeta el tamaño de cada meta.")
-d.h("Antes de publicar una cifra"); d.li(["¿Qué suma está arriba y cuál abajo?", "¿Cuántos registros entraron y cuáles quedaron fuera?", "¿Qué dato falta y cómo lo expliqué?"])
-d.guardar("D4-guia-indicadores", "solo")
-
-d = Doc("Formulario de seguimiento", "Día 4 · Las 8 preguntas para Google Forms")
-Q8 = [("ID de la actividad", "Desplegable (A-01 a A-30)", "Sí", "ID"), ("Isla", "Varias opciones", "Sí", "Isla"), ("Fecha del reporte", "Fecha", "Sí", "Fecha_corte"), ("Cantidad ejecutada hasta hoy", "Respuesta corta, validada como número mayor o igual a 0", "Sí", "Ejecutado"), ("Estado de la actividad", "Desplegable con los 4 estados", "Sí", "Estado"), ("Gasto acumulado en dólares", "Respuesta corta, validada como número", "Sí", "Gasto_USD"), ("Dificultad principal, si existe", "Párrafo", "No", "Observacion"), ("Documento de respaldo (nombre o código)", "Respuesta corta", "No", "Respaldo")]
-d.tabla(["N.º", "Pregunta", "Tipo", "Obligatoria", "Columna"], [[i, *q] for i, q in enumerate(Q8, 1)], [1.2, 5.4, 5, 2.4, 2.4])
-d.p("No pidas cédula, teléfono ni dirección: no hacen falta para el seguimiento."); d.p("Al terminar, envía tú una respuesta de prueba y revisa que llegue a la hoja vinculada."); d.guardar("D4-formulario-preguntas")
+d = Doc("Formulario de operativos", "Día 4 · Las 9 preguntas para Google Forms", aviso=AV4)
+Q8 = [("Código del operativo", "Respuesta corta", "Codigo"), ("Fecha", "Fecha", "Fecha"), ("Isla", "Desplegable: " + ", ".join(K4.ISLAS), "Isla"), ("Tipo de control", "Desplegable: " + ", ".join(K4.CONTROLES), "Tipo_control"), ("Actividad revisada", "Desplegable: Pesca, Turismo, Carga", "Actividad"), ("Inspecciones realizadas", "Respuesta corta, validada como número", "Inspecciones"), ("Infracciones encontradas", "Respuesta corta, validada como número", "Infracciones"), ("Tipo de infracción", "Desplegable: Ninguna, " + ", ".join(K4.TIPOS), "Tipo_infraccion"), ("Estado del trámite", "Desplegable: " + ", ".join(K4.ESTADOS), "Estado_tramite")]
+d.p("**No cambies el orden:** es el mismo de las columnas A a I de la base. Todas son obligatorias.")
+d.tabla(["N.º", "Pregunta", "Tipo y opciones", "Columna"], [[i, *q] for i, q in enumerate(Q8, 1)], [1.2, 4.6, 7.4, 3.2])
+d.p("No pidas el nombre ni la matrícula de la embarcación, ni datos de personas: no hacen falta para este seguimiento.")
+d.h("El operativo que vas a enviar de prueba"); d.tabla(["Pregunta", "Respuesta"], [[q[0], v.strftime("%d/%m/%Y") if hasattr(v, "year") else v] for q, v in zip(Q8, K4.NUEVO)], [7, 9.4])
+d.p("Después de enviarlo, el dashboard debe pasar de 145 a **146 operativos** y de 69 a **71 infracciones**."); d.guardar("D4-formulario-preguntas")
 
 # ------------------------------------------------------------------ Día 5
-d = Doc("Lista del expediente integrado", "Día 5 · Proyecto final")
-d.tabla(["Documento", "Sale de", "Revisado", "Falta"], [["Acta (borrador)", "Audio y transcripción", "", ""], ["Matriz de 4 compromisos", "Acta", "", ""], ["Hoja con indicadores y gráfico", "Base de 30 registros", "", ""], ["Informe de seguimiento", "Hoja con indicadores", "", ""], ["Oficio, memorando o correo", "Acta y matriz", "", ""], ["Presentación de 5 diapositivas", "Informe y matriz", "", ""]], [5.6, 5, 2.6, 3.2], alto=1)
-d.h("Prueba de consistencia"); d.p("Escribe el mismo dato como aparece en cada documento. Si no es idéntico, corrige desde la fuente.")
-d.tabla(["Dato", "Acta o matriz", "Informe", "Presentación"], [[x, "", "", ""] for x in ("Entrega del plano de los tramos afectados", "Entrega del borrador del perfil", "¿Se aprobó colocar piedras en la playa?", "Avance global", "Avance de Isla Sur", "Gasto total")], [5.4, 3.7, 3.7, 3.7], alto=1)
-d.h("Mi exposición de 90 segundos"); d.tabla(["Tiempo", "Qué digo"], [["0 a 15 s · Situación", ""], ["15 a 60 s · Resultados", ""], ["60 a 90 s · Decisión que pido", ""]], [5, 11.4], alto=1.8); d.guardar("D5-lista-expediente")
+R4, R5 = K4.resumen(F4), K4.resumen(F5); IS5 = K4.resumen(F5, isla="Isabela"); co = lambda v: str(v).replace(".", ",")
+TRI = [sum(IS5["meses"][m][k] for m in ("Agosto", "Septiembre", "Octubre")) for k in ("insp", "inf")]
+d = Doc("Lista del expediente integrado", "Día 5 · Proyecto final", aviso=AV4)
+d.tabla(["Documento", "Sale de", "Revisado", "Falta"], [["Base revisada", "Registro de operativos", "", ""], ["Dashboard", "Base revisada", "", ""], ["Informe de resultados", "Dashboard", "", ""], ["Memorando de envío", "Informe", "", ""], ["Presentación de 5 diapositivas", "Informe", "", ""]], [5.6, 5, 2.6, 3.2], alto=1)
+d.h("Prueba de consistencia"); d.p("Escribe el mismo dato como aparece en cada documento. Si no es idéntico, corrige desde el dashboard.")
+d.tabla(["Dato", "Dashboard", "Informe o memorando", "Presentación"], [[x, "", "", ""] for x in ("Operativos contados", "Infracciones", "Infracciones por cada 100 inspecciones", "Isabela, por cada 100 inspecciones", "Trámites pendientes", "Decisión que se pide")], [5.8, 3.2, 4.1, 3.4], alto=1)
+d.h("Mi exposición de 90 segundos"); d.tabla(["Tiempo", "Qué digo"], [["0 a 15 s · Situación", ""], ["15 a 60 s · Resultados", ""], ["60 a 90 s · Decisión que pido", ""]], [5, 11.4], alto=1.1); d.guardar("D5-lista-expediente")
+
+INST, CIUDAD = "Dirección del Parque Nacional Galápagos", "Puerto Ayora"
+SEC5 = [("1. Antecedentes", ["[Qué periodo se revisó y de dónde salen los datos.]"]), ("2. Objetivo", ["Informar los resultados de los operativos de control y vigilancia de [periodo] y proponer dónde reforzar el control."]),
+        ("3. Metodología", ["Se revisó la base de operativos sin eliminar registros. Los registros repetidos o con datos por confirmar quedaron fuera del cálculo. [Cuántos registros se contaron y cuántos quedaron fuera.]", "Para comparar islas se usaron las infracciones por cada 100 inspecciones."]),
+        ("4. Resultados", ["TABLA", "[Trámites pendientes y tipo de infracción más frecuente.]"]), ("5. Análisis", ["[Qué isla y qué meses destacan, con su comparación. Sin causas que la base no demuestre.]"]), ("6. Conclusiones", ["[Dos o tres conclusiones. Sin datos nuevos.]"]), ("7. Recomendaciones", ["[Qué hacer, quién y hasta qué fecha.]"]), ("8. Anexos", ["- [Dashboard de operativos]"])]
+CB = dict(icab=["Isla", "Operativos", "Inspecciones", "Infracciones", "Por cada 100"], ianch=[4.8, 2.9, 2.9, 2.9, 2.9])
+W0 = dict(CB, secs=SEC5, itabla=[[i] + ["[n]"] * 4 for i in K4.ISLAS + ["Total"]], mnum="Memorando Nro. [SIGLAS]-[AÑO]-[POR CONFIRMAR]-M")
+d = nuevo("Formatos del Parque Nacional"); informe2(d, W0); memo(d, W0, False); d.guardar("D5-formatos-parque")
+fila5 = lambda n, x: [n, x["op"], x["insp"], x["inf"], co(x["tasa"])]
+W1 = dict(W0, fecha="08 de enero de 2027", inum="INFORME TÉCNICO Nro. [POR CONFIRMAR]-2027", idatos=[["Para", "[POR CONFIRMAR], Dirección del Parque Nacional Galápagos"], ["De", "Paula Rivas, responsable de Control y Vigilancia"], ["Asunto", "Resultados de los operativos de control de 2026"], ["Fecha", "8 de enero de 2027"]],
+ itabla=[fila5(i, x) for i, x in R5["islas"].items()] + [fila5("Total", R5["total"])], ifirmas=[["Paula Rivas\nResponsable de Control y Vigilancia\n[Firma]", "[POR CONFIRMAR]\n[Cargo]\n[Firma]"]],
+ mpara="[POR CONFIRMAR]\n\t**Dirección del Parque Nacional Galápagos**", masunto="Envío del informe de operativos de control de 2026", mfirma="Paula Rivas\n**RESPONSABLE DE CONTROL Y VIGILANCIA**", manexos="- Informe técnico\n- Dashboard de operativos", mcopia="[POR CONFIRMAR]", ini="pr",
+ mcuerpo=["Para su conocimiento y fines pertinentes, remito el Informe Técnico Nro. [POR CONFIRMAR]-2027, correspondiente a los operativos de control de 2026.", f"Como resultado de la revisión, se contaron {R5['total']['op']} operativos y {R5['total']['inf']} infracciones: {co(R5['total']['tasa'])} por cada 100 inspecciones. Isabela registra {co(R5['islas']['Isabela']['tasa'])}, casi el doble del promedio general.", "Por lo expuesto, solicito se autorice reforzar el control en Isabela de agosto a octubre de 2027.", "Particular que comunico para los fines pertinentes."])
+W1["1"] = ["Se revisaron los operativos de control y vigilancia de enero a diciembre de 2026 en Santa Cruz, San Cristóbal, Isabela y Floreana."]; W1["2"] = [SEC5[1][1][0].replace("[periodo]", "2026")]
+W1["3"] = [SEC5[2][1][0].split(" [")[0] + f" La base tiene {len(F5)} registros: se contaron {R5['total']['op']} y quedaron fuera 5.", SEC5[2][1][1]]
+W1["4"] = ["TABLA", f"Hay {R5['pend']} trámites pendientes. La infracción más frecuente es «Documentos vencidos», con {R5['tipos']['Documentos vencidos']} casos."]
+W1["5"] = [f"Santa Cruz e Isabela tienen casi las mismas infracciones: {R5['islas']['Santa Cruz']['inf']} y {R5['islas']['Isabela']['inf']}. Sin embargo, Isabela tuvo cerca de la mitad de inspecciones.", f"De las {R5['islas']['Isabela']['inf']} infracciones de Isabela, {TRI[1]} ocurrieron entre agosto y octubre. La base no explica la causa."]
+W1["6"] = ["Isabela registra la mayor cantidad de infracciones por cada 100 inspecciones.", "Más de la mitad se concentra en tres meses."]; W1["7"] = ["Reforzar el control en Isabela de agosto a octubre de 2027.", f"Cerrar los {R5['pend']} trámites pendientes. Responsable y fecha: [POR CONFIRMAR]."]; W1["8"] = ["- Dashboard de operativos"]
+d = nuevo("Modelo resuelto del Día 5"); informe2(d, W1); memo(d, W1, False); d.guardar("Docente-D5-documentos-modelo")
 
 d = Doc("Rúbrica de evaluación", "100 puntos · Aprobación sugerida: 70/100 y 80 % de asistencia", aviso=False)
-d.tabla(["Criterio", "Puntos", "Logrado", "Por mejorar"], [["Prompts y veracidad", 20, "Usa los seis elementos y marca lo que falta", "Prompts vagos o datos inventados"], ["Documentos", 20, "Informe, oficio y correo claros y coherentes", "Faltan secciones o no se sabe qué se pide"], ["Acta y audio", 20, "Distingue propuesta de acuerdo; 4 compromisos exactos", "Registra como aprobado lo que solo se propuso"], ["Datos y presentación", 30, "Avance global bien calculado, gráfico legible y 5 diapositivas", "Promedia porcentajes o las cifras no se pueden rastrear"], ["Privacidad y proceso", 10, "Usa solo datos ficticios y guarda versiones", "Sube información real o no deja rastro"]], [4, 1.8, 5.6, 5]); d.guardar("D5-rubrica", "solo")
+d.tabla(["Criterio", "Puntos", "Logrado", "Por mejorar"], [["Prompts y veracidad", 20, "Usa los seis elementos y marca lo que falta", "Prompts vagos o datos inventados"], ["Documentos", 20, "Informe, memorando y oficio claros, con su formato", "Faltan secciones o no se sabe qué se pide"], ["Acta y audio", 20, "Distingue propuesta de acuerdo; 4 compromisos exactos", "Registra como aprobado lo que solo se propuso"], ["Datos y presentación", 30, "Dashboard con fórmulas y filtros, comparación correcta y 5 diapositivas", "Resultados escritos a mano o cifras que no se pueden rastrear"], ["Privacidad y proceso", 10, "Usa solo datos ficticios y guarda versiones", "Sube información real o no deja rastro"]], [4, 1.8, 5.6, 5]); d.guardar("D5-rubrica", "solo")
 
 PRUEBA = [
 ("¿Qué hace una IA generativa cuando no tiene un dato?", ["Siempre avisa que no lo sabe", "Puede escribir algo que suena bien pero es falso", "Se detiene hasta tenerlo"], 1),
@@ -485,8 +483,8 @@ PRUEBA = [
 ("¿Qué puedes subir a un asistente en este taller?", ["Expedientes reales, si borro los nombres", "Solo el material ficticio", "Cualquier archivo interno"], 1),
 ("Alguien dice: «Propongo colocar piedras en la playa». Nadie responde. ¿Qué registras?", ["Un acuerdo", "Una propuesta, no un acuerdo", "Un compromiso"], 1),
 ("En una reunión se dice «el diez… no, perdón, el ocho». ¿Qué fecha vale?", ["El 10", "El 8", "Las dos"], 1),
-("¿Cómo se calcula el avance global?", ["Promedio de los porcentajes", "Suma de ejecutado entre suma de metas", "Ejecutado de la isla más grande"], 1),
-("Una actividad tiene la meta en cero. ¿Qué haces?", ["Borro la fila", "Pongo 100 %", "Muestro «Sin meta» y lo explico"], 2),
+("Dos islas tienen 28 infracciones. ¿Cómo sabes dónde hay más problemas?", ["Están iguales", "Comparo las infracciones por cada 100 inspecciones", "Elijo la isla más grande"], 1),
+("A un registro le falta el número de inspecciones. ¿Qué haces?", ["Borro la fila", "Pongo cero", "Lo marco «Por confirmar» y no lo cuento"], 2),
 ("¿Cuál es la mejor forma de revisar un borrador de la IA?", ["Leerlo rápido", "Compararlo con el documento original", "Pedirle a la misma IA que diga si está bien"], 1),
 ("El informe y la presentación muestran cifras distintas. ¿Qué haces?", ["Dejo la más alta", "Vuelvo a la fuente y corrijo las dos", "Quito la presentación"], 1)]
 # La respuesta correcta no cae siempre en la misma letra.
@@ -523,21 +521,21 @@ def lam(tit, nota):
     s = pr.slides.add_slide(lay); s.shapes.title.text = tit; p = s.shapes.title.text_frame.paragraphs[0]; p.alignment = PP_ALIGN.LEFT; p.runs[0].font.size = PPt(36); p.runs[0].font.bold = True; s.shapes.title.text_frame.vertical_anchor = MSO_ANCHOR.TOP; s.notes_slide.notes_text_frame.text = nota; return s
 s = lam("[Situación: qué pasa y por qué importa]", "15 segundos. Una frase con el problema y a quién afecta.")
 s.background.fill.solid(); s.background.fill.fore_color.rgb = PR(0x3A, 0x11, 0x60); s.shapes.title.text_frame.paragraphs[0].runs[0].font.color.rgb = BLANCO
-caja(s, "Institución Alfa · Plan de Modernización 2026", .7, 4.9, 11, .6, 20, color=PR(0xE3, 0xD0, 0xF7)); caja(s, "[Tu nombre] · [Fecha]", .7, 5.6, 11, .5, 16, color=PR(0xE3, 0xD0, 0xF7))
-s = lam("[Avance global y qué isla necesita apoyo]", "Reemplaza los ceros con tus cifras: clic derecho en el gráfico, Editar datos.")
+caja(s, "Parque Nacional Galápagos · Ejercicio con datos simulados", .7, 4.9, 11, .6, 20, color=PR(0xE3, 0xD0, 0xF7)); caja(s, "[Tu nombre] · [Fecha]", .7, 5.6, 11, .5, 16, color=PR(0xE3, 0xD0, 0xF7))
+s = lam("[Resultado general y qué isla destaca]", "Reemplaza los ceros con tus cifras: clic derecho en el gráfico, Editar datos.")
 from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
-cd = CategoryChartData(number_format="0%"); cd.categories = [N, C, S]; cd.add_series("Avance", (0, 0, 0)); g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(5.2), Inches(1.9), Inches(7.4), Inches(4.8), cd).chart
-g.has_legend = False; g.has_title = False; g.value_axis.maximum_scale = 1; g.value_axis.minimum_scale = 0; g.value_axis.has_major_gridlines = False; g.value_axis.tick_labels.font.size = g.category_axis.tick_labels.font.size = PPt(14); pl = g.plots[0]; pl.gap_width = 70; pl.has_data_labels = True; pl.data_labels.font.size = PPt(16); pl.data_labels.number_format = "0%"; pl.data_labels.number_format_is_linked = False; pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl.series[0].format.fill.solid(); pl.series[0].format.fill.fore_color.rgb = PR(0x9E, 6, 0xE4)
-caja(s, "[00 %]", .7, 2.1, 4, 1.3, 66, True, PR(0x7A, 4, 0xB3)); caja(s, "Avance global\n[ejecutado] de [meta]", .7, 3.6, 4, 1, 18); caja(s, "Corte: 30 de octubre de 2026. [Explica los registros incompletos.]", .7, 5.6, 4, 1, 14, color=GRIS)
+cd = CategoryChartData(number_format="0.0"); cd.categories = K4.ISLAS; cd.add_series("Por cada 100 inspecciones", (0, 0, 0, 0)); g = s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Inches(5.2), Inches(1.9), Inches(7.4), Inches(4.8), cd).chart
+g.has_legend = False; g.has_title = False; g.value_axis.minimum_scale = 0; g.value_axis.has_major_gridlines = False; g.value_axis.tick_labels.font.size = g.category_axis.tick_labels.font.size = PPt(14); pl = g.plots[0]; pl.gap_width = 70; pl.has_data_labels = True; pl.data_labels.font.size = PPt(16); pl.data_labels.number_format = "0.0"; pl.data_labels.number_format_is_linked = False; pl.data_labels.position = XL_LABEL_POSITION.OUTSIDE_END; pl.series[0].format.fill.solid(); pl.series[0].format.fill.fore_color.rgb = PR(0x9E, 6, 0xE4)
+caja(s, "[0,0]", .7, 2.1, 4, 1.3, 66, True, PR(0x7A, 4, 0xB3)); caja(s, "infracciones por cada 100 inspecciones", .7, 3.6, 4, 1, 18); caja(s, "Operativos de 2026. [Cuántos registros quedaron fuera.]", .7, 5.6, 4, 1, 14, color=GRIS)
 s = lam("[El hallazgo más importante, en una frase]", "Tres hallazgos: el dato y con qué se compara.")
 for i in range(3): caja(s, f"[Dato {i+1}]", .7 + i*4.05, 2.1, 3.8, 1.5, 28, True, BLANCO, PR(0x7A, 4, 0xB3)); caja(s, "[Con qué se compara y qué significa]", .7 + i*4.05, 3.9, 3.8, 2, 18, relleno=LILA)
-s = lam("[Cuatro compromisos con responsable y fecha]", "Copia la matriz sin cambiar nombres ni fechas.")
+s = lam("[Qué proponemos, quién lo hace y cuándo]", "Si no conoces el responsable o la fecha, escribe [POR CONFIRMAR].")
 tb = s.shapes.add_table(5, 3, Inches(.7), Inches(2), Inches(11.9), Inches(4.2)).table
 for j, a in enumerate((6.4, 2.7, 2.8)): tb.columns[j].width = Inches(a)
 for i in range(5):
     for j in range(3):
-        c = tb.cell(i, j); c.text = ("Compromiso", "Responsable", "Fecha")[j] if i == 0 else "[ ]"; c.vertical_anchor = MSO_ANCHOR.MIDDLE; q = c.text_frame.paragraphs[0].runs[0]; q.font.size = PPt(18); q.font.bold = i == 0; q.font.color.rgb = BLANCO if i == 0 else PR(0x1A, 0x14, 0x26); c.fill.solid(); c.fill.fore_color.rgb = PR(0x3A, 0x11, 0x60) if i == 0 else (LILA if i % 2 else BLANCO)
+        c = tb.cell(i, j); c.text = ("Acción", "Responsable", "Fecha")[j] if i == 0 else "[ ]"; c.vertical_anchor = MSO_ANCHOR.MIDDLE; q = c.text_frame.paragraphs[0].runs[0]; q.font.size = PPt(18); q.font.bold = i == 0; q.font.color.rgb = BLANCO if i == 0 else PR(0x1A, 0x14, 0x26); c.fill.solid(); c.fill.fore_color.rgb = PR(0x3A, 0x11, 0x60) if i == 0 else (LILA if i % 2 else BLANCO)
 s = lam("[La decisión que pido hoy]", "30 segundos. Di qué necesitas, de quién y para cuándo.")
 caja(s, "[Qué se decide]", .7, 2.1, 11.9, 1.9, 30, True, BLANCO, PR(0x7A, 4, 0xB3)); caja(s, "Quién decide\n[Cargo]", .7, 4.3, 5.8, 1.7, 20, relleno=LILA); caja(s, "Para cuándo\n[Fecha]", 6.8, 4.3, 5.8, 1.7, 20, relleno=LILA)
 pr.core_properties.title = "Plantilla de presentación ejecutiva"; pr.save(R + "D5-plantilla-presentacion.pptx")
@@ -545,8 +543,8 @@ pr.core_properties.title = "Plantilla de presentación ejecutiva"; pr.save(R + "
 # ------------------------------------------------------------------ Cuaderno y solucionario
 d = Doc("Cuaderno del participante", "Taller virtual de IA aplicada a la gestión administrativa y la ofimática")
 d.h("Cómo usar este cuaderno"); d.li(["Copia el prompt, reemplaza lo que está entre corchetes y adjunta el archivo que corresponda.", "Trabaja solo con el material ficticio del curso.", "Revisa cada respuesta con el documento original antes de usarla."])
-d.tabla(["Día", "Tema", "Prompts"], [["1", "Primeros pasos y prompts", "P01 a P06"], ["2", "Informes, memorandos y oficios", "P07 a P13"], ["3", "De audio a acta y compromisos", "P14 a P20"], ["4", "Datos, indicadores y formularios", "P21 a P25"], ["5", "Presentación y expediente", "P26 a P30"]], [1.6, 10.4, 4.4])
-T5 = {1: "Primeros pasos y prompts", 2: "Informes, memorandos y oficios", 3: "De audio a acta y compromisos", 4: "Datos, indicadores y formularios", 5: "Presentación y expediente"}
+d.tabla(["Día", "Tema", "Prompts"], [["1", "Primeros pasos y prompts", "P01 a P06"], ["2", "Informes, memorandos y oficios", "P07 a P13"], ["3", "De audio a acta y compromisos", "P14 a P20"], ["4", "Dashboard de control y vigilancia", "P21 a P25"], ["5", "Informe y presentación de resultados", "P26 a P30"]], [1.6, 10.4, 4.4])
+T5 = {1: "Primeros pasos y prompts", 2: "Informes, memorandos y oficios", 3: "De audio a acta y compromisos", 4: "Dashboard de control y vigilancia", 5: "Informe y presentación de resultados"}
 for dia in range(1, 6):
     h = d.h(f"Día {dia}. {T5[dia]}"); h.paragraph_format.page_break_before = True
     for p in (p for p in PROMPTS if p["dia"] == dia): d.h(f"{p['id']} · {p['titulo']}", 2); d.caja(p["texto"], tam=10)
@@ -563,13 +561,11 @@ d.li(["**Debe decir [POR CONFIRMAR]:** los números de los tres documentos, el n
 d.h("Día 3. Errores de la transcripción"); d.tabla(["Dice", "Debe decir"], [[b, f"{a}. {n}"] for a, b, n in ERR], [7.4, 9])
 d.h("Compromisos correctos", 2); d.tabla(["N.º", "Compromiso", "Responsable", "Fecha"], [[i, a, b, c] for i, (a, b, c, _) in enumerate(COMPROMISOS, 1)], [1.2, 7.4, 3.3, 4.5])
 d.p("**No se aprobó:** construir el muro ni colocar piedras en la playa. **Solo fue una idea:** la caminata con la comunidad. **Sin fecha, no es compromiso:** la ayuda de Esteban para revisar el documento. **Acuerdos:** no informar longitudes ni costos hasta tener el plano, y comparar tres opciones: muro, recuperación de la duna y reposición de arena. **Por confirmar:** quién paga los estudios y la fecha de la próxima reunión.")
-d.h("Día 4. Indicadores"); d.tabla(["ID", "Columna", "Problema"], [list(p) for p in PROBLEMAS], [2, 3.6, 10.8])
-d.tabla(["Isla", "Actividades", "Meta", "Ejecutado", "Avance", "Gasto USD"], [[k, v["n"], v["meta"], v["ejec"], pc(v["ejec"], v["meta"]), v["gasto"]] for k, v in r.items()] + [["Total", t["n"], t["meta"], t["ejec"], pc(t["ejec"], t["meta"]), t["gasto"]]], [3.4, 2.6, 2.4, 2.6, 2.6, 2.8])
-val = [b[5]/b[4] for b in BASE if b[4] and b[5] is not None]
-d.p(f"**Estados:** " + ", ".join(f"{k} {v}" for k, v in est.items()) + ".")
-d.p(f"El avance global con los 30 registros es **{pc(t['ejec'], t['meta'])}**. El promedio simple de porcentajes da {pc(sum(val), len(val))}: es el error más común. Si se excluye A-12 por falta de dato, el avance es {pc(t['ejec'], t['meta']-180)}. Las dos cifras son válidas si se explica qué se incluyó.")
+d.h("Día 4. Registros con problemas"); d.tabla(["Código", "Columna", "Problema"], [list(e) for e in E4], [2.4, 3.4, 10.6])
+d.tabla(["Isla", "Operativos", "Inspecciones", "Infracciones", "Por cada 100"], [fila5(i, x) for i, x in R4["islas"].items()] + [fila5("Total", R4["total"])], [4.8, 2.9, 2.9, 2.9, 2.9])
+d.li([f"**Se cuentan 145 de 150.** Quedan fuera un repetido y cuatro por confirmar. Los tres nombres de isla mal escritos se corrigen con la fórmula y sí se cuentan.", f"**Trámites pendientes:** {R4['pend']}. **Isabela, de agosto a octubre:** {TRI[1]} de sus {R4['islas']['Isabela']['inf']} infracciones.", f"**Después del formulario:** {R5['total']['op']} operativos, {R5['total']['inf']} infracciones y {co(R5['total']['tasa'])} por cada 100. Isabela sube a {co(R5['islas']['Isabela']['tasa'])} y los pendientes, a {R5['pend']}.", "**Error común:** decir que Santa Cruz es el mayor problema porque tiene más infracciones. También tiene casi el doble de inspecciones.", "**No se puede afirmar:** por qué hay más infracciones en Isabela. La base no lo dice."])
 d.h("Día 5. Prueba"); d.tabla(["Pregunta", "Respuesta"], [[i, f"{'abc'[k]}) {o[k]}"] for i, (_, o, k) in enumerate(PRUEBA, 1)], [2.6, 13.8])
-d.p("En el expediente final, el porcentaje de avance debe ir acompañado de los registros incompletos y de cómo se trataron."); d.guardar("Docente-solucionario")
+d.guardar("Docente-solucionario")
 
 for n in a_pdf: subprocess.run([sys.executable, os.environ["SOFFICE"], "--headless", "--convert-to", "pdf", "--outdir", R, R + n + ".docx"], check=True, capture_output=True)
 for b in borrar: os.remove(b)
@@ -578,4 +574,4 @@ for dia in range(1, 6):
     with zipfile.ZipFile(R + f"Dia-{dia}-materiales.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(os.listdir(R)):
             if f.startswith(f"D{dia}-"): z.write(R + f, f)
-json.dump(dict(islas=[dict(nombre=k, **v) for k, v in r.items()], total=t, estados=est, prueba=PRUEBA), open("contenido/aula/cifras.json", "w"), ensure_ascii=False, indent=1)
+json.dump(dict(dia4=R4, dia5=R5, prueba=PRUEBA), open("contenido/aula/cifras.json", "w"), ensure_ascii=False, indent=1)

@@ -1,38 +1,233 @@
 {
- "islas": [
-  {
-   "nombre": "Isla Norte",
-   "n": 11,
-   "meta": 1451,
-   "ejec": 931,
-   "gasto": 6890
+ "dia4": {
+  "total": {
+   "op": 145,
+   "insp": 1229,
+   "inf": 69,
+   "tasa": 5.6
   },
-  {
-   "nombre": "Isla Centro",
-   "n": 10,
-   "meta": 1549,
-   "ejec": 1238,
-   "gasto": 6745
+  "pend": 24,
+  "islas": {
+   "Santa Cruz": {
+    "op": 60,
+    "insp": 515,
+    "inf": 28,
+    "tasa": 5.4
+   },
+   "San Cristóbal": {
+    "op": 44,
+    "insp": 367,
+    "inf": 13,
+    "tasa": 3.5
+   },
+   "Isabela": {
+    "op": 30,
+    "insp": 267,
+    "inf": 27,
+    "tasa": 10.1
+   },
+   "Floreana": {
+    "op": 11,
+    "insp": 80,
+    "inf": 1,
+    "tasa": 1.3
+   }
   },
-  {
-   "nombre": "Isla Sur",
-   "n": 9,
-   "meta": 796,
-   "ejec": 335,
-   "gasto": 3745
+  "meses": {
+   "Enero": {
+    "op": 13,
+    "insp": 107,
+    "inf": 6,
+    "tasa": 5.6
+   },
+   "Febrero": {
+    "op": 8,
+    "insp": 74,
+    "inf": 7,
+    "tasa": 9.5
+   },
+   "Marzo": {
+    "op": 10,
+    "insp": 75,
+    "inf": 5,
+    "tasa": 6.7
+   },
+   "Abril": {
+    "op": 19,
+    "insp": 161,
+    "inf": 9,
+    "tasa": 5.6
+   },
+   "Mayo": {
+    "op": 9,
+    "insp": 81,
+    "inf": 5,
+    "tasa": 6.2
+   },
+   "Junio": {
+    "op": 9,
+    "insp": 72,
+    "inf": 4,
+    "tasa": 5.6
+   },
+   "Julio": {
+    "op": 7,
+    "insp": 68,
+    "inf": 4,
+    "tasa": 5.9
+   },
+   "Agosto": {
+    "op": 12,
+    "insp": 89,
+    "inf": 5,
+    "tasa": 5.6
+   },
+   "Septiembre": {
+    "op": 9,
+    "insp": 75,
+    "inf": 4,
+    "tasa": 5.3
+   },
+   "Octubre": {
+    "op": 21,
+    "insp": 188,
+    "inf": 13,
+    "tasa": 6.9
+   },
+   "Noviembre": {
+    "op": 18,
+    "insp": 150,
+    "inf": 5,
+    "tasa": 3.3
+   },
+   "Diciembre": {
+    "op": 10,
+    "insp": 89,
+    "inf": 2,
+    "tasa": 2.2
+   }
+  },
+  "tipos": {
+   "Documentos vencidos": 35,
+   "Sin permiso": 18,
+   "Zona no autorizada": 9,
+   "Equipo no permitido": 7
   }
- ],
- "total": {
-  "n": 30,
-  "meta": 3796,
-  "ejec": 2504,
-  "gasto": 17380
  },
- "estados": {
-  "En ejecución": 15,
-  "Finalizada": 7,
-  "Retrasada": 6,
-  "No iniciada": 2
+ "dia5": {
+  "total": {
+   "op": 146,
+   "insp": 1239,
+   "inf": 71,
+   "tasa": 5.7
+  },
+  "pend": 25,
+  "islas": {
+   "Santa Cruz": {
+    "op": 60,
+    "insp": 515,
+    "inf": 28,
+    "tasa": 5.4
+   },
+   "San Cristóbal": {
+    "op": 44,
+    "insp": 367,
+    "inf": 13,
+    "tasa": 3.5
+   },
+   "Isabela": {
+    "op": 31,
+    "insp": 277,
+    "inf": 29,
+    "tasa": 10.5
+   },
+   "Floreana": {
+    "op": 11,
+    "insp": 80,
+    "inf": 1,
+    "tasa": 1.3
+   }
+  },
+  "meses": {
+   "Enero": {
+    "op": 13,
+    "insp": 107,
+    "inf": 6,
+    "tasa": 5.6
+   },
+   "Febrero": {
+    "op": 8,
+    "insp": 74,
+    "inf": 7,
+    "tasa": 9.5
+   },
+   "Marzo": {
+    "op": 10,
+    "insp": 75,
+    "inf": 5,
+    "tasa": 6.7
+   },
+   "Abril": {
+    "op": 19,
+    "insp": 161,
+    "inf": 9,
+    "tasa": 5.6
+   },
+   "Mayo": {
+    "op": 9,
+    "insp": 81,
+    "inf": 5,
+    "tasa": 6.2
+   },
+   "Junio": {
+    "op": 9,
+    "insp": 72,
+    "inf": 4,
+    "tasa": 5.6
+   },
+   "Julio": {
+    "op": 7,
+    "insp": 68,
+    "inf": 4,
+    "tasa": 5.9
+   },
+   "Agosto": {
+    "op": 12,
+    "insp": 89,
+    "inf": 5,
+    "tasa": 5.6
+   },
+   "Septiembre": {
+    "op": 9,
+    "insp": 75,
+    "inf": 4,
+    "tasa": 5.3
+   },
+   "Octubre": {
+    "op": 21,
+    "insp": 188,
+    "inf": 13,
+    "tasa": 6.9
+   },
+   "Noviembre": {
+    "op": 18,
+    "insp": 150,
+    "inf": 5,
+    "tasa": 3.3
+   },
+   "Diciembre": {
+    "op": 11,
+    "insp": 99,
+    "inf": 4,
+    "tasa": 4.0
+   }
+  },
+  "tipos": {
+   "Documentos vencidos": 37,
+   "Sin permiso": 18,
+   "Zona no autorizada": 9,
+   "Equipo no permitido": 7
+  }
  },
  "prueba": [
   [
@@ -90,20 +285,20 @@
    2
   ],
   [
-   "¿Cómo se calcula el avance global?",
+   "Dos islas tienen 28 infracciones. ¿Cómo sabes dónde hay más problemas?",
    [
-    "Promedio de los porcentajes",
-    "Ejecutado de la isla más grande",
-    "Suma de ejecutado entre suma de metas"
+    "Están iguales",
+    "Elijo la isla más grande",
+    "Comparo las infracciones por cada 100 inspecciones"
    ],
    2
   ],
   [
-   "Una actividad tiene la meta en cero. ¿Qué haces?",
+   "A un registro le falta el número de inspecciones. ¿Qué haces?",
    [
-    "Muestro «Sin meta» y lo explico",
+    "Lo marco «Por confirmar» y no lo cuento",
     "Borro la fila",
-    "Pongo 100 %"
+    "Pongo cero"
    ],
    0
   ],

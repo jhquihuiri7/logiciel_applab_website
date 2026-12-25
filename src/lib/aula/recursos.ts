@@ -24,10 +24,14 @@ export const RECURSOS = {
   errores: r("D3-transcripcion-con-errores.docx", "Transcripción con errores", "Encuentra los 5 errores"),
   acta: r("D3-plantilla-acta.docx", "Plantilla de acta", "Separa acuerdos de propuestas"),
   matriz: r("D3-matriz-compromisos.xlsx", "Matriz de compromisos", "Con lista de estados"),
-  base: r("D4-base-actividades.xlsx", "Base de 30 actividades", "Para Excel o Sheets"),
-  baseCsv: r("D4-base-actividades.csv", "Base en CSV", "Para practicar la importación"),
-  indicadores: r("D4-guia-indicadores.pdf", "Guía de indicadores", "Fórmulas listas para copiar"),
-  formulario: r("D4-formulario-preguntas.docx", "Preguntas del formulario", "8 preguntas con su tipo"),
+  base: r("D4-base-operativos.xlsx", "Base de 150 operativos", "Datos simulados, para Excel o Sheets"),
+  baseCsv: r("D4-base-operativos.csv", "Base en CSV", "Para practicar la importación"),
+  guiaDashboard: r("D4-guia-dashboard.pdf", "Guía del dashboard", "Google Sheets y Excel, paso a paso"),
+  codigoSheets: r("D4-codigo-sheets.txt", "Código para Google Sheets", "De respaldo: crea el dashboard completo"),
+  tablero: r("D4-dashboard-terminado.xlsx", "Dashboard terminado", "De respaldo, para Excel o Sheets"),
+  formulario: r("D4-formulario-preguntas.docx", "Preguntas del formulario", "9 preguntas y el operativo de prueba"),
+  tableroFinal: r("D5-dashboard-actualizado.xlsx", "Dashboard actualizado", "Con el operativo que entró por el formulario"),
+  formatosParque: r("D5-formatos-parque.docx", "Formatos de informe y memorando", "En un solo archivo, para subirlo a la IA"),
   expediente: r("D5-lista-expediente.docx", "Lista del expediente", "Integración y consistencia"),
   presentacion: r("D5-plantilla-presentacion.pptx", "Plantilla de presentación", "5 diapositivas con gráfico editable"),
   rubrica: r("D5-rubrica.pdf", "Rúbrica", "100 puntos"),
@@ -40,7 +44,7 @@ export const RECURSOS = {
   solucionario: r("Docente-solucionario.docx", "Solucionario", "Respuestas de los cinco días", true),
   inventarioResuelto: r("Docente-D2-inventario-resuelto.xlsx", "Inventario resuelto", "Resultado y novedad de cada fila", true),
   modelo: r("Docente-D2-documentos-modelo.docx", "Documentos resueltos", "Informe, memorando y oficio del día 2", true),
-  baseResuelta: r("Docente-D4-base-resuelta.xlsx", "Base resuelta", "Fórmulas, resumen y gráfico", true),
+  modeloFinal: r("Docente-D5-documentos-modelo.docx", "Documentos resueltos", "Informe y memorando del día 5", true),
 } satisfies Record<string, Recurso>;
 
 export type RecursoId = keyof typeof RECURSOS;

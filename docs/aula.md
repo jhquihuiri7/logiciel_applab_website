@@ -26,7 +26,7 @@ Sin `AULA_CODIGO_DOCENTE`, nadie ve el material docente en producción. En las v
 - Tutoriales guiados: `src/components/aula/recorridos-datos.ts`.
 - Guía paso a paso: cada tarea se escribe en `dias.ts` con `h("texto", ...acciones)`; los tipos de acción están en `Accion`. Los textos de los globos están en `src/components/aula/pasos-guia.ts`.
 - Prompts: `contenido/aula/prompts.json`.
-- Archivos descargables: `contenido/aula/recursos`. Se generan con `scripts/aula/generar.py` a partir de `scripts/aula/caso.py`, para que las cifras coincidan en todos. Si reemplazas uno a mano, conserva el nombre.
+- Archivos descargables: `contenido/aula/recursos`. Se generan con `scripts/aula/generar.py` a partir de `caso2.py`, `caso3.py` y `caso4.py` (el dashboard sale de `tablero.py`), para que las cifras coincidan en todos. Si reemplazas uno a mano, conserva el nombre.
 
 ## Privacidad del material
 

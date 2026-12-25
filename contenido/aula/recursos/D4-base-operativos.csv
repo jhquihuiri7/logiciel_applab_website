@@ -1,0 +1,151 @@
+﻿Codigo,Fecha,Isla,Tipo_control,Actividad,Inspecciones,Infracciones,Tipo_infraccion,Estado_tramite,Horas,Equipo
+OP-001,2026-01-07,Isabela,Muelle,Turismo,11,1,Documentos vencidos,Cerrado,7,Equipo A
+OP-002,2026-01-10,San Cristóbal,Terrestre,Carga,4,0,Ninguna,No aplica,8,Equipo C
+OP-003,2026-01-11,Floreana,Muelle,Carga,10,1,Zona no autorizada,En trámite,6,Equipo C
+OP-004,2026-01-12,Santa Cruz,Marino,Turismo,6,0,Ninguna,No aplica,8,Equipo D
+OP-005,2026-01-13,San Cristóbal,Muelle,Turismo,5,0,Ninguna,No aplica,8,Equipo C
+OP-006,2026-01-17,San Cristóbal,Marino,Turismo,5,0,Ninguna,No aplica,2,Equipo D
+OP-007,2026-01-17,Isabela,Marino,Pesca,6,1,Documentos vencidos,Cerrado,3,Equipo C
+OP-008,2026-01-18,Isabela,Terrestre,Turismo,7,0,Ninguna,No aplica,3,Equipo D
+OP-009,2026-01-19,Santa Cruz,Muelle,Turismo,10,0,Ninguna,No aplica,7,Equipo D
+OP-010,2026-01-22,Santa Cruz,Muelle,Carga,10,1,Documentos vencidos,En trámite,8,Equipo A
+OP-011,2026-01-23,San Cristóbal,Marino,Turismo,12,1,Documentos vencidos,Cerrado,7,Equipo B
+OP-012,2026-01-27,Isabela,Muelle,Carga,8,1,Documentos vencidos,Por notificar,2,Equipo D
+OP-013,2026-01-29,Isabela,Marino,Pesca,13,0,Ninguna,No aplica,7,Equipo C
+OP-014,2026-02-04,Sta. Cruz,Muelle,Carga,8,1,Documentos vencidos,Cerrado,4,Equipo D
+OP-015,2026-02-04,Isabela,Terrestre,Carga,9,1,Documentos vencidos,Cerrado,5,Equipo B
+OP-016,2026-02-05,Santa Cruz,Marino,Turismo,5,2,Documentos vencidos,Cerrado,8,Equipo D
+OP-017,2026-02-07,Santa Cruz,Muelle,Carga,7,0,Ninguna,No aplica,2,Equipo C
+OP-018,2026-02-08,Santa Cruz,Muelle,Pesca,11,1,Sin permiso,Cerrado,7,Equipo B
+OP-019,2026-02-10,Floreana,Muelle,Turismo,8,0,Ninguna,No aplica,8,Equipo D
+OP-020,2026-02-11,Floreana,Muelle,Carga,13,0,Ninguna,No aplica,2,Equipo B
+OP-021,2026-02-28,Santa Cruz,Terrestre,Carga,13,2,Documentos vencidos,Cerrado,6,Equipo C
+OP-022,2026-03-04,san cristobal,Muelle,Carga,7,1,Documentos vencidos,Cerrado,7,Equipo B
+OP-023,2026-03-05,Santa Cruz,Terrestre,Turismo,10,1,Documentos vencidos,Cerrado,3,Equipo D
+OP-024,2026-03-08,Santa Cruz,Terrestre,Carga,4,0,Ninguna,No aplica,3,Equipo A
+OP-025,2026-03-08,Isabela,Terrestre,Carga,11,1,Zona no autorizada,En trámite,8,Equipo A
+OP-026,2026-03-12,Santa Cruz,Marino,Pesca,4,0,Ninguna,No aplica,3,Equipo B
+OP-027,2026-03-13,San Cristóbal,Muelle,Carga,7,1,Zona no autorizada,Cerrado,8,Equipo B
+OP-028,2026-03-15,San Cristóbal,Muelle,Pesca,6,0,Ninguna,No aplica,4,Equipo C
+OP-029,2026-03-23,San Cristóbal,Marino,Turismo,10,0,Ninguna,No aplica,5,Equipo C
+OP-030,2026-03-24,Floreana,Marino,Turismo,8,0,Ninguna,No aplica,8,Equipo A
+OP-031,2026-03-26,Santa Cruz,Muelle,Pesca,8,1,Sin permiso,En trámite,4,Equipo D
+OP-032,2026-04-01,San Cristóbal,Marino,Turismo,11,1,Documentos vencidos,En trámite,2,Equipo A
+OP-033,mediados de abril,San Cristóbal,Muelle,Turismo,11,0,Ninguna,No aplica,5,Equipo C
+OP-034,2026-04-02,San Cristóbal,Muelle,Turismo,6,1,Zona no autorizada,En trámite,5,Equipo C
+OP-035,2026-04-03,Santa Cruz,Marino,Pesca,4,0,Ninguna,No aplica,2,Equipo B
+OP-036,2026-04-08,San Cristóbal,Terrestre,Turismo,6,0,Ninguna,No aplica,4,Equipo A
+OP-037,2026-04-10,Santa Cruz,Muelle,Pesca,9,0,Ninguna,No aplica,7,Equipo B
+OP-038,2026-04-10,Floreana,Marino,Pesca,7,0,Ninguna,No aplica,6,Equipo A
+OP-039,2026-04-11,Santa Cruz,Terrestre,Turismo,6,0,Ninguna,No aplica,8,Equipo B
+OP-040,2026-04-11,San Cristóbal,Terrestre,Turismo,10,1,Zona no autorizada,Cerrado,3,Equipo C
+OP-041,2026-04-12,Isabela,Marino,Pesca,13,0,Ninguna,No aplica,3,Equipo B
+OP-042,2026-04-12,Isabela,Terrestre,Turismo,11,1,Documentos vencidos,Cerrado,5,Equipo A
+OP-043,2026-04-14,Santa Cruz,Muelle,Carga,11,0,Ninguna,No aplica,3,Equipo A
+OP-044,2026-04-17,Isabela,Muelle,Pesca,10,1,Documentos vencidos,Cerrado,6,Equipo C
+OP-045,2026-04-21,Isabela,Terrestre,Turismo,9,2,Zona no autorizada,Por notificar,2,Equipo C
+OP-046,2026-04-22,Santa Cruz,Muelle,Turismo,4,0,Ninguna,No aplica,8,Equipo C
+OP-047,2026-04-26,Santa Cruz,Marino,Turismo,13,0,Ninguna,No aplica,7,Equipo C
+OP-048,2026-04-27,Santa Cruz,Muelle,Turismo,12,1,Sin permiso,Cerrado,2,Equipo A
+OP-049,2026-04-28,Santa Cruz,Muelle,Carga,7,0,Ninguna,No aplica,7,Equipo B
+OP-050,2026-04-29,Santa Cruz,Muelle,Turismo,4,1,Sin permiso,Cerrado,4,Equipo B
+OP-051,2026-04-29,Santa Cruz,Muelle,Turismo,8,0,Ninguna,No aplica,3,Equipo B
+OP-052,2026-05-01,San Cristóbal,Marino,Pesca,9,0,Ninguna,No aplica,2,Equipo A
+OP-053,2026-05-03,Santa Cruz,Terrestre,Turismo,4,0,Ninguna,No aplica,8,Equipo A
+OP-054,2026-05-06,Santa Cruz,Muelle,Turismo,9,0,Ninguna,No aplica,4,Equipo D
+OP-055,2026-05-06,San Cristóbal,Muelle,Turismo,12,1,Sin permiso,Por notificar,6,Equipo A
+OP-056,2026-05-07,ISABELA ,Muelle,Carga,9,1,Documentos vencidos,Cerrado,2,Equipo B
+OP-057,2026-05-10,Santa Cruz,Muelle,Carga,11,1,Sin permiso,En trámite,5,Equipo A
+OP-058,2026-05-14,Isabela,Muelle,Carga,9,1,Documentos vencidos,Cerrado,7,Equipo C
+OP-059,2026-05-22,Santa Cruz,Terrestre,Carga,13,1,Documentos vencidos,Cerrado,7,Equipo B
+OP-060,2026-05-26,Floreana,Terrestre,Turismo,5,0,Ninguna,No aplica,2,Equipo C
+OP-061,2026-06-14,Floreana,Muelle,Turismo,,0,Ninguna,No aplica,7,Equipo D
+OP-062,2026-06-15,Santa Cruz,Terrestre,Turismo,6,0,Ninguna,No aplica,2,Equipo C
+OP-063,2026-06-15,San Cristóbal,Marino,Pesca,12,1,Documentos vencidos,En trámite,5,Equipo A
+OP-064,2026-06-18,Santa Cruz,Marino,Turismo,5,0,Ninguna,No aplica,4,Equipo B
+OP-065,2026-06-25,Santa Cruz,Terrestre,Turismo,7,1,Equipo no permitido,En trámite,3,Equipo A
+OP-066,2026-06-26,San Cristóbal,Terrestre,Carga,8,0,Ninguna,No aplica,8,Equipo C
+OP-067,2026-06-26,Isabela,Terrestre,Carga,4,0,Ninguna,No aplica,7,Equipo A
+OP-068,2026-06-27,Santa Cruz,Terrestre,Carga,8,0,Ninguna,No aplica,3,Equipo B
+OP-069,2026-06-28,San Cristóbal,Muelle,Carga,10,2,Sin permiso,Cerrado,2,Equipo D
+OP-070,2026-06-28,Isabela,Marino,Turismo,12,0,Ninguna,No aplica,8,Equipo C
+OP-071,2026-07-01,Isabela,Muelle,Carga,8,0,Ninguna,No aplica,7,Equipo B
+OP-072,2026-07-02,Santa Cruz,Marino,Turismo,12,2,Documentos vencidos,En trámite,6,Equipo D
+OP-073,2026-07-04,San Cristóbal,Muelle,Turismo,10,1,Documentos vencidos,En trámite,6,Equipo B
+OP-074,2026-07-07,Floreana,Muelle,Carga,5,0,Ninguna,No aplica,4,Equipo B
+OP-075,2026-07-10,Isabela,Terrestre,Carga,12,0,Ninguna,No aplica,5,Equipo D
+OP-076,2026-07-17,,Terrestre,Turismo,6,0,Ninguna,No aplica,5,Equipo D
+OP-077,2026-07-20,Santa Cruz,Marino,Pesca,13,1,Zona no autorizada,En trámite,4,Equipo C
+OP-078,2026-07-24,San Cristóbal,Muelle,Turismo,8,0,Ninguna,No aplica,4,Equipo B
+OP-079,2026-08-03,Floreana,Marino,Pesca,4,0,Ninguna,No aplica,6,Equipo B
+OP-080,2026-08-04,Santa Cruz,Muelle,Turismo,10,0,Ninguna,No aplica,8,Equipo B
+OP-081,2026-08-04,San Cristóbal,Marino,Turismo,4,0,Ninguna,No aplica,3,Equipo B
+OP-082,2026-08-05,Santa Cruz,Marino,Turismo,9,1,Documentos vencidos,Cerrado,6,Equipo D
+OP-083,2026-08-07,Santa Cruz,Muelle,Pesca,7,0,Ninguna,No aplica,7,Equipo B
+OP-084,2026-08-08,Santa Cruz,Terrestre,Carga,6,0,Ninguna,No aplica,2,Equipo C
+OP-085,2026-08-11,San Cristóbal,Terrestre,Turismo,6,0,Ninguna,No aplica,6,Equipo D
+OP-086,2026-08-15,Floreana,Marino,Pesca,6,0,Ninguna,No aplica,8,Equipo A
+OP-087,2026-08-16,Santa Cruz,Terrestre,Carga,8,0,Ninguna,No aplica,4,Equipo B
+OP-088,2026-08-18,San Cristóbal,Marino,Turismo,12,1,Documentos vencidos,En trámite,2,Equipo B
+OP-089,2026-08-22,San Cristóbal,Muelle,Turismo,8,0,Ninguna,No aplica,7,Equipo B
+OP-090,2026-08-29,Isabela,Muelle,Pesca,9,3,Equipo no permitido,Cerrado,6,Equipo B
+OP-091,2026-09-02,Santa Cruz,Muelle,Turismo,7,17,Zona no autorizada,Por notificar,5,Equipo A
+OP-092,2026-09-04,San Cristóbal,Terrestre,Carga,10,0,Ninguna,No aplica,2,Equipo C
+OP-093,2026-09-15,Santa Cruz,Marino,Turismo,4,0,Ninguna,No aplica,4,Equipo C
+OP-094,2026-09-15,Isabela,Muelle,Carga,13,2,Equipo no permitido,Cerrado,2,Equipo B
+OP-095,2026-09-16,San Cristóbal,Terrestre,Turismo,7,0,Ninguna,No aplica,8,Equipo D
+OP-096,2026-09-16,Floreana,Terrestre,Carga,7,0,Ninguna,No aplica,2,Equipo C
+OP-097,2026-09-17,Isabela,Terrestre,Turismo,4,2,Sin permiso,Cerrado,5,Equipo C
+OP-098,2026-09-21,Santa Cruz,Marino,Pesca,11,0,Ninguna,No aplica,3,Equipo B
+OP-099,2026-09-21,Santa Cruz,Muelle,Turismo,13,0,Ninguna,No aplica,5,Equipo D
+OP-100,2026-09-22,Isabela,Muelle,Turismo,6,0,Ninguna,No aplica,3,Equipo C
+OP-101,2026-10-01,Santa Cruz,Marino,Turismo,5,0,Ninguna,No aplica,3,Equipo B
+OP-102,2026-10-01,Santa Cruz,Muelle,Carga,5,0,Ninguna,No aplica,4,Equipo A
+OP-103,2026-10-01,Santa Cruz,Muelle,Pesca,9,0,Ninguna,No aplica,2,Equipo B
+OP-104,2026-10-02,San Cristóbal,Marino,Turismo,7,0,Ninguna,No aplica,7,Equipo B
+OP-105,2026-10-03,San Cristóbal,Marino,Pesca,11,0,Ninguna,No aplica,6,Equipo A
+OP-106,2026-10-05,Santa Cruz,Marino,Pesca,11,0,Ninguna,No aplica,3,Equipo C
+OP-107,2026-10-09,Santa Cruz,Marino,Pesca,7,0,Ninguna,No aplica,7,Equipo C
+OP-108,2026-10-09,Santa Cruz,Muelle,Pesca,4,1,Sin permiso,Cerrado,3,Equipo D
+OP-109,2026-10-10,San Cristóbal,Terrestre,Turismo,11,0,Ninguna,No aplica,3,Equipo D
+OP-110,2026-10-12,San Cristóbal,Marino,Turismo,6,0,Ninguna,No aplica,3,Equipo A
+OP-111,2026-10-12,Isabela,Marino,Turismo,12,0,Ninguna,No aplica,3,Equipo A
+OP-112,2026-10-13,Santa Cruz,Terrestre,Carga,13,1,Sin permiso,En trámite,8,Equipo D
+OP-113,2026-10-14,Isabela,Marino,Turismo,8,3,Documentos vencidos,Cerrado,4,Equipo A
+OP-114,2026-10-15,San Cristóbal,Muelle,Turismo,8,0,Ninguna,No aplica,7,Equipo C
+OP-115,2026-10-15,Isabela,Muelle,Turismo,11,3,Documentos vencidos,En trámite,7,Equipo C
+OP-116,2026-10-18,Santa Cruz,Terrestre,Carga,13,0,Ninguna,No aplica,6,Equipo A
+OP-117,2026-10-18,Isabela,Muelle,Pesca,7,1,Sin permiso,Cerrado,8,Equipo B
+OP-118,2026-10-24,Santa Cruz,Marino,Pesca,13,1,Documentos vencidos,En trámite,6,Equipo A
+OP-119,2026-10-24,Santa Cruz,Muelle,Turismo,6,0,Ninguna,No aplica,7,Equipo C
+OP-120,2026-10-28,Santa Cruz,Marino,Pesca,13,2,Sin permiso,Cerrado,5,Equipo D
+OP-121,2026-10-30,Isabela,Terrestre,Carga,8,1,Documentos vencidos,En trámite,4,Equipo A
+OP-122,2026-11-02,Santa Cruz,Marino,Pesca,5,0,Ninguna,No aplica,7,Equipo A
+OP-123,2026-11-05,San Cristóbal,Muelle,Carga,11,0,Ninguna,No aplica,2,Equipo A
+OP-124,2026-11-05,San Cristóbal,Muelle,Pesca,13,0,Ninguna,No aplica,6,Equipo C
+OP-125,2026-11-08,San Cristóbal,Marino,Pesca,4,0,Ninguna,No aplica,5,Equipo C
+OP-126,2026-11-08,Isabela,Terrestre,Carga,12,0,Ninguna,No aplica,2,Equipo A
+OP-127,2026-11-12,San Cristóbal,Marino,Turismo,8,0,Ninguna,No aplica,4,Equipo C
+OP-128,2026-11-12,San Cristóbal,Marino,Turismo,10,0,Ninguna,No aplica,3,Equipo A
+OP-129,2026-11-14,Santa Cruz,Muelle,Carga,9,1,Documentos vencidos,Por notificar,3,Equipo B
+OP-129,2026-11-14,Santa Cruz,Muelle,Carga,9,1,Documentos vencidos,Por notificar,3,Equipo B
+OP-130,2026-11-17,Santa Cruz,Terrestre,Carga,12,1,Sin permiso,En trámite,5,Equipo B
+OP-131,2026-11-17,Santa Cruz,Terrestre,Carga,6,0,Ninguna,No aplica,6,Equipo A
+OP-132,2026-11-18,San Cristóbal,Muelle,Carga,8,0,Ninguna,No aplica,5,Equipo B
+OP-133,2026-11-20,Isabela,Marino,Pesca,4,0,Ninguna,No aplica,8,Equipo A
+OP-134,2026-11-23,San Cristóbal,Muelle,Carga,8,0,Ninguna,No aplica,3,Equipo B
+OP-135,2026-11-23,Isabela,Marino,Turismo,6,1,Equipo no permitido,Por notificar,8,Equipo C
+OP-136,2026-11-25,Santa Cruz,Muelle,Carga,7,1,Sin permiso,En trámite,5,Equipo A
+OP-137,2026-11-27,San Cristóbal,Marino,Turismo,6,0,Ninguna,No aplica,7,Equipo B
+OP-138,2026-11-28,Santa Cruz,Terrestre,Turismo,12,0,Ninguna,No aplica,2,Equipo A
+OP-139,2026-11-29,San Cristóbal,Marino,Pesca,9,1,Sin permiso,Cerrado,7,Equipo B
+OP-140,2026-12-01,Santa Cruz,Muelle,Pesca,12,0,Ninguna,No aplica,8,Equipo C
+OP-141,2026-12-04,Santa Cruz,Marino,Turismo,10,1,Zona no autorizada,Cerrado,7,Equipo D
+OP-142,2026-12-06,Isabela,Muelle,Turismo,5,0,Ninguna,No aplica,8,Equipo D
+OP-143,2026-12-07,San Cristóbal,Marino,Pesca,7,0,Ninguna,No aplica,6,Equipo A
+OP-144,2026-12-07,San Cristóbal,Marino,Turismo,11,0,Ninguna,No aplica,2,Equipo C
+OP-145,2026-12-08,Santa Cruz,Terrestre,Turismo,13,1,Documentos vencidos,Cerrado,5,Equipo C
+OP-146,2026-12-09,Floreana,Marino,Pesca,7,0,Ninguna,No aplica,8,Equipo C
+OP-147,2026-12-12,San Cristóbal,Marino,Pesca,6,0,Ninguna,No aplica,7,Equipo C
+OP-148,2026-12-23,San Cristóbal,Marino,Pesca,13,0,Ninguna,No aplica,4,Equipo A
+OP-149,2026-12-26,San Cristóbal,Marino,Turismo,5,0,Ninguna,No aplica,8,Equipo A
