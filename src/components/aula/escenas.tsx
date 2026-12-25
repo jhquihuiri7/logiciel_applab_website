@@ -176,13 +176,13 @@ const Logo = ({ n, t = 48 }: { n: string; t?: number }) => (
 const Persona = ({ c = K.o, t = 64 }: { c?: string; t?: number }) => (
   <svg width={t} height={t} viewBox="0 0 64 64" aria-hidden="true">
     <circle cx="32" cy="21" r="13" fill={c} />
-    <path d="M8 60c0-14 10.500-22 24-22s24 8 24 22z" fill={c} />
+    <path d="M8 60c0-14 10.5-22 24-22s24 8 24 22z" fill={c} />
   </svg>
 );
 const Signo = ({ si, t = 34 }: { si: boolean; t?: number }) => (
   <svg width={t} height={t} viewBox="0 0 34 34" aria-hidden="true">
     <circle cx="17" cy="17" r="17" fill={si ? K.ok : K.ro} />
-    <path d={si ? "M9 17.500l5.500 5.500L25 12" : "M11 11l12 12M23 11L11 23"} fill="none" stroke="#fff" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" />
+    <path d={si ? "M9 17.5l5.5 5.5L25 12" : "M11 11l12 12M23 11L11 23"} fill="none" stroke="#fff" strokeWidth="3.600" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 const Fila = ({ children, sep = 12 }: { children: ReactNode; sep?: number }) => <div style={{ display: "flex", alignItems: "center", gap: sep }}>{children}</div>;
@@ -211,7 +211,7 @@ const Tacha = ({ ver, children, d = 0 }: { ver: boolean; children: ReactNode; d?
 // ================================================================== Día 1
 
 const DOCENTES = [["docente-jhonatan", "Jhonatan Quihuiri", "Prompts y documentos"], ["docente-jackson", "Jackson Bautista", "Actas, datos y láminas"]];
-const SEMANA = [["Lunes", "5 prompts reutilizables"], ["Martes", "Informe, memorando y oficio"], ["Miércoles", "Acta y compromisos"], ["Jueves", "Indicadores y gráficos"], ["Viernes", "Presentación final"]];
+const SEMANA = [["Lunes", "5 prompts reutilizables"], ["Martes", "Informe, memorando y oficio"], ["Miércoles", "Acta y compromisos"], ["Jueves", "Dashboard con filtros"], ["Viernes", "Presentación final"]];
 const bienvenida: Escena = ({ p }) => (
   <>
     {DOCENTES.map(([f, n, x], i) => (
@@ -723,16 +723,16 @@ const triangulo: Escena = ({ p }) => {
 
 // ================================================================== Día 4
 
-const FILAS = [["A-01", "Isla Norte", "400", "360"], ["A-05", "norte", "10", "7"], ["A-08", "Isla Norte", "8", "6"], ["A-12", "Isla Centro", "180", ""], ["A-19", "Isla Centro", "0", "0"], ["A-27", "Isla Norte", "8", "6"]] as const;
-const Rejilla = ({ x, y, w, p, marcas, ver = true, extra }: { x: number; y: number; w: number; p: number; ver?: boolean; marcas?: Record<string, string>; extra?: (id: string, i: number) => ReactNode }) => (
+const FILAS = [["OP-013", "Isabela", "13", "0"], ["OP-014", "Sta. Cruz", "8", "1"], ["OP-061", "Floreana", "", "0"], ["OP-091", "Santa Cruz", "7", "17"], ["OP-129", "Santa Cruz", "9", "1"], ["OP-129", "Santa Cruz", "9", "1"]] as const;
+const Rejilla = ({ x, y, w, p, marcas, ver = true, extra }: { x: number; y: number; w: number; p: number; ver?: boolean; marcas?: Record<string, string>; extra?: (i: number) => ReactNode }) => (
   <Caja ver={ver} x={x} y={y} w={w} fondo={K.b} borde="#CFC2E0" r={12} relleno="0">
-    {[["ID", "Isla", "Meta", "Ejecutado"], ...FILAS].map((f, i) => (
-      <div key={i} style={{ display: "grid", gridTemplateColumns: extra ? "98px 150px 84px 142px 1fr" : "1fr 1.7fr 1fr 1.3fr", height: 58, borderTop: i ? "1px solid #E3D8F0" : undefined, background: i ? undefined : K.o, color: i ? K.t : K.b, borderRadius: i ? 0 : "10px 10px 0 0" }}>
+    {[["Codigo", "Isla", "Inspecc.", "Infracc."], ...FILAS].map((f, i) => (
+      <div key={i} style={{ display: "grid", gridTemplateColumns: extra ? "112px 150px 112px 112px 1fr" : "1fr 1.4fr 1fr 1fr", height: 58, borderTop: i ? "1px solid #E3D8F0" : undefined, background: i ? undefined : K.o, color: i ? K.t : K.b, borderRadius: i ? 0 : "10px 10px 0 0" }}>
         {f.map((c, j) => {
-          const m = marcas?.[`${f[0]}${j}`];
+          const m = marcas?.[`${i}-${j}`];
           return <motion.div key={j} initial={false} animate={{ backgroundColor: m ?? "rgba(255,255,255,0)" }} transition={{ duration: 0.4, delay: p * 0.05 + i * 0.05 }} style={{ padding: "0 14px", display: "flex", alignItems: "center", fontSize: 22, whiteSpace: "nowrap", fontWeight: i ? 500 : 600, borderLeft: j ? "1px solid #E3D8F0" : undefined }}>{c || (i ? "—" : "")}</motion.div>;
         })}
-        {extra && <div style={{ padding: "0 14px", display: "flex", alignItems: "center", fontSize: 21, fontWeight: 600, borderLeft: "1px solid #E3D8F0", color: i ? K.am : K.b }}>{i ? extra(f[0], i) : "Observación"}</div>}
+        {extra && <div style={{ padding: "0 14px", display: "flex", alignItems: "center", fontSize: 21, fontWeight: 600, borderLeft: "1px solid #E3D8F0", color: i ? K.am : K.b }}>{i ? extra(i) : "Revision"}</div>}
       </div>
     ))}
   </Caja>
@@ -740,143 +740,166 @@ const Rejilla = ({ x, y, w, p, marcas, ver = true, extra }: { x: number; y: numb
 
 const importar: Escena = ({ p }) => (
   <>
-    <Papel ver={p <= 1} x={p === 0 ? 170 : 20} y={p === 0 ? 90 : 120} w={p === 0 ? 460 : 300} h={p === 0 ? 400 : 330} titulo="base.csv" tono={K.a}>
-      {["ID,Isla,Meta,Ejecutado", "A-01,Isla Norte,400,360", "A-05,norte ,10,7", "A-08,Isla Norte,8,6", "A-12,Isla Centro,180,"].map((t, i) => <div key={t} style={{ fontFamily: "ui-monospace,monospace", fontSize: p === 0 ? 24 : 18, whiteSpace: "nowrap", marginTop: 8 }}><Escribe t={t} d={0.2 + i * 0.15} /></div>)}
+    {["Santa Cruz", "San Cristóbal", "Isabela", "Floreana"].map((t, i) => (
+      <Caja key={t} ver={p === 0} x={40 + (i % 2) * 370} y={40 + Math.floor(i / 2) * 190} w={350} h={170} d={i * 0.13} fondo={i === 0 ? K.o : K.b} color={i === 0 ? K.b : K.t} borde="#D9CDE9" r={26} centro><span style={{ fontSize: 33, fontWeight: 700 }}>{t}</span><span style={{ fontSize: 22, color: i === 0 ? K.s : K.g }}>Mar, muelle y tierra</span></Caja>
+    ))}
+    <Caja ver={p === 0} x={40} y={450} w={720} h={96} fondo={K.a} color={K.b} centro tam={28} peso={600} d={0.6}>150 operativos simulados de 2026</Caja>
+    <Papel ver={p === 1} x={20} y={110} w={330} h={340} titulo="base.csv" tono={K.a}>
+      {["Codigo,Fecha,Isla", "OP-013,2026-01-29,Isab", "OP-014,2026-02-04,Sta.", "OP-061,2026-06-14,Flor", "OP-091,2026-09-02,Santa"].map((t, i) => <div key={t} style={{ fontFamily: "ui-monospace,monospace", fontSize: 18, whiteSpace: "nowrap", marginTop: 8, overflow: "hidden" }}><Escribe t={t} d={0.2 + i * 0.12} /></div>)}
     </Papel>
-    <Flecha ver={p === 1} de={[330, 290]} a={[440, 290]} />
-    <Caja ver={p === 1} x={460} y={190} w={300} h={200} fondo={K.b} borde="#D9CDE9" r={24} centro tam={25} peso={600}><Logo n="sheets" t={80} /><span style={{ marginTop: 10 }}>Archivo, Importar</span></Caja>
-    <Rejilla ver={p >= 2} x={40} y={20} w={720} p={p} marcas={p >= 3 ? { "A-012": K.okf, "A-052": K.okf, "A-082": K.okf, "A-122": K.okf, "A-192": K.okf, "A-272": K.okf } : undefined} />
-    <Caja ver={p === 2} x={40} y={470} w={720} h={90} fondo={K.a} color={K.b} centro tam={26} peso={600} d={0.4}>Una fila por actividad, una columna por dato</Caja>
-    <Caja ver={p >= 3} x={40} y={470} w={720} h={90} fondo={K.o} color={K.b} centro tam={25} peso={600} d={0.3}>¿Llegaron 30 filas? ¿Los números son números?</Caja>
+    <Flecha ver={p === 1} de={[360, 280]} a={[452, 280]} />
+    <Caja ver={p === 1} x={470} y={110} w={300} h={155} fondo={K.b} borde="#D9CDE9" r={24} centro tam={24} peso={600}><Logo n="sheets" t={64} /><span style={{ marginTop: 8 }}>Archivo, Importar</span></Caja>
+    <Caja ver={p === 1} x={470} y={295} w={300} h={155} fondo={K.b} borde="#D9CDE9" r={24} centro tam={24} peso={600} d={0.2}><span style={{ fontSize: 40, fontWeight: 700, color: K.ok }}>Excel</span><span style={{ marginTop: 6 }}>Abre el libro</span></Caja>
+    <Rejilla ver={p >= 2} x={40} y={20} w={720} p={p} marcas={p >= 3 ? Object.fromEntries([1, 2, 4, 5, 6].flatMap((i) => [[`${i}-2`, K.okf], [`${i}-3`, K.okf]])) : undefined} />
+    <Caja ver={p === 2} x={40} y={470} w={720} h={90} fondo={K.a} color={K.b} centro tam={26} peso={600} d={0.4}>Una fila por operativo, una columna por dato</Caja>
+    <Caja ver={p >= 3} x={40} y={470} w={720} h={90} fondo={K.o} color={K.b} centro tam={25} peso={600} d={0.3}>¿Llegaron 150 filas? ¿Los números son números?</Caja>
   </>
 );
 
 const calidad: Escena = ({ p }) => {
   const m: Record<string, string> = {};
-  if (p >= 1) m["A-051"] = K.amf;
-  if (p >= 1) m["A-123"] = K.rof;
-  if (p >= 2) { m["A-192"] = K.rof; [0, 1, 2, 3].forEach((j) => { m[`A-08${j}`] = K.s; m[`A-27${j}`] = K.s; }); }
-  const O: Record<string, string> = { "A-05": "Isla mal escrita", "A-12": "Falta el dato", "A-19": "Meta en cero", "A-27": "¿Copia de A-08?" };
+  if (p >= 1) m["2-1"] = K.amf;
+  if (p >= 2) { m["3-2"] = K.rof; m["4-3"] = K.rof; [0, 1, 2, 3].forEach((j) => { m[`5-${j}`] = K.s; m[`6-${j}`] = K.s; }); }
+  const O = ["", "Correcto", "Correcto", "Por confirmar", "Por confirmar", "Correcto", "Repetido"];
   return (
     <>
-      <Rejilla x={10} y={20} w={780} p={p} marcas={m} extra={(id) => <motion.span initial={false} animate={{ opacity: p >= 3 && O[id] ? 1 : 0, x: p >= 3 ? 0 : 20 }}>{O[id] ?? ""}</motion.span>} />
-      <Caja ver={p === 1} x={40} y={470} w={720} h={90} fondo={K.amf} color={K.am} centro tam={26} peso={600}>Un nombre distinto y un dato vacío</Caja>
-      <Caja ver={p === 2} x={40} y={470} w={720} h={90} fondo={K.s} color={K.o} centro tam={26} peso={600}>Una meta en cero y dos filas iguales</Caja>
-      <Caja ver={p >= 3} x={40} y={470} w={720} h={90} fondo={K.a} color={K.b} centro tam={26} peso={600}>Se anota. No se borra nada</Caja>
+      <Rejilla x={10} y={20} w={780} p={p} marcas={m} extra={(i) => <motion.span initial={false} animate={{ opacity: p >= 3 ? 1 : 0, x: p >= 3 ? 0 : 20 }} transition={{ delay: p >= 3 ? i * 0.1 : 0 }} style={{ color: O[i] === "Correcto" ? K.ok : O[i] === "Repetido" ? K.a : K.am }}>{O[i]}</motion.span>} />
+      <Caja ver={p === 1} x={40} y={470} w={720} h={90} fondo={K.amf} color={K.am} centro tam={26} peso={600}>La misma isla, escrita de dos formas</Caja>
+      <Caja ver={p === 2} x={40} y={470} w={720} h={90} fondo={K.rof} color={K.ro} centro tam={25} peso={600}>Falta un dato, sobra un repetido y 17 en 7 no cuadra</Caja>
+      <Caja ver={p >= 3} x={40} y={470} w={720} h={90} fondo={K.a} color={K.b} centro tam={26} peso={600} d={0.6}>Se marca. No se borra nada</Caja>
     </>
   );
 };
 
-const formulaHoja: Escena = ({ p }) => {
-  const trozo = (t: string, act: boolean) => <motion.span initial={false} animate={{ backgroundColor: act ? K.a : "rgba(255,255,255,0)", color: act ? K.b : K.t }} style={{ borderRadius: 8, padding: "2px 5px" }}>{t}</motion.span>;
-  return (
-    <>
-      <Caja x={20} y={30} w={760} h={110} fondo={K.b} borde={K.a} r={20} centro tam={p >= 1 ? 33 : 44} peso={600}>
-        <span style={{ fontFamily: "ui-monospace,monospace", whiteSpace: "nowrap" }}>{p >= 1 ? <>={trozo("SI(E2=0;", p === 1)}{trozo('"Sin meta"', p === 1)};{trozo("F2/E2", p === 2)})</> : "=F2/E2"}</span>
-      </Caja>
-      {([["400", "360", "90 %"], ["8", "6", "75 %"], ["0", "0", p === 0 ? "#¡DIV/0!" : "Sin meta"]] as const).map((f, i) => (
-        <Caja key={i} x={80} y={246 + i * 82} w={640} h={70} d={0.2 + i * 0.12} fondo={i === 2 ? (p === 0 ? K.rof : p === 1 ? K.amf : K.b) : p === 2 ? K.okf : K.b} borde="#E3D8F0" relleno="0 26px">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.2fr", fontSize: 27, fontWeight: 600 }}><span>{f[0]}</span><span>{f[1]}</span><span style={{ color: i === 2 ? (p === 0 ? K.ro : K.am) : K.ok }}>{f[2]}</span></div>
-        </Caja>
-      ))}
-      <Caja x={106} y={196} w={590} relleno="0" d={0.1}><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1.2fr", fontSize: 21, color: K.g, fontWeight: 600 }}><span>E · Meta</span><span>F · Ejecutado</span><span>Avance</span></div></Caja>
-      {["No se puede dividir para cero", "Primero pregunta: ¿la meta es cero?", "Si no lo es, divide", "Arrastra la fórmula hasta la fila 31"].map((t, i) => <Caja key={t} ver={p === i} x={80} y={514} w={640} h={68} fondo={[K.ro, K.a, K.ok, K.o][i]} color={K.b} centro tam={25} peso={600}>{t}</Caja>)}
-    </>
-  );
-};
-
-const ISLAS = [["Norte", 931, 1451], ["Centro", 1238, 1549], ["Sur", 335, 796]] as const;
-const indicadores: Escena = ({ p }) => (
+const CRUCE = [["Santa Cruz", 18, 25, 17], ["San Cristóbal", 21, 15, 8], ["Isabela", 8, 12, 10], ["Floreana", 5, 4, 2]] as const;
+const tablas: Escena = ({ p }) => (
   <>
-    {([["Talleres", 1, 2], ["Expedientes", 90, 100]] as const).map(([t, a, b], i) => (
-      <Caja key={t} ver={p <= 1} x={20} y={20 + i * 118} w={760} h={104} fondo={K.b} borde="#E3D8F0" relleno="0 26px" d={i * 0.15}>
-        <div style={{ display: "grid", gridTemplateColumns: "190px 150px 1fr 90px", alignItems: "center", fontSize: 25, fontWeight: 600, gap: 10 }}><span>{t}</span><span style={{ color: K.g }}>{a} de {b}</span><div style={{ position: "relative", height: 34 }}><Barra x={0} y={0} w={240} h={34} v={a / b} d={0.3} /></div><span>{(a / b) * 100} %</span></div>
-      </Caja>
+    {([["Google Sheets", "La IA te da un código y lo pegas"], ["Excel", "La IA te da el archivo listo"]] as const).map(([t, x], i) => (
+      <Caja key={t} ver={p === 0} x={20 + i * 390} y={90} w={370} h={270} d={i * 0.2} fondo={K.b} borde={i ? K.ok : K.a} r={28} centro><span style={{ height: 82, display: "flex", alignItems: "center" }}>{i ? <span style={{ fontSize: 50, fontWeight: 700, color: K.ok }}>XLSX</span> : <Logo n="sheets" t={78} />}</span><b style={{ fontSize: 32, marginTop: 10 }}>{t}</b><span style={{ fontSize: 22, color: K.g, marginTop: 6 }}>{x}</span></Caja>
     ))}
-    <Caja ver={p <= 1} x={20} y={280} w={365} h={290} fondo={K.rof} r={24} centro color={K.ro} d={0.5}><span style={{ fontSize: 25, fontWeight: 600 }}>Promediar</span><span style={{ fontSize: 82, fontWeight: 700 }}><Numero v={70} fin=" %" d={0.6} /></span><span style={{ fontSize: 22 }}>(50 + 90) ÷ 2</span></Caja>
-    <Caja ver={p === 1} x={415} y={280} w={365} h={290} fondo={K.okf} r={24} centro color={K.ok} desde="derecha"><span style={{ fontSize: 25, fontWeight: 600 }}>Avance global</span><span style={{ fontSize: 82, fontWeight: 700 }}><Numero v={p >= 1 ? 89 : 0} fin=" %" d={0.3} /></span><span style={{ fontSize: 22 }}>91 ÷ 102</span></Caja>
-    <Caja ver={p >= 2} x={20} y={16} w={760} h={120} fondo={K.o} color={K.b} r={22} relleno="0 30px"><Fila sep={26}><span style={{ fontSize: 64, fontWeight: 700 }}><Numero v={p >= 2 ? 66 : 0} dec={1} fin=" %" d={0.3} /></span><span style={{ fontSize: 23 }}>Avance global de las 30 actividades:<br />2504 ÷ 3796</span></Fila></Caja>
-    {ISLAS.map(([t, a, b], i) => (
-      <Caja key={t} ver={p >= 2} x={90 + i * 230} y={160} w={170} h={420} relleno="0" d={i * 0.15}>
-        <Barra x={0} y={50} w={170} h={300} v={p >= 2 ? a / b : 0} vertical d={0.3 + i * 0.15} c={p >= 3 ? (i === 2 ? K.a : "#CDB3E8") : K.a} />
-        <div style={{ position: "absolute", top: 4, left: 0, right: 0, textAlign: "center", fontSize: 28, fontWeight: 700 }}><Numero v={p >= 2 ? (a / b) * 100 : 0} dec={1} fin=" %" d={0.3} /></div>
-        <div style={{ position: "absolute", top: 362, left: 0, right: 0, textAlign: "center", fontSize: 24, fontWeight: 600 }}>Isla {t}</div>
-      </Caja>
+    <Caja ver={p === 0} x={20} y={410} w={760} h={100} fondo={K.o} color={K.b} centro tam={28} peso={600} d={0.5}>El mismo prompt para los dos</Caja>
+    {([["Resultado escrito", "69", "Se queda en 69", K.rof, K.ro], ["Fórmula", "=SUMA(…)", "Cambia sola a 71", K.okf, K.ok]] as const).map(([t, v, x, f, c], i) => (
+      <Caja key={t} ver={p === 1} x={20 + i * 390} y={60} w={370} h={360} d={i * 0.25} fondo={f} color={c} r={28} centro><span style={{ fontSize: 26, fontWeight: 600 }}>{t}</span><span style={{ fontSize: i ? 46 : 78, fontWeight: 700, height: 110, display: "flex", alignItems: "center", fontFamily: i ? "ui-monospace,monospace" : undefined }}>{v}</span><Fila sep={12}><Signo si={i === 1} /><span style={{ fontSize: 25, fontWeight: 600 }}>{x}</span></Fila></Caja>
     ))}
+    <Caja ver={p === 1} x={20} y={452} w={760} h={100} fondo={K.l} centro tam={26} peso={600} d={0.6}>Llega un operativo nuevo con 2 infracciones</Caja>
+    <Caja ver={p >= 2} x={20} y={20} w={760} h={70} fondo={K.o} color={K.b} r={14} relleno="0 24px"><div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", fontSize: 24, fontWeight: 600, textAlign: "center" }}><span style={{ textAlign: "left" }}>Operativos</span><span>Marino</span><span>Muelle</span><span>Terrestre</span></div></Caja>
+    {CRUCE.map(([t, ...v], i) => (
+      <Caja key={t} ver={p >= 2} x={20} y={102 + i * 84} w={760} h={76} d={i * 0.1} fondo={K.b} borde="#E3D8F0" r={12} relleno="0 24px"><div style={{ display: "grid", gridTemplateColumns: "1.6fr 1fr 1fr 1fr", alignItems: "center", fontSize: 26, fontWeight: 600, gap: 8 }}><span>{t}</span>{v.map((n, k) => <motion.span key={k} initial={{ backgroundColor: "rgba(158,6,228,0)" }} animate={{ backgroundColor: `rgba(158,6,228,${p >= 2 ? n / 48 : 0})` }} transition={{ delay: 0.4 + (i + k) * 0.08 }} style={{ textAlign: "center", borderRadius: 10, padding: "8px 0" }}>{n}</motion.span>)}</div></Caja>
+    ))}
+    <Caja ver={p === 2} x={20} y={462} w={760} h={96} fondo={K.a} color={K.b} centro tam={26} peso={600} d={0.8}>Más color, más operativos</Caja>
+    <Caja ver={p >= 3} x={20} y={462} w={500} h={96} fondo={K.ok} color={K.b} centro tam={28} peso={700}>145 correctos</Caja>
+    <Caja ver={p >= 3} x={540} y={462} w={240} h={96} fondo={K.amf} color={K.am} centro tam={26} peso={700} d={0.2}>5 marcados</Caja>
   </>
 );
 
+const VISTAS = [
+  { isla: "Todos", mes: "Todos", k: [145, 69, "5,6", 24], b: [5.4, 3.5, 10.1, 1.3] },
+  { isla: "Isabela", mes: "Todos", k: [30, 27, "10,1", 6], b: [0, 0, 10.1, 0] },
+  { isla: "Isabela", mes: "Octubre", k: [5, 8, "17,4", 2], b: [0, 0, 17.4, 0] },
+];
+const MESES_D = [[13, 8, 10, 19, 9, 9, 7, 12, 9, 21, 18, 10], [5, 1, 1, 4, 2, 2, 2, 1, 3, 5, 3, 1], [0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0]];
+const tablero: Escena = ({ p }) => {
+  const n = [0, 1, 2, 2][p];
+  const v = VISTAS[n];
+  return (
+    <>
+      <Caja x={10} y={10} w={780} h={56} fondo={K.o} color={K.b} r={12} centro tam={25} peso={700}>Control y vigilancia</Caja>
+      {([["Isla", v.isla], ["Mes", v.mes], ["Control", "Todos"], ["Trámite", "Todos"]] as const).map(([t, x], i) => {
+        const act = (p === 1 && i === 0) || (p === 2 && i === 1);
+        return <Caja key={t} x={10 + i * 197} y={78} w={189} h={74} d={0.1 + i * 0.06} fondo={x === "Todos" ? K.l : K.a} color={x === "Todos" ? K.t : K.b} borde={act ? K.o : undefined} r={12} relleno="0 16px"><span style={{ fontSize: 17, opacity: 0.8 }}>{t}</span><span style={{ fontSize: 24, fontWeight: 700 }}>{x} ▾</span></Caja>;
+      })}
+      {(["Operativos", "Infracciones", "Por cada 100", "Pendientes"] as const).map((t, i) => (
+        <Caja key={t} x={10 + i * 197} y={164} w={189} h={112} d={0.2 + i * 0.06} fondo={K.b} borde={p >= 3 && i === 2 ? K.a : "#E3D8F0"} r={12} centro relleno="0"><motion.span key={`${n}-${i}`} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} style={{ fontSize: 44, fontWeight: 700, color: K.a, lineHeight: 1.1 }}>{v.k[i]}</motion.span><span style={{ fontSize: 19, color: K.g, fontWeight: 600 }}>{t}</span></Caja>
+      ))}
+      <Caja ver={p < 3} x={10} y={288} w={386} h={298} d={0.4} fondo={K.b} borde="#E3D8F0" r={12} relleno="0">
+        <span style={{ position: "absolute", left: 18, top: 10, fontSize: 19, fontWeight: 600 }}>Operativos por mes</span>
+        {MESES_D[n].map((x, i) => <Barra key={i} x={18 + i * 29.5} y={50} w={23} h={230} v={x / 22} vertical c="#CDB3E8" fondo="rgba(255,255,255,0)" d={i * 0.03} />)}
+      </Caja>
+      <Caja ver={p < 3} x={404} y={288} w={386} h={298} d={0.5} fondo={K.b} borde="#E3D8F0" r={12} relleno="0">
+        <span style={{ position: "absolute", left: 18, top: 10, fontSize: 19, fontWeight: 600 }}>Infracciones por cada 100</span>
+        {v.b.map((x, i) => <Barra key={i} x={24 + i * 90} y={50} w={68} h={196} v={x / 18} vertical fondo="rgba(255,255,255,0)" c={i === 2 ? K.a : "#CDB3E8"} d={i * 0.06} />)}
+        {["S. Cruz", "S. Crist.", "Isabela", "Floreana"].map((t, i) => <span key={t} style={{ position: "absolute", left: 14 + i * 90, width: 90, textAlign: "center", top: 254, fontSize: 18, fontWeight: 600 }}>{t}</span>)}
+      </Caja>
+      <Flecha ver={p >= 3} de={[498, 372]} a={[498, 284]} />
+      <Caja ver={p >= 3} x={60} y={380} w={680} h={92} fondo={K.b} borde={K.a} r={18} centro><span style={{ fontFamily: "ui-monospace,monospace", fontSize: 28, fontWeight: 600 }}>=SI(D8=0;0;F8/D8*100)</span></Caja>
+      <Caja ver={p >= 3} x={60} y={494} w={680} h={80} fondo={K.ok} color={K.b} centro tam={26} peso={600} d={0.4}>Es una fórmula: se actualiza sola</Caja>
+    </>
+  );
+};
+
+const TASAS = [["Santa Cruz", 28, 515, 5.4], ["San Cristóbal", 13, 367, 3.5], ["Isabela", 27, 267, 10.1], ["Floreana", 1, 80, 1.3]] as const;
+const dec = (n: number) => n.toFixed(1).replace(".", ",");
 const interpretar: Escena = ({ p }) => (
   <>
-    {ISLAS.map(([t, a, b], i) => (
-      <Caja key={t} x={20} y={30 + i * 72} w={760} h={58} relleno="0" d={i * 0.1}>
-        <span style={{ position: "absolute", left: 0, top: 13, fontSize: 24, fontWeight: 600 }}>Isla {t}</span>
-        <Barra x={150} y={8} w={500} h={42} v={a / b} d={0.2} c={p >= 1 ? (i === 2 ? K.a : "#CDB3E8") : K.a} />
-        <span style={{ position: "absolute", left: 668, top: 13, fontSize: 24, fontWeight: 700 }}>{((a / b) * 100).toFixed(1).replace(".", ",")} %</span>
+    <Caja x={20} y={10} tam={24} peso={600} color={K.g}>{p === 0 ? "Infracciones" : "Infracciones por cada 100 inspecciones"}</Caja>
+    {TASAS.map(([t, a, , c], i) => (
+      <Caja key={t} x={20} y={52 + i * 62} w={760} h={54} relleno="0" d={i * 0.1}>
+        <span style={{ position: "absolute", left: 0, top: 11, fontSize: 24, fontWeight: 600 }}>{t}</span>
+        <Barra x={180} y={6} w={480} h={42} v={p === 0 ? a / 30 : c / 11} d={0.1} c={p >= 1 ? (i === 2 ? K.a : "#CDB3E8") : i === 0 || i === 2 ? K.a : "#CDB3E8"} />
+        <span style={{ position: "absolute", left: 678, top: 11, fontSize: 25, fontWeight: 700 }}>{p === 0 ? a : dec(c)}</span>
       </Caja>
     ))}
-    {([["El dato", "Isla Sur llega al 42,1 %", K.b, K.t], ["La comparación", "Casi 24 puntos menos que el avance global", K.b, K.t], ["La decisión", "Revisar primero las metas de Isla Sur", K.a, K.b]] as const).map(([t, x, f, c], i) => (
-      <Caja key={t} ver={p >= (i === 2 ? 3 : i)} x={20} y={264 + (i === 2 ? 2 : i) * 108} w={760} h={96} fondo={f} color={c} borde={i < 2 ? "#D9CDE9" : undefined} relleno="0 26px" desde="izquierda"><span style={{ fontSize: 20, fontWeight: 700, color: i === 2 ? K.s : K.a }}>{t}</span><span style={{ fontSize: 26, fontWeight: 600 }}>{x}</span></Caja>
+    <Caja ver={p === 0} x={20} y={330} w={760} h={110} fondo={K.l} centro tam={27} peso={600} d={0.4}>28 y 27: parecen iguales</Caja>
+    {([["El dato", "Isabela: 10,1 por cada 100 inspecciones", K.b, K.t], ["La comparación", "Casi el doble que Santa Cruz, que tiene 5,4", K.b, K.t], ["La decisión", "Reforzar Isabela de agosto a octubre", K.a, K.b]] as const).map(([t, x, f, c], i) => (
+      <Caja key={t} ver={i === 2 ? p >= 3 : p >= 1} x={20} y={312 + i * 92} w={760} h={82} d={i * 0.15} fondo={f} color={c} borde={i < 2 ? "#D9CDE9" : undefined} relleno="0 26px" desde="izquierda"><span style={{ fontSize: 19, fontWeight: 700, color: i === 2 ? K.s : K.a }}>{t}</span><span style={{ fontSize: 25, fontWeight: 600 }}>{x}</span></Caja>
     ))}
-    <Caja ver={p === 2} x={20} y={480} w={760} h={96} fondo={K.rof} color={K.ro} relleno="0 26px"><span style={{ fontSize: 20, fontWeight: 700 }}>No lo dice la base</span><span style={{ fontSize: 26, fontWeight: 600 }}><Tacha ver d={0.6}>«Es por falta de escáneres»</Tacha></span></Caja>
+    <Caja ver={p === 2} x={20} y={496} w={760} h={82} fondo={K.rof} color={K.ro} relleno="0 26px"><span style={{ fontSize: 19, fontWeight: 700 }}>No lo dice la base</span><span style={{ fontSize: 25, fontWeight: 600 }}><Tacha ver d={0.6}>«Es porque falta personal»</Tacha></span></Caja>
   </>
 );
 
 const formularioG: Escena = ({ p }) => {
-  const Q = [["ID de la actividad", "Desplegable"], ["Isla", "Opciones"], ["Fecha", "Fecha"], ["Cantidad ejecutada", "Número"], ["Estado", "Desplegable"], ["Gasto acumulado", "Número"], ["Dificultad", "Párrafo"], ["Respaldo", "Texto corto"]];
-  const n = [4, 8, 8, 8][p];
+  const Q = [["Código", "Texto"], ["Fecha", "Fecha"], ["Isla", "Desplegable"], ["Tipo de control", "Desplegable"], ["Actividad", "Desplegable"], ["Inspecciones", "Número"], ["Infracciones", "Número"], ["Tipo de infracción", "Desplegable"], ["Estado del trámite", "Desplegable"]];
+  const n = [4, 9, 9, 9][p];
   return (
     <>
-      <Papel x={p >= 3 ? 10 : 130} y={10} w={p >= 3 ? 400 : 540} h={580} titulo="Seguimiento de actividades" tono={K.a}>
+      <Papel x={p >= 2 ? 10 : 130} y={10} w={p >= 2 ? 340 : 540} h={580} titulo="Registro de operativos" tono={K.a}>
         {Q.map(([t, k], i) => (
-          <motion.div key={t} initial={{ opacity: 0, y: 20 }} animate={{ opacity: i < n ? 1 : 0, y: i < n ? 0 : 20 }} transition={{ delay: i < n ? (i % 4) * 0.13 : 0 }} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: K.l, borderRadius: 12, padding: "0 16px", height: 54, fontSize: p >= 3 ? 20 : 23, fontWeight: 600 }}>
-            <span>{t}{p >= 2 && i < 6 && <span style={{ color: K.ro }}> *</span>}</span><span style={{ fontSize: p >= 3 ? 18 : 20, color: K.a }}>{k}</span>
+          <motion.div key={t} initial={{ opacity: 0, y: 20 }} animate={{ opacity: i < n ? 1 : 0, y: i < n ? 0 : 20 }} transition={{ delay: i < n ? (i % 5) * 0.11 : 0 }} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", background: K.l, borderRadius: 12, padding: "0 16px", height: 47, fontSize: p >= 2 ? 20 : 22, fontWeight: 600 }}>
+            <span>{String.fromCharCode(65 + i)}. {t}</span>{p < 2 && <span style={{ fontSize: 19, color: K.a }}>{k}</span>}
           </motion.div>
         ))}
       </Papel>
-      <Flecha ver={p >= 3} de={[418, 300]} a={[478, 300]} />
-      <Caja ver={p >= 3} x={490} y={130} w={300} h={340} fondo={K.b} borde="#D9CDE9" r={22} centro d={0.2}><Logo n="sheets" t={70} /><span style={{ fontSize: 24, fontWeight: 600, margin: "10px 0 14px" }}>Hoja vinculada</span>
-        <div style={{ alignSelf: "stretch", display: "flex", flexDirection: "column", gap: 10 }}>{["A-21 · 165", "A-24 · 8", "A-30 · 4"].map((t, i) => <motion.div key={t} initial={{ opacity: 0, x: -40 }} animate={{ opacity: p >= 3 ? 1 : 0, x: p >= 3 ? 0 : -40 }} transition={{ delay: 0.6 + i * 0.35 }} style={{ background: K.okf, color: K.ok, borderRadius: 10, padding: "8px 14px", fontSize: 21, fontWeight: 600 }}>{t}</motion.div>)}</div>
-      </Caja>
+      <Flecha ver={p >= 2} de={[358, 140]} a={[420, 140]} />
+      <Caja ver={p >= 2} x={430} y={40} w={360} h={200} fondo={K.b} borde="#D9CDE9" r={22} centro d={0.2}><Logo n="sheets" t={56} /><span style={{ fontSize: 23, fontWeight: 600, margin: "8px 0" }}>Base, fila 152</span><span style={{ background: K.okf, color: K.ok, borderRadius: 10, padding: "7px 14px", fontSize: 20, fontWeight: 600 }}>OP-150 · Isabela · 2</span></Caja>
+      <Flecha ver={p >= 3} de={[610, 248]} a={[610, 304]} />
+      <Caja ver={p >= 3} x={430} y={312} w={360} h={250} fondo={K.o} color={K.b} r={22} centro d={0.3}><span style={{ fontSize: 23, color: K.s }}>Dashboard</span><Fila sep={18}><span style={{ fontSize: 46, fontWeight: 600, opacity: 0.55 }}><Tacha ver={p >= 3} d={0.7}>145</Tacha></span><span style={{ fontSize: 84, fontWeight: 700 }}><Numero v={p >= 3 ? 146 : 145} d={0.8} /></span></Fila><span style={{ fontSize: 24 }}>operativos</span></Caja>
     </>
   );
 };
 
 // ================================================================== Día 5
 
+const CADENA = [["Base", "151 registros"], ["Dashboard", "Las cifras"], ["Informe", "Las explica"], ["Memorando", "Lo envía"], ["Presentación", "Pide la decisión"]] as const;
 const plan: Escena = ({ p }) => {
-  const N = [["Audio", 20, 90, 0], ["Acta", 215, 90, 1], ["Matriz", 410, 90, 1], ["Correo", 605, 90, 1], ["Base", 20, 330, 0], ["Indicadores", 215, 330, 2], ["Informe", 410, 330, 2], ["Presentación", 605, 330, 3]] as const;
+  const en = [0, 1, 2, 2, 3];
+  const xy = [[300, 20], [300, 160], [300, 300], [60, 440], [540, 440]];
   return (
     <>
-      <Caja x={20} y={34} tam={22} peso={600} color={K.g}>De la reunión</Caja><Caja x={20} y={274} tam={22} peso={600} color={K.g} d={0.2}>De los datos</Caja>
-      {N.map(([t, x, y, en], i) => <Caja key={t} ver={p >= en} x={x} y={y} w={170} h={110} d={(i % 4) * 0.12} fondo={en === 0 ? K.o : en === 3 ? K.a : K.b} color={en === 0 || en === 3 ? K.b : K.t} borde={en === 1 || en === 2 ? "#CFC2E0" : undefined} r={20} centro tam={t.length > 10 ? 22 : 25} peso={600} relleno="0">{t}</Caja>)}
-      {[0, 1, 2].map((i) => <Flecha key={i} ver={p >= 1} de={[192 + i * 195, 145]} a={[211 + i * 195, 145]} d={0.2 + i * 0.12} />)}
-      {[0, 1].map((i) => <Flecha key={i} ver={p >= 2} de={[192 + i * 195, 385]} a={[211 + i * 195, 385]} d={0.2 + i * 0.12} />)}
-      <Flecha ver={p >= 3} de={[582, 385]} a={[601, 385]} /><Flecha ver={p >= 3} de={[495, 204]} a={[650, 324]} d={0.2} curva={-0.1} />
-      <Caja ver={p >= 3} x={20} y={490} w={760} h={86} fondo={K.amf} color={K.am} centro tam={25} peso={600} d={0.5}>Si cambia el origen, revisa todo lo que sale de él</Caja>
-      <Caja ver={p < 3} x={20} y={490} w={760} h={86} fondo={K.l} centro tam={25} peso={600}>{["Dos orígenes: el audio y la base", "La matriz sale del acta, no de la memoria", "El informe sale de los indicadores", ""][p]}</Caja>
+      {CADENA.map(([t, x], i) => <Caja key={t} ver={p >= en[i]} x={xy[i][0]} y={xy[i][1]} w={i > 2 ? 210 : 220} h={104} fondo={i === 0 ? K.o : i === 4 ? K.a : K.b} color={i === 0 || i === 4 ? K.b : K.t} borde={i === 0 || i === 4 ? undefined : "#CFC2E0"} r={20} centro relleno="0"><b style={{ fontSize: 26 }}>{t}</b><span style={{ fontSize: 19, color: i === 0 || i === 4 ? K.s : K.g }}>{x}</span></Caja>)}
+      <Flecha ver={p >= 1} de={[410, 128]} a={[410, 154]} /><Flecha ver={p >= 2} de={[410, 268]} a={[410, 294]} /><Flecha ver={p >= 2} de={[300, 390]} a={[210, 434]} d={0.2} /><Flecha ver={p >= 3} de={[522, 390]} a={[610, 434]} />
+      <Caja ver={p >= 3} x={545} y={30} w={245} h={220} fondo={K.amf} color={K.am} r={20} centro tam={24} peso={600} d={0.5}>Si cambia la base, revisa todo lo que sale de ella</Caja>
     </>
   );
 };
 
 const consistencia: Escena = ({ p }) => (
   <>
-    {([["Acta", "Las piedras NO se aprobaron"], ["Informe", p >= 2 ? "Las piedras NO se aprobaron" : "Se colocarán piedras"], ["Correo", "Las piedras NO se aprobaron"]] as const).map(([t, x], i) => (
+    {([["Dashboard", "Isabela: 10,5 por cada 100"], ["Informe", "Isabela: 10,5 por cada 100"], ["Memorando", p >= 2 ? "Isabela: 10,5 por cada 100" : "Isabela: 29 por cada 100"]] as const).map(([t, x], i) => (
       <Papel key={t} x={15 + i * 262} y={60} w={246} h={260} titulo={t} tono={K.a} d={i * 0.15}>
-        <Renglon /><div style={{ fontSize: 25, fontWeight: 600, margin: "8px 0" }}><Marca ver={p >= 1} tono={i === 1 && p === 1 ? "ro" : "ok"} d={i * 0.15}>{x}</Marca></div><Renglon w="80%" /><Renglon w="55%" />
+        <Renglon /><div style={{ fontSize: 25, fontWeight: 600, margin: "8px 0" }}><Marca ver={p >= 1} tono={i === 2 && p === 1 ? "ro" : "ok"} d={i * 0.15}>{x}</Marca></div><Renglon w="80%" /><Renglon w="55%" />
       </Papel>
     ))}
-    {[0, 1, 2].map((i) => <Caja key={i} ver={p >= 1} x={120 + i * 262} y={338} d={0.3 + i * 0.15} desde="centro"><Signo si={i !== 1 || p >= 2} t={42} /></Caja>)}
-    <Caja ver={p === 0} x={60} y={440} w={680} h={96} fondo={K.l} centro tam={26} peso={600}>Tres documentos, un mismo hecho</Caja>
-    <Caja ver={p === 1} x={60} y={440} w={680} h={96} fondo={K.ro} color={K.b} centro tam={26} peso={600} d={0.5}>¿Cuál dice la verdad? Vuelve a la fuente: el audio</Caja>
-    <Caja ver={p === 2} x={60} y={440} w={680} h={96} fondo={K.ok} color={K.b} centro tam={26} peso={600}>Corregido desde la fuente</Caja>
-    {["Nombres", "Fechas", "Cifras", "Acuerdos"].map((t, i) => <Caja key={t} ver={p >= 3} x={40 + i * 184} y={440} w={168} h={96} fondo={K.a} color={K.b} centro tam={25} peso={600} d={i * 0.12}>{t}</Caja>)}
+    {[0, 1, 2].map((i) => <Caja key={i} ver={p >= 1} x={120 + i * 262} y={338} d={0.3 + i * 0.15} desde="centro"><Signo si={i !== 2 || p >= 2} t={42} /></Caja>)}
+    <Caja ver={p === 0} x={60} y={440} w={680} h={96} fondo={K.l} centro tam={26} peso={600}>Tres documentos, un mismo dato</Caja>
+    <Caja ver={p === 1} x={60} y={440} w={680} h={96} fondo={K.ro} color={K.b} centro tam={26} peso={600} d={0.5}>29 son las infracciones, no la tasa</Caja>
+    <Caja ver={p === 2} x={60} y={440} w={680} h={96} fondo={K.ok} color={K.b} centro tam={26} peso={600}>Corregido desde el dashboard</Caja>
+    {["Nombres", "Fechas", "Cifras", "Decisión"].map((t, i) => <Caja key={t} ver={p >= 3} x={40 + i * 184} y={440} w={168} h={96} fondo={K.a} color={K.b} centro tam={25} peso={600} d={i * 0.12}>{t}</Caja>)}
   </>
 );
 
 const rastreo: Escena = ({ p }) => (
   <>
-    {([["Hoja", "sheets", "335 ÷ 796"], ["Informe", "docs", "Isla Sur: 42,1 %"], ["Diapositiva", "slides", "42,1 %"]] as const).map(([t, l, x], i) => (
+    {([["Hoja", "sheets", "29 ÷ 277 × 100"], ["Informe", "docs", "10,5 por cada 100"], ["Diapositiva", "slides", "10,5"]] as const).map(([t, l, x], i) => (
       <Caja key={t} ver={p >= i} x={15 + i * 268} y={70} w={234} h={290} fondo={K.b} borde={p === i ? K.a : "#D9CDE9"} r={24} centro><Logo n={l} t={72} /><span style={{ fontSize: 23, fontWeight: 600, color: K.g, margin: "12px 0" }}>{t}</span><span style={{ fontSize: i === 2 ? 44 : 26, fontWeight: 700, color: K.a }}>{x}</span></Caja>
     ))}
     <Flecha ver={p >= 1} de={[251, 215]} a={[279, 215]} /><Flecha ver={p >= 2} de={[519, 215]} a={[547, 215]} />
@@ -887,7 +910,7 @@ const rastreo: Escena = ({ p }) => (
 );
 
 const laminas: Escena = ({ p }) => {
-  const S = [["Situación", "Qué pasa"], ["Avance", "66,0 % global"], ["Hallazgos", "Isla Sur, 42,1 %"], ["Compromisos", "Quién y cuándo"], ["Decisión", "Qué pido hoy"]];
+  const S = [["Situación", "Qué pasa"], ["Resultado", "5,7 por cada 100"], ["Hallazgo", "Isabela, 10,5"], ["Propuesta", "Qué, quién y cuándo"], ["Decisión", "Qué pido hoy"]];
   return (
     <>
       {S.map(([t, x], i) => {
@@ -898,7 +921,7 @@ const laminas: Escena = ({ p }) => {
         return (
           <Caja key={t} ver={p !== 2 || foco} x={gx} y={gy} w={foco ? 680 : fin ? 620 : 244} h={foco ? 400 : fin ? 92 : 190} d={p === 0 ? i * 0.1 : i * 0.06} fondo={i === 0 || i === 4 ? K.o : K.b} color={i === 0 || i === 4 ? K.b : K.t} borde={i === 0 || i === 4 ? K.o : "#CFC2E0"} r={18} relleno="0 24px" z={p === 0 ? 5 - i : 1}>
             {foco ? (
-              <><span style={{ alignSelf: "flex-start", fontSize: 26, color: K.g }}><Tacha ver d={0.4}>Avance del plan</Tacha></span><span style={{ fontSize: 40, fontWeight: 700, color: K.a, marginTop: 14 }}>Isla Sur necesita apoyo: va en 42,1 %</span><div style={{ position: "relative", height: 130, marginTop: 22 }}>{ISLAS.map(([n, a, b], k) => <Barra key={n} x={0} y={k * 44} w={600} h={34} v={a / b} c={k === 2 ? K.a : "#CDB3E8"} d={0.5 + k * 0.1} />)}</div></>
+              <><span style={{ alignSelf: "flex-start", fontSize: 26, color: K.g }}><Tacha ver d={0.4}>Resultados por isla</Tacha></span><span style={{ fontSize: 40, fontWeight: 700, color: K.a, marginTop: 14 }}>Isabela casi duplica el promedio</span><div style={{ position: "relative", height: 130, marginTop: 22 }}>{([5.4, 3.5, 10.5, 1.3]).map((v, k) => <Barra key={k} x={0} y={k * 36} w={600} h={28} v={v / 11} c={k === 2 ? K.a : "#CDB3E8"} d={0.5 + k * 0.1} />)}</div></>
             ) : fin ? (
               <div style={{ display: "grid", gridTemplateColumns: "50px 220px 1fr", alignItems: "center", fontSize: 25, fontWeight: 600 }}><span style={{ fontSize: 34, fontWeight: 700, color: i === 0 || i === 4 ? K.s : K.a }}>{i + 1}</span><span>{t}</span><span style={{ fontWeight: 500 }}>{x}</span></div>
             ) : (
@@ -963,7 +986,7 @@ export const ESCENAS = {
   prediccion, asistentes, formula, mejora, hechos, comparar,
   tramite, inventario, informe, oficioMemo, resumen, control, repetir,
   consentimiento, escucha, audioTexto, revision, acta, matriz, triangulo,
-  importar, calidad, formulaHoja, indicadores, interpretar, formularioG,
+  importar, calidad, tablas, tablero, interpretar, formularioG,
   plan, consistencia, rastreo, laminas, reloj, rubrica,
 } satisfies Record<string, Escena>;
 export type EscenaId = keyof typeof ESCENAS;

@@ -1,0 +1,379 @@
+/**
+ * Dashboard de control y vigilancia (ejercicio con datos simulados).
+ * Cómo usarlo: en tu hoja de Google, abre Extensiones > Apps Script, borra lo que haya,
+ * pega todo este código, guarda y ejecuta la función crearDashboard.
+ * Solo trabaja en esta hoja. No cambia tus datos de las columnas A a K.
+ */
+const FIN = 500;
+const OSCURO = "#3A1160", MORADO = "#9E06E4", LILA = "#F5F0FC";
+
+function crearDashboard() {
+  const libro = SpreadsheetApp.getActiveSpreadsheet();
+  const base = libro.getSheetByName("Base") || libro.getSheets()[0];
+  if (String(base.getRange("A1").getValue()).trim() !== "Codigo") throw new Error("La primera hoja debe tener la base, con «Codigo» en la celda A1.");
+  base.setName("Base");
+  ["Dashboard", "Cruces", "Calculos", "Dinamica"].forEach(function (n) { const h = libro.getSheetByName(n); if (h) libro.deleteSheet(h); });
+  prepararBase(base);
+  const tablero = libro.insertSheet("Dashboard", 0);
+  const cruces = libro.insertSheet("Cruces", 2);
+  const calculos = libro.insertSheet("Calculos", 3);
+  escribir(calculos, CALCULOS); escribir(cruces, CRUCES);
+  formatoCalculos(calculos); formatoCruces(cruces);
+  armarTablero(tablero, calculos);
+  tablaDinamica(libro, base);
+  libro.setActiveSheet(tablero);
+}
+
+function escribir(hoja, celdas) {
+  Object.keys(celdas).forEach(function (c) {
+    const v = celdas[c];
+    if (String(v).charAt(0) === "=") hoja.getRange(c).setFormula(v); else hoja.getRange(c).setValue(v);
+  });
+}
+
+function prepararBase(base) {
+  if (base.getMaxRows() < FIN) base.insertRowsAfter(base.getMaxRows(), FIN - base.getMaxRows());
+  if (base.getMaxColumns() < 14) base.insertColumnsAfter(base.getMaxColumns(), 14 - base.getMaxColumns());
+  base.getRange("L1:N1").setValues([["Isla_limpia", "Mes", "Revision"]]);
+  base.getRange("L2:L" + FIN).setFormula("=IF(C2=\"\";\"\";IF(ISNUMBER(SEARCH(\"cruz\";C2));\"Santa Cruz\";IF(ISNUMBER(SEARCH(\"crist\";C2));\"San Cristóbal\";IF(ISNUMBER(SEARCH(\"isab\";C2));\"Isabela\";IF(ISNUMBER(SEARCH(\"flor\";C2));\"Floreana\";\"\")))))");
+  base.getRange("M2:M" + FIN).setFormula("=IF(ISNUMBER(B2);CHOOSE(MONTH(B2);\"Enero\";\"Febrero\";\"Marzo\";\"Abril\";\"Mayo\";\"Junio\";\"Julio\";\"Agosto\";\"Septiembre\";\"Octubre\";\"Noviembre\";\"Diciembre\");\"\")");
+  base.getRange("N2:N" + FIN).setFormula("=IF(A2=\"\";\"\";IF(COUNTIF(A$2:A2;A2)>1;\"Repetido\";IF(OR(L2=\"\";M2=\"\";F2=\"\";G2>F2);\"Por confirmar\";\"Correcto\")))");
+  base.getRange("A1:K1").setBackground(OSCURO).setFontColor("#ffffff").setFontWeight("bold");
+  base.getRange("L1:N1").setBackground(MORADO).setFontColor("#ffffff").setFontWeight("bold");
+  base.getRange("B2:B" + FIN).setNumberFormat("yyyy-mm-dd");
+  base.setFrozenRows(1);
+}
+
+function encabezado(rango) { rango.setBackground(OSCURO).setFontColor("#ffffff").setFontWeight("bold").setHorizontalAlignment("center").setWrap(true); }
+function total(rango) { rango.setBackground(LILA).setFontWeight("bold"); }
+function escala(hoja, zonas) {
+  hoja.setConditionalFormatRules(zonas.map(function (z) {
+    return SpreadsheetApp.newConditionalFormatRule().setGradientMinpoint("#ffffff").setGradientMaxpoint("#c77bf0").setRanges([hoja.getRange(z)]).build();
+  }));
+}
+
+function formatoCalculos(h) {
+  ["A2:C2", "E2:I2", "K2:L2", "N2:O2"].forEach(function (z) { encabezado(h.getRange(z)); });
+  h.getRange("I3:I6").setNumberFormat("0.0");
+  h.setColumnWidth(11, 170); h.setColumnWidth(14, 140);
+}
+
+function formatoCruces(h) {
+  h.setHiddenGridlines(true);
+  ["A2:E2", "A10:F10"].forEach(function (z) { encabezado(h.getRange(z)); });
+  ["A7:E7", "A23:F23"].forEach(function (z) { total(h.getRange(z)); });
+  ["A1", "A9"].forEach(function (c) { h.getRange(c).setFontSize(13).setFontWeight("bold"); });
+  h.getRange("B3:E7").setHorizontalAlignment("center"); h.getRange("B11:F23").setHorizontalAlignment("center");
+  h.setColumnWidth(1, 150); h.setColumnWidths(2, 5, 115);
+  escala(h, ["B3:D6", "B11:E22"]);
+}
+
+function unir(h, zona, valor, tam, color, fondo) {
+  const r = h.getRange(zona).merge();
+  if (String(valor).charAt(0) === "=") r.setFormula(valor); else r.setValue(valor);
+  r.setFontSize(tam).setFontColor(color).setFontWeight("bold").setHorizontalAlignment("center").setVerticalAlignment("middle").setWrap(true);
+  if (fondo) r.setBackground(fondo);
+  return r;
+}
+
+function armarTablero(h, calculos) {
+  h.setHiddenGridlines(true);
+  h.setColumnWidth(1, 16); h.setColumnWidths(2, 12, 96);
+  h.setRowHeight(1, 52); h.setRowHeight(5, 38); h.setRowHeight(8, 58);
+  unir(h, "B1:M1", "Control y vigilancia · Parque Nacional Galápagos", 20, "#ffffff", OSCURO);
+  unir(h, "B2:M2", "Ejercicio con operativos simulados de 2026. Elige una opción en cada filtro.", 10, "#59565f").setFontWeight("normal");
+  FILTROS.forEach(function (f) {
+    unir(h, f.titulo, f.nombre, 10, "#59565f");
+    const regla = SpreadsheetApp.newDataValidation().requireValueInList(["Todos"].concat(f.opciones), true).setAllowInvalid(false).build();
+    unir(h, f.celda, "Todos", 13, "#ffffff", MORADO);
+    h.getRange(f.celda.split(":")[0]).setDataValidation(regla);
+  });
+  INDICADORES.forEach(function (k) {
+    unir(h, k.titulo, k.nombre, 10, "#59565f", LILA);
+    unir(h, k.celda, k.formula, 24, "#7a04b3", LILA).setNumberFormat(k.formato);
+  });
+  escribir(h, COMPARACION);
+  h.getRange("H26").setValue("Comparación por isla").setFontSize(12).setFontWeight("bold");
+  encabezado(h.getRange("H27:L27")); total(h.getRange("H32:L32"));
+  h.getRange("I28:L32").setHorizontalAlignment("center"); h.getRange("L28:L32").setNumberFormat("0.0");
+  grafico(h, calculos, Charts.ChartType.COLUMN, "A2:B14", "Operativos por mes", "#cdb3e8", 10, 2);
+  grafico(h, calculos, Charts.ChartType.COLUMN, ["E2:E6", "I2:I6"], "Infracciones por cada 100 inspecciones", MORADO, 10, 8);
+  grafico(h, calculos, Charts.ChartType.BAR, "K2:L6", "Infracciones por tipo", OSCURO, 26, 2);
+}
+
+function grafico(h, datos, tipo, zonas, titulo, color, fila, columna) {
+  let g = h.newChart().setChartType(tipo).setNumHeaders(1);
+  [].concat(zonas).forEach(function (z) { g = g.addRange(datos.getRange(z)); });
+  h.insertChart(g.setPosition(fila, columna, 0, 0)
+    .setOption("title", titulo).setOption("legend", { position: "none" }).setOption("colors", [color])
+    .setOption("width", 565).setOption("height", 310).build());
+}
+
+/** Tabla dinámica con un filtro propio (segmentación). */
+function tablaDinamica(libro, base) {
+  const h = libro.insertSheet("Dinamica", 4);
+  const datos = base.getRange("A1:N" + FIN);
+  h.getRange("A1").setValue("Tabla dinámica: infracciones por isla y tipo").setFontSize(13).setFontWeight("bold");
+  const t = h.getRange("A6").createPivotTable(datos);
+  t.addRowGroup(12);
+  t.addColumnGroup(8);
+  t.addPivotValue(7, SpreadsheetApp.PivotTableSummarizeFunction.SUM).setDisplayName("Infracciones");
+  t.addFilter(14, SpreadsheetApp.newFilterCriteria().setVisibleValues(["Correcto"]).build());
+  const s = h.insertSlicer(datos, 2, 1);
+  s.setTitle("Tipo de control").setColumnFilterCriteria(4, SpreadsheetApp.newFilterCriteria().whenCellNotEmpty().build());
+}
+
+const FILTROS = [
+  { nombre: "Isla", titulo: "B4:D4", celda: "B5:D5", opciones: ["Santa Cruz", "San Cristóbal", "Isabela", "Floreana"] },
+  { nombre: "Mes", titulo: "E4:G4", celda: "E5:G5", opciones: ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"] },
+  { nombre: "Tipo de control", titulo: "H4:J4", celda: "H5:J5", opciones: ["Marino", "Muelle", "Terrestre"] },
+  { nombre: "Estado del trámite", titulo: "K4:M4", celda: "K5:M5", opciones: ["No aplica", "Por notificar", "En trámite", "Cerrado"] }
+];
+const INDICADORES = [
+  { nombre: "Operativos", titulo: "B7:C7", celda: "B8:C8", formato: "0", formula: "=SUM(Calculos!B3:B14)" },
+  { nombre: "Inspecciones", titulo: "D7:E7", celda: "D8:E8", formato: "#,##0", formula: "=SUM(Calculos!G3:G6)" },
+  { nombre: "Infracciones", titulo: "F7:G7", celda: "F8:G8", formato: "0", formula: "=SUM(Calculos!H3:H6)" },
+  { nombre: "Por cada 100 inspecciones", titulo: "H7:I7", celda: "H8:I8", formato: "0.0", formula: "=IF(D8=0;0;F8/D8*100)" },
+  { nombre: "Trámites pendientes", titulo: "J7:K7", celda: "J8:K8", formato: "0", formula: "=IF(OR(Calculos!$O$6=\"*\";Calculos!$O$6=\"Por notificar\");COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;Calculos!$O$3;Base!$M$2:$M$500;Calculos!$O$4;Base!$D$2:$D$500;Calculos!$O$5;Base!$I$2:$I$500;\"Por notificar\");0)+IF(OR(Calculos!$O$6=\"*\";Calculos!$O$6=\"En trámite\");COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;Calculos!$O$3;Base!$M$2:$M$500;Calculos!$O$4;Base!$D$2:$D$500;Calculos!$O$5;Base!$I$2:$I$500;\"En trámite\");0)" },
+  { nombre: "Registros por revisar", titulo: "L7:M7", celda: "L8:M8", formato: "0", formula: "=COUNTIF(Base!$N$2:$N$500;\"Por confirmar\")+COUNTIF(Base!$N$2:$N$500;\"Repetido\")" }
+];
+const COMPARACION = {
+    "H27": "Isla",
+    "I27": "Operativos",
+    "J27": "Inspecciones",
+    "K27": "Infracciones",
+    "L27": "Por cada 100",
+    "H28": "=Calculos!E3",
+    "I28": "=Calculos!F3",
+    "J28": "=Calculos!G3",
+    "K28": "=Calculos!H3",
+    "L28": "=Calculos!I3",
+    "H29": "=Calculos!E4",
+    "I29": "=Calculos!F4",
+    "J29": "=Calculos!G4",
+    "K29": "=Calculos!H4",
+    "L29": "=Calculos!I4",
+    "H30": "=Calculos!E5",
+    "I30": "=Calculos!F5",
+    "J30": "=Calculos!G5",
+    "K30": "=Calculos!H5",
+    "L30": "=Calculos!I5",
+    "H31": "=Calculos!E6",
+    "I31": "=Calculos!F6",
+    "J31": "=Calculos!G6",
+    "K31": "=Calculos!H6",
+    "L31": "=Calculos!I6",
+    "H32": "Total",
+    "I32": "=SUM(I28:I31)",
+    "J32": "=SUM(J28:J31)",
+    "K32": "=SUM(K28:K31)",
+    "L32": "=IF(J32=0;0;K32/J32*100)"
+  };
+const CALCULOS = {
+    "A1": "Por mes",
+    "A2": "Mes",
+    "B2": "Operativos",
+    "C2": "Infracciones",
+    "E1": "Por isla",
+    "E2": "Isla",
+    "F2": "Operativos",
+    "G2": "Inspecciones",
+    "H2": "Infracciones",
+    "I2": "Por cada 100 inspecciones",
+    "K1": "Por tipo de infracción",
+    "K2": "Tipo",
+    "L2": "Infracciones",
+    "N1": "Filtros",
+    "N2": "Filtro",
+    "O2": "Criterio",
+    "A3": "Enero",
+    "B3": "=IF(OR($O$4=\"*\";$O$4=A3);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A3;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C3": "=IF(OR($O$4=\"*\";$O$4=A3);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A3;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A4": "Febrero",
+    "B4": "=IF(OR($O$4=\"*\";$O$4=A4);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C4": "=IF(OR($O$4=\"*\";$O$4=A4);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A5": "Marzo",
+    "B5": "=IF(OR($O$4=\"*\";$O$4=A5);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A5;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C5": "=IF(OR($O$4=\"*\";$O$4=A5);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A5;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A6": "Abril",
+    "B6": "=IF(OR($O$4=\"*\";$O$4=A6);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A6;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C6": "=IF(OR($O$4=\"*\";$O$4=A6);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A6;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A7": "Mayo",
+    "B7": "=IF(OR($O$4=\"*\";$O$4=A7);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A7;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C7": "=IF(OR($O$4=\"*\";$O$4=A7);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A7;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A8": "Junio",
+    "B8": "=IF(OR($O$4=\"*\";$O$4=A8);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A8;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C8": "=IF(OR($O$4=\"*\";$O$4=A8);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A8;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A9": "Julio",
+    "B9": "=IF(OR($O$4=\"*\";$O$4=A9);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A9;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C9": "=IF(OR($O$4=\"*\";$O$4=A9);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A9;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A10": "Agosto",
+    "B10": "=IF(OR($O$4=\"*\";$O$4=A10);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A10;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C10": "=IF(OR($O$4=\"*\";$O$4=A10);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A10;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A11": "Septiembre",
+    "B11": "=IF(OR($O$4=\"*\";$O$4=A11);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A11;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C11": "=IF(OR($O$4=\"*\";$O$4=A11);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A11;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A12": "Octubre",
+    "B12": "=IF(OR($O$4=\"*\";$O$4=A12);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A12;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C12": "=IF(OR($O$4=\"*\";$O$4=A12);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A12;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A13": "Noviembre",
+    "B13": "=IF(OR($O$4=\"*\";$O$4=A13);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A13;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C13": "=IF(OR($O$4=\"*\";$O$4=A13);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A13;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "A14": "Diciembre",
+    "B14": "=IF(OR($O$4=\"*\";$O$4=A14);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A14;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "C14": "=IF(OR($O$4=\"*\";$O$4=A14);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$A14;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "E3": "Santa Cruz",
+    "F3": "=IF(OR($O$3=\"*\";$O$3=E3);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "G3": "=IF(OR($O$3=\"*\";$O$3=E3);SUMIFS(Base!$F$2:$F$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "H3": "=IF(OR($O$3=\"*\";$O$3=E3);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "I3": "=IF(G3=0;0;H3/G3*100)",
+    "E4": "San Cristóbal",
+    "F4": "=IF(OR($O$3=\"*\";$O$3=E4);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E4;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "G4": "=IF(OR($O$3=\"*\";$O$3=E4);SUMIFS(Base!$F$2:$F$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E4;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "H4": "=IF(OR($O$3=\"*\";$O$3=E4);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E4;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "I4": "=IF(G4=0;0;H4/G4*100)",
+    "E5": "Isabela",
+    "F5": "=IF(OR($O$3=\"*\";$O$3=E5);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E5;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "G5": "=IF(OR($O$3=\"*\";$O$3=E5);SUMIFS(Base!$F$2:$F$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E5;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "H5": "=IF(OR($O$3=\"*\";$O$3=E5);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E5;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "I5": "=IF(G5=0;0;H5/G5*100)",
+    "E6": "Floreana",
+    "F6": "=IF(OR($O$3=\"*\";$O$3=E6);COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E6;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "G6": "=IF(OR($O$3=\"*\";$O$3=E6);SUMIFS(Base!$F$2:$F$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E6;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "H6": "=IF(OR($O$3=\"*\";$O$3=E6);SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$E6;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6);0)",
+    "I6": "=IF(G6=0;0;H6/G6*100)",
+    "K3": "Documentos vencidos",
+    "L3": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6;Base!$H$2:$H$500;$K3)",
+    "K4": "Sin permiso",
+    "L4": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6;Base!$H$2:$H$500;$K4)",
+    "K5": "Zona no autorizada",
+    "L5": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6;Base!$H$2:$H$500;$K5)",
+    "K6": "Equipo no permitido",
+    "L6": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$O$3;Base!$M$2:$M$500;$O$4;Base!$D$2:$D$500;$O$5;Base!$I$2:$I$500;$O$6;Base!$H$2:$H$500;$K6)",
+    "N3": "Isla",
+    "O3": "=IF(Dashboard!$B$5=\"Todos\";\"*\";Dashboard!$B$5)",
+    "N4": "Mes",
+    "O4": "=IF(Dashboard!$E$5=\"Todos\";\"*\";Dashboard!$E$5)",
+    "N5": "Tipo de control",
+    "O5": "=IF(Dashboard!$H$5=\"Todos\";\"*\";Dashboard!$H$5)",
+    "N6": "Estado del trámite",
+    "O6": "=IF(Dashboard!$K$5=\"Todos\";\"*\";Dashboard!$K$5)"
+  };
+const CRUCES = {
+    "A1": "Operativos por isla y tipo de control",
+    "A2": "Isla",
+    "E2": "Total",
+    "A9": "Infracciones por mes e isla",
+    "A10": "Mes",
+    "F10": "Total",
+    "B2": "Marino",
+    "C2": "Muelle",
+    "D2": "Terrestre",
+    "A3": "Santa Cruz",
+    "E3": "=SUM(B3:D3)",
+    "B3": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A3;Base!$D$2:$D$500;B$2)",
+    "C3": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A3;Base!$D$2:$D$500;C$2)",
+    "D3": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A3;Base!$D$2:$D$500;D$2)",
+    "A4": "San Cristóbal",
+    "E4": "=SUM(B4:D4)",
+    "B4": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A4;Base!$D$2:$D$500;B$2)",
+    "C4": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A4;Base!$D$2:$D$500;C$2)",
+    "D4": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A4;Base!$D$2:$D$500;D$2)",
+    "A5": "Isabela",
+    "E5": "=SUM(B5:D5)",
+    "B5": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A5;Base!$D$2:$D$500;B$2)",
+    "C5": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A5;Base!$D$2:$D$500;C$2)",
+    "D5": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A5;Base!$D$2:$D$500;D$2)",
+    "A6": "Floreana",
+    "E6": "=SUM(B6:D6)",
+    "B6": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A6;Base!$D$2:$D$500;B$2)",
+    "C6": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A6;Base!$D$2:$D$500;C$2)",
+    "D6": "=COUNTIFS(Base!$N$2:$N$500;\"Correcto\";Base!$L$2:$L$500;$A6;Base!$D$2:$D$500;D$2)",
+    "A7": "Total",
+    "B7": "=SUM(B3:B6)",
+    "C7": "=SUM(C3:C6)",
+    "D7": "=SUM(D3:D6)",
+    "E7": "=SUM(E3:E6)",
+    "B10": "Santa Cruz",
+    "C10": "San Cristóbal",
+    "D10": "Isabela",
+    "E10": "Floreana",
+    "A11": "Enero",
+    "F11": "=SUM(B11:E11)",
+    "B11": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A11;Base!$L$2:$L$500;B$10)",
+    "C11": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A11;Base!$L$2:$L$500;C$10)",
+    "D11": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A11;Base!$L$2:$L$500;D$10)",
+    "E11": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A11;Base!$L$2:$L$500;E$10)",
+    "A12": "Febrero",
+    "F12": "=SUM(B12:E12)",
+    "B12": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A12;Base!$L$2:$L$500;B$10)",
+    "C12": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A12;Base!$L$2:$L$500;C$10)",
+    "D12": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A12;Base!$L$2:$L$500;D$10)",
+    "E12": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A12;Base!$L$2:$L$500;E$10)",
+    "A13": "Marzo",
+    "F13": "=SUM(B13:E13)",
+    "B13": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A13;Base!$L$2:$L$500;B$10)",
+    "C13": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A13;Base!$L$2:$L$500;C$10)",
+    "D13": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A13;Base!$L$2:$L$500;D$10)",
+    "E13": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A13;Base!$L$2:$L$500;E$10)",
+    "A14": "Abril",
+    "F14": "=SUM(B14:E14)",
+    "B14": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A14;Base!$L$2:$L$500;B$10)",
+    "C14": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A14;Base!$L$2:$L$500;C$10)",
+    "D14": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A14;Base!$L$2:$L$500;D$10)",
+    "E14": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A14;Base!$L$2:$L$500;E$10)",
+    "A15": "Mayo",
+    "F15": "=SUM(B15:E15)",
+    "B15": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A15;Base!$L$2:$L$500;B$10)",
+    "C15": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A15;Base!$L$2:$L$500;C$10)",
+    "D15": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A15;Base!$L$2:$L$500;D$10)",
+    "E15": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A15;Base!$L$2:$L$500;E$10)",
+    "A16": "Junio",
+    "F16": "=SUM(B16:E16)",
+    "B16": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A16;Base!$L$2:$L$500;B$10)",
+    "C16": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A16;Base!$L$2:$L$500;C$10)",
+    "D16": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A16;Base!$L$2:$L$500;D$10)",
+    "E16": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A16;Base!$L$2:$L$500;E$10)",
+    "A17": "Julio",
+    "F17": "=SUM(B17:E17)",
+    "B17": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A17;Base!$L$2:$L$500;B$10)",
+    "C17": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A17;Base!$L$2:$L$500;C$10)",
+    "D17": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A17;Base!$L$2:$L$500;D$10)",
+    "E17": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A17;Base!$L$2:$L$500;E$10)",
+    "A18": "Agosto",
+    "F18": "=SUM(B18:E18)",
+    "B18": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A18;Base!$L$2:$L$500;B$10)",
+    "C18": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A18;Base!$L$2:$L$500;C$10)",
+    "D18": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A18;Base!$L$2:$L$500;D$10)",
+    "E18": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A18;Base!$L$2:$L$500;E$10)",
+    "A19": "Septiembre",
+    "F19": "=SUM(B19:E19)",
+    "B19": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A19;Base!$L$2:$L$500;B$10)",
+    "C19": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A19;Base!$L$2:$L$500;C$10)",
+    "D19": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A19;Base!$L$2:$L$500;D$10)",
+    "E19": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A19;Base!$L$2:$L$500;E$10)",
+    "A20": "Octubre",
+    "F20": "=SUM(B20:E20)",
+    "B20": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A20;Base!$L$2:$L$500;B$10)",
+    "C20": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A20;Base!$L$2:$L$500;C$10)",
+    "D20": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A20;Base!$L$2:$L$500;D$10)",
+    "E20": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A20;Base!$L$2:$L$500;E$10)",
+    "A21": "Noviembre",
+    "F21": "=SUM(B21:E21)",
+    "B21": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A21;Base!$L$2:$L$500;B$10)",
+    "C21": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A21;Base!$L$2:$L$500;C$10)",
+    "D21": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A21;Base!$L$2:$L$500;D$10)",
+    "E21": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A21;Base!$L$2:$L$500;E$10)",
+    "A22": "Diciembre",
+    "F22": "=SUM(B22:E22)",
+    "B22": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A22;Base!$L$2:$L$500;B$10)",
+    "C22": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A22;Base!$L$2:$L$500;C$10)",
+    "D22": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A22;Base!$L$2:$L$500;D$10)",
+    "E22": "=SUMIFS(Base!$G$2:$G$500;Base!$N$2:$N$500;\"Correcto\";Base!$M$2:$M$500;$A22;Base!$L$2:$L$500;E$10)",
+    "A23": "Total",
+    "B23": "=SUM(B11:B22)",
+    "C23": "=SUM(C11:C22)",
+    "D23": "=SUM(D11:D22)",
+    "E23": "=SUM(E11:E22)",
+    "F23": "=SUM(F11:F22)"
+  };

@@ -48,7 +48,7 @@ export default async function Aula({ searchParams }: { searchParams: Promise<{ d
         <section className="mt-5 rounded-[24px] bg-[#1A1426] p-6 text-white sm:p-8">
           <h2 className={h2}>Solo docentes</h2>
           <p className="mt-2 text-[15.5px] text-[#DCCBEC]">En cada diapositiva tienes también el botón de notas, con lo que conviene decir.</p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2"><Descarga id="solucionario" /><Descarga id="baseResuelta" /></div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2"><Descarga id="solucionario" /><Descarga id="modelo" /><Descarga id="modeloFinal" /><Descarga id="inventarioResuelto" /></div>
         </section>
       )}
     </main>

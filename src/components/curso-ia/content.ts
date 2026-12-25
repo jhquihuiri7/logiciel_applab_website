@@ -259,7 +259,7 @@ export const MODULES: {
       slug: "excel",
       day: "04",
       focus: "Jueves",
-      title: "Excel, Sheets, datos, indicadores, gráficos y formularios",
+      title: "Dashboard automático en Google Sheets o Excel",
       duration: "2 horas",
       image: {
         src: "/images/curso-ia/dia-04.webp",
@@ -267,16 +267,16 @@ export const MODULES: {
         foco: "65%",
       },
       syllabus: [
-        "Importación de una base de 30 registros a Google Sheets.",
-        "Revisión de la calidad de los datos sin borrar registros.",
-        "Fórmulas de avance protegidas contra división por cero.",
-        "Indicadores, tabla resumen y gráfico por isla.",
-        "Interpretación ejecutiva de los resultados.",
-        "Formulario de seguimiento en Google Forms.",
+        "Importación de una base de 150 operativos simulados de control y vigilancia.",
+        "Búsqueda de errores con IA, sin borrar registros.",
+        "Tablas con formato, fórmulas, cruces y tablas dinámicas.",
+        "Dashboard con filtros, indicadores y gráficos que se actualizan solos.",
+        "Interpretación de los resultados para tomar una decisión.",
+        "Formulario de Google Forms conectado al dashboard.",
       ],
       workshop:
-        "Trabajar con una base ficticia de 30 actividades en tres islas: calcular el avance global (suma de ejecutado sobre suma de metas), crear el gráfico por isla y un formulario de 8 preguntas.",
-      product: "Hoja con indicadores, gráfico por isla y formulario de seguimiento.",
+        "Convertir una base con errores en un dashboard con filtros, en Google Sheets o en Excel. Al final entra un registro nuevo por un formulario y los resultados cambian solos.",
+      product: "Base revisada, tablas de cruces, dashboard con filtros y formulario conectado.",
     },
     {
       slug: "presentaciones",
@@ -290,16 +290,16 @@ export const MODULES: {
         foco: "55%",
       },
       syllabus: [
-        "Planificación del proyecto final por dependencias.",
-        "Acta, compromisos y comunicaciones consistentes entre sí.",
-        "Indicadores rastreables en el informe.",
+        "Planificación del proyecto final, de la base a la decisión.",
+        "Informe y memorando con los resultados del dashboard.",
+        "Cifras que se pueden rastrear hasta la base.",
         "Presentación ejecutiva de 5 diapositivas en Google Slides.",
         "Microexposiciones de 90 segundos.",
         "Evaluación con rúbrica y prueba final.",
       ],
       workshop:
-        "Integrar en un solo expediente los productos de la semana, basados en los mismos hechos y sin contradicciones, y presentarlos en una exposición breve.",
-      product: "Expediente integrado (acta, matriz, informe, oficio o correo) y presentación ejecutiva de 5 diapositivas.",
+        "Llevar los resultados del dashboard a un informe, un memorando y una presentación sin contradicciones, y pedir una decisión en una exposición breve.",
+      product: "Expediente con dashboard, informe, memorando y presentación ejecutiva de 5 diapositivas.",
     },
   ],
 };
@@ -392,10 +392,10 @@ export const PROMPTS: {
       text: "Te adjunto la transcripción corregida y mi plantilla de acta. Llena la plantilla sin cambiar sus títulos ni su orden. Usa solo la transcripción. En «Acuerdos aprobados» incluye únicamente lo que se aceptó de forma expresa, y en «Temas tratados que NO se aprobaron», cada propuesta rechazada con su motivo. Escribe [POR CONFIRMAR] en lo que no conste. Mantén la palabra BORRADOR. Entrégala en Word; si no puedes crear el archivo, escribe el texto completo, sección por sección.",
     },
     {
-      label: "P22",
-      title: "Indicadores de la matriz",
+      label: "P23",
+      title: "Dashboard con filtros",
       slug: "excel",
-      text: "Con la matriz de 30 registros, calcula número de actividades por isla, porcentaje de avance global (suma de ejecutado / suma de meta), gasto total y distribución por estado. Muestra explícitamente numeradores, denominadores y filtros; no promedies porcentajes individuales si no representan el indicador requerido.",
+      text: "Sigue con el mismo libro para [GOOGLE SHEETS o EXCEL]. Crea la hoja «Dashboard». Arriba pon cuatro filtros con lista desplegable: isla, mes, tipo de control y estado del trámite, cada uno con la opción «Todos». Debajo muestra seis indicadores: operativos, inspecciones, infracciones, infracciones por cada 100 inspecciones, trámites pendientes y registros por revisar. Agrega tres gráficos: operativos por mes, infracciones por cada 100 inspecciones por isla e infracciones por tipo. Todo debe cambiar al elegir un filtro y al agregar filas nuevas. Usa fórmulas visibles, sin resultados escritos y sin macros en Excel. Si es Google Sheets, entrega el código completo de Apps Script, incluido lo anterior. Al final, dime qué cifra debo comprobar primero.",
     },
   ],
 };
@@ -579,12 +579,12 @@ export const FAQ: { title: string; description: string; items: Faq[] } = {
     },
     {
       question: "¿Qué materiales recibo?",
-      answer: `El cuaderno del participante con el banco de ${COURSE.prompts} prompts, un caso administrativo ficticio, el audio de una reunión simulada con su transcripción de respaldo y una base de datos de 30 registros en Excel y CSV.`,
+      answer: `El cuaderno del participante con el banco de ${COURSE.prompts} prompts, un caso administrativo ficticio, el audio de una reunión simulada con su transcripción de respaldo y una base de 150 operativos en Excel y CSV, con su dashboard terminado.`,
     },
     {
       question: "¿Qué obtengo al terminar?",
       answer:
-        "Un producto por día: 5 prompts reutilizables; un inventario revisado con su informe, memorando y oficio; un acta con su matriz de compromisos; una hoja con indicadores, gráfico y formulario; y un expediente integrado con presentación ejecutiva de 5 diapositivas.",
+        "Un producto por día: 5 prompts reutilizables; un inventario revisado con su informe, memorando y oficio; un acta con su matriz de compromisos; un dashboard con filtros y su formulario; y un expediente integrado con presentación ejecutiva de 5 diapositivas.",
     },
     {
       question: "¿Cómo se evalúa?",

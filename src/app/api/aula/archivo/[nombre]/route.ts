@@ -9,6 +9,7 @@ const TIPOS: Record<string, string> = {
   pdf: "application/pdf",
   mp3: "audio/mpeg",
   csv: "text/csv; charset=utf-8",
+  txt: "text/plain; charset=utf-8",
   zip: "application/zip",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
   xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
