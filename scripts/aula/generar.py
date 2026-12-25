@@ -48,7 +48,7 @@ class Doc:
         for r in f.runs: r.font.size = Pt(9)
         d.add_paragraph(titulo, "Title")
         if sub: s.p(sub, gris=True)
-        if aviso: s.p(AVISO, gris=True, tam=9.5)
+        if aviso: s.p(aviso if isinstance(aviso, str) else AVISO, gris=True, tam=9.5)
         d.core_properties.title = titulo; d.core_properties.author = "LogicielAi"; d.core_properties.language = "es-EC"
     def p(s, t, gris=False, tam=None, neg=False, estilo=None, centro=False):
         p = s.d.add_paragraph(style=estilo)
@@ -98,40 +98,50 @@ a_pdf, borrar = [], []
 PC = "[POR CONFIRMAR]"
 
 # ------------------------------------------------------------------ Día 1
-d = Doc("Antecedentes para practicar", "Día 1 · Notas sueltas tomadas por una persona del equipo")
-d.p("Estas notas están incompletas a propósito. Úsalas para practicar redacción, detección de vacíos y extracción de hechos.")
+NINO = "Reunión inventada para practicar: ninguna de estas instituciones participó y las personas no existen. Los datos con número de fuente son públicos y reales, con la fecha que se indica. No compartas este texto como información oficial."
+d = Doc("Notas de la reunión: El Niño en Galápagos", "Día 1 · Notas sueltas tomadas por una persona de la Fundación Logiciel AppLab", aviso=NINO)
+d.p("**Reunión simulada:** miércoles 23 de diciembre de 2026, Puerto Baquerizo Moreno.")
+d.p("**Convoca:** Fundación Logiciel AppLab. **Lista de invitados:** Secretaría Nacional de Gestión de Riesgos, Consejo de Gobierno, Parque Nacional Galápagos, ECU 911, Fundación Charles Darwin y los municipios de San Cristóbal, Santa Cruz e Isabela.")
 d.h("Notas")
-d.li(["La Institución Alfa ejecuta un Plan de Modernización en tres islas: Norte, Centro y Sur.",
-      "La matriz tiene 30 actividades registradas.",
-      "En Isla Centro se capacitó a las 30 personas de ventanilla que estaban previstas.",
-      "En Isla Norte se instaló la señalética. Son 12 letreros, según la matriz.",
-      "Alguien comentó que los usuarios están «mucho más contentos» desde octubre.",
-      "Los talleres comunitarios de Isla Sur van en 3 de 6. Otra nota dice que ya se hicieron 4.",
-      "Hace falta comprar equipos para digitalizar. Se habló de dos escáneres.",
-      "Hay que responderle a la Institución Beta por lo de la sala de capacitación.",
-      "La próxima reunión es la semana que viene, creo que el lunes.",
-      "El gasto de la capacitación en Isla Centro fue de 700 dólares."])
+d.li(["La Fundación convocó para reunir en un solo registro las afectaciones de El Niño por isla.",
+      "En toda la provincia van 24 eventos desde el 29 de agosto. 22 son inundaciones (fuente 1).",
+      "Personas impactadas en la provincia: 8442. Viviendas afectadas: 3310 (fuente 1).",
+      "Santa Cruz está en emergencia desde el 30 de octubre (fuente 1). El 31 cayeron 189 litros por metro cuadrado en unas 12 horas (fuente 2).",
+      "En Santa Cruz hay 3 albergues abiertos (fuente 1).",
+      "En San Cristóbal se desbordaron las cañadas Barrio Frío y Divino Niño el 31 de octubre. Hubo calles inundadas (fuente 3).",
+      "En Isabela, la marea alta anegó la vía Antonio Gil el 26 de noviembre (fuente 4).",
+      "Tomás comentó que en San Cristóbal la gente ya está «mucho más tranquila».",
+      "El informe de Riesgos no separa las personas por isla. Hay que pedir ese dato a los tres municipios. No quedó quién lo pide.",
+      "Hacen falta equipos para levantar datos en campo. Se habló de dos tabletas.",
+      "En otra hoja anoté que en Santa Cruz son 4 los albergues abiertos.",
+      "La próxima reunión es la semana que viene, creo que el lunes."])
 d.h("Qué vas a hacer")
 d.li(["Con el prompt P01, convierte las notas en un párrafo claro.", "Con P02, encuentra qué falta por preguntar.", "Con P03, separa los hechos confirmados de los comentarios.",
       "Marca en amarillo cada dato que la IA no pudo comprobar.", "Repite P03 en otro asistente y compara las dos respuestas con P06."], num=True)
+d.h("Fuentes de los datos reales")
+d.li(["Secretaría Nacional de Gestión de Riesgos, informe de situación n.º 160, con corte al 22 de diciembre de 2026: gestionderiesgos.gob.ec",
+      "Diario El Mercurio, 6 de noviembre de 2026, con datos de la Espol: elmercurio.com.ec",
+      "Ecuador Chequea, noviembre de 2026, con datos de Gestión de Riesgos: ecuadorchequea.com",
+      "Diario El Universo, 26 de noviembre de 2026, con datos del ECU 911: eluniverso.com"], num=True)
+d.p("Las cifras de la emergencia cambian. Para información vigente, consulta los canales oficiales.", gris=True, tam=9.5)
 d.guardar("D1-antecedentes")
 
 d = Doc("La fórmula R-O-C-I-F-V", "Guía de una página para escribir buenos prompts", aviso=False)
 d.tabla(["Letra", "Pregunta que responde", "Ejemplo"], [
  ["R · Rol", "¿Desde qué función debe responder?", "Actúa como analista administrativo."],
- ["O · Objetivo", "¿Qué necesito obtener?", "Redacta un informe de seguimiento."],
- ["C · Contexto", "¿Para quién es y en qué situación?", "Es para la coordinación de la Institución Alfa, caso ficticio."],
+ ["O · Objetivo", "¿Qué necesito obtener?", "Redacta un informe de afectaciones."],
+ ["C · Contexto", "¿Para quién es y en qué situación?", "Es para la coordinación de la Fundación Logiciel AppLab, reunión simulada."],
  ["I · Insumos", "¿Qué información puede usar?", "Usa solo el archivo adjunto."],
  ["F · Formato", "¿Cómo debe entregarlo?", "Una página, con antecedentes, resultados y conclusiones."],
  ["V · Verificación", "¿Cómo reviso que esté bien?", "Escribe [POR CONFIRMAR] en lo que falte y lista los datos por revisar."]], [3.2, 5.6, 7.6])
 d.h("Antes y después")
-d.caja("**Antes:** Hazme un informe de las actividades.\n**Después:** Actúa como analista administrativo. Redacta un informe de seguimiento para la coordinación de la Institución Alfa. Usa solo los antecedentes adjuntos. Una página, con antecedentes, resultados y conclusiones. Escribe [POR CONFIRMAR] en todo dato ausente y termina con una lista de lo que debo revisar.")
+d.caja("**Antes:** Hazme un informe de El Niño en Galápagos.\n**Después:** Actúa como analista administrativo. Redacta un informe de afectaciones por isla para la coordinación de la Fundación Logiciel AppLab. Usa solo las notas adjuntas. Una página, con una tabla de datos y su fuente. Escribe [POR CONFIRMAR] en todo dato ausente y termina con una lista de lo que debo revisar.")
 d.h("Tres recomendaciones para empezar")
-d.li(["**Practica con el caso inventado.** En tu trabajo, pregunta antes qué documentos puedes subir a un asistente.", "**Compara con el original,** sobre todo fechas, cifras y nombres. La IA puede escribir algo falso que suena bien.", "**Lee todo antes de firmar.** El documento sale con tu nombre."])
+d.li(["**Practica con el caso del taller.** En tu trabajo, pregunta antes qué documentos puedes subir a un asistente.", "**Compara con el original,** sobre todo fechas, cifras y nombres. La IA puede escribir algo falso que suena bien.", "**Lee todo antes de firmar.** El documento sale con tu nombre."])
 d.guardar("D1-guia-rocifv", "solo")
 
-d = Doc("Hoja de comparación de respuestas", "Día 1 · Entregable")
-d.p("Usa el mismo prompt y los mismos antecedentes en dos asistentes distintos.")
+d = Doc("Hoja de comparación de respuestas", "Día 1 · Entregable", aviso=False)
+d.p("Usa el mismo prompt y las mismas notas en dos asistentes distintos.")
 d.tabla(["", "Respuesta A", "Respuesta B"], [["Asistente usado", "", ""], ["¿Respeta los hechos del texto?", "", ""], ["¿Es clara?", "", ""], ["¿Inventó algún dato? Copia la frase", "", ""], ["¿Usó [POR CONFIRMAR]?", "", ""], ["¿Respetó el formato pedido?", "", ""]], [5.4, 5.5, 5.5], alto=1.5)
 d.h("Mi decisión"); d.p("Uso como base la respuesta ____ porque: ______________________________________________"); d.p("Corrijo lo siguiente: ____________________________________________________________")
 d.h("Mis 5 prompts reutilizables"); d.tabla(["N.º", "Para qué sirve", "Prompt"], [[i, "", ""] for i in range(1, 6)], [1.4, 4.6, 10.4], alto=1.7)
@@ -403,7 +413,7 @@ d.guardar("Cuaderno-del-participante", True)
 
 pc = lambda a, b: f"{100*a/b:.1f} %".replace(".", ",")
 d = Doc("Solucionario del docente", "No compartir con participantes", cab="LogicielAi · SOLO DOCENTES", aviso=False)
-d.h("Día 1. Antecedentes"); d.li(["**Contradicción:** los talleres de Isla Sur aparecen como 3 de 6 y como 4. La matriz dice 3.", "**Opinión, no hecho:** «los usuarios están mucho más contentos».", "**Sin confirmar:** el día de la próxima reunión y la compra de dos escáneres.", "**Confirmado:** 30 actividades, 30 personas capacitadas en Isla Centro, 12 letreros en Isla Norte y 700 dólares de capacitación."])
+d.h("Día 1. Antecedentes"); d.li(["**Contradicción:** los albergues abiertos en Santa Cruz aparecen como 3 y como 4. El informe n.º 160 de Gestión de Riesgos registra 3; un cuarto, en el Colegio Nacional Galápagos, cerró el 4 de noviembre.", "**Opinión, no hecho:** en San Cristóbal la gente está «mucho más tranquila».", "**Sin confirmar:** el día de la próxima reunión, la compra de dos tabletas y quién pide a los municipios las cifras por isla.", "**Con fuente:** 24 eventos, 8442 personas impactadas, 3310 viviendas afectadas, la emergencia en Santa Cruz, los 189 litros por metro cuadrado, las cañadas de San Cristóbal y la vía Antonio Gil en Isabela."])
 d.h("Día 2. Caso"); d.li(["**Debe decir [POR CONFIRMAR]:** número de oficio, número de participantes, fecha de uso de la sala y nombre del destinatario en la Institución Beta.", "**No se puede afirmar:** que el retraso se deba al escáner ni que las quejas bajaran a la mitad.", "**El resumen del documento extenso** debe recoger las tres decisiones de la sección 10. Preguntas sin respuesta: plazo para designar responsables, equipo de reemplazo en Isla Sur y fecha del informe final."])
 d.h("Día 3. Errores de la transcripción"); d.tabla(["Dice", "Debe decir"], [[b, f"{a}. {n}"] for a, b, n in ERR], [7.4, 9])
 d.h("Compromisos correctos", 2); d.tabla(["N.º", "Compromiso", "Responsable", "Fecha"], [[i, a, b, c] for i, (a, b, c, _) in enumerate(COMPROMISOS, 1)], [1.2, 7.4, 3.3, 4.5])

@@ -263,7 +263,7 @@ const prediccion: Escena = ({ p }) => {
       ))}
       <Caja ver={p === 1} x={60} y={500} w={680} tam={20} color={K.g}>Porcentajes de ejemplo: así elige la palabra que suena más probable.</Caja>
       <Caja ver={p === 2} x={130} y={490} w={540} h={78} fondo={K.amf} color={K.am} tam={27} peso={700} centro giro={-2} desde="centro">Suena bien. ¿Alguien lo comprobó?</Caja>
-      {[["Practica con el caso inventado", "En tu trabajo, pregunta antes qué puedes subir"], ["Compara con el original", "Sobre todo fechas, cifras y nombres"], ["Lee todo antes de firmar", "El documento sale con tu nombre"]].map(([t, x], i) => (
+      {[["Practica con el caso del taller", "En tu trabajo, pregunta antes qué puedes subir"], ["Compara con el original", "Sobre todo fechas, cifras y nombres"], ["Lee todo antes de firmar", "El documento sale con tu nombre"]].map(([t, x], i) => (
         <Caja key={t} ver={p >= 3} x={50} y={130 + i * 148} w={700} h={128} d={i * 0.18} fondo={i === 1 ? K.a : K.o} color={K.b} r={22} relleno="0 28px" desde="derecha">
           <Fila sep={24}><span style={{ fontSize: 58, fontWeight: 700, color: K.s, width: 50 }}>{i + 1}</span><span><b style={{ fontSize: 30, display: "block" }}>{t}</b><span style={{ fontSize: 22 }}>{x}</span></span></Fila>
         </Caja>
@@ -311,8 +311,8 @@ const asistentes: Escena = ({ p }) => {
 const LETRAS = [
   ["R", "Rol", "Actúa como analista administrativo."],
   ["O", "Objetivo", "Redacta un informe de seguimiento."],
-  ["C", "Contexto", "Es para la coordinación. Caso ficticio."],
-  ["I", "Insumos", "Usa solo los antecedentes adjuntos."],
+  ["C", "Contexto", "Es para la coordinación. Reunión simulada."],
+  ["I", "Insumos", "Usa solo las notas adjuntas."],
   ["F", "Formato", "Una página, con resultados y conclusiones."],
   ["V", "Verificación", "Escribe [POR CONFIRMAR] en lo que falte."],
 ] as const;
@@ -340,7 +340,7 @@ const formula: Escena = ({ p }) => {
 };
 
 const mejora: Escena = ({ p }) => {
-  const partes = ["Actúa como analista.", "Es para la coordinación.", "Usa solo los antecedentes.", "Una página, con tabla.", "Marca lo que falte."];
+  const partes = ["Actúa como analista.", "Es para la coordinación.", "Usa solo las notas adjuntas.", "Una página, con tabla.", "Marca lo que falte."];
   const n = [0, 2, 4, 5][p];
   return (
     <>
@@ -351,7 +351,7 @@ const mejora: Escena = ({ p }) => {
         ))}
       </Papel>
       <Papel x={420} y={20} w={360} h={440} titulo="Lo que recibo" tono={K.g}>
-        {[["Resumen general", 0], ["Avances por isla", 1], ["Tabla de datos", 2], ["Datos por confirmar", 3]].map(([t, en], i) => (
+        {[["Resumen general", 0], ["Afectaciones por isla", 1], ["Tabla de datos", 2], ["Datos por confirmar", 3]].map(([t, en], i) => (
           <motion.div key={t} initial={false} animate={{ opacity: p >= (en as number) ? 1 : 0.12 }} style={{ marginTop: 4 }}>
             <div style={{ fontSize: 21, fontWeight: 600, marginBottom: 7, color: i === 3 && p >= 3 ? K.am : K.t }}>{t}</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
@@ -371,16 +371,16 @@ const hechos: Escena = ({ p }) => (
   <>
     <Papel x={20} y={20} w={p >= 3 ? 370 : 760} h={p >= 3 ? 560 : 440} titulo="Notas del equipo" tono={K.a}>
       <div style={{ fontSize: p >= 3 ? 22 : 27, lineHeight: 1.55, marginTop: 6 }}>
-        <Marca ver={p >= 1} tono="ok">La matriz tiene 30 actividades.</Marca>{" "}
-        <Marca ver={p >= 2} tono="am">Los usuarios están más contentos.</Marca>{" "}
-        <Marca ver={p >= 1} tono="ok" d={0.25}>La capacitación costó 700 dólares.</Marca>{" "}
+        <Marca ver={p >= 1} tono="ok">Van 24 eventos en Galápagos.</Marca>{" "}
+        <Marca ver={p >= 2} tono="am">La gente está más tranquila.</Marca>{" "}
+        <Marca ver={p >= 1} tono="ok" d={0.25}>Hay 3 albergues abiertos en Santa Cruz.</Marca>{" "}
         <Marca ver={p >= 2} tono="am" d={0.25}>La reunión es, creo, el lunes.</Marca>{" "}
-        <Marca ver={p >= 1} tono="ok" d={0.5}>Se instalaron 12 letreros.</Marca>
+        <Marca ver={p >= 1} tono="ok" d={0.5}>La marea anegó la vía Antonio Gil.</Marca>
       </div>
     </Papel>
-    <Caja ver={p === 1 || p === 2} x={40} y={492} w={340} h={74} fondo={K.okf} color={K.ok} tam={24} peso={600} centro>Consta en el texto</Caja>
+    <Caja ver={p === 1 || p === 2} x={40} y={492} w={340} h={74} fondo={K.okf} color={K.ok} tam={24} peso={600} centro>Tiene fuente</Caja>
     <Caja ver={p === 2} x={420} y={492} w={340} h={74} fondo={K.amf} color={K.am} tam={24} peso={600} centro>Opinión o duda</Caja>
-    {[["30 actividades", "Confirmado"], ["700 dólares", "Confirmado"], ["12 letreros", "Confirmado"], ["Satisfacción", "Sin respaldo"], ["Fecha de reunión", "Por confirmar"]].map(([a, b], i) => (
+    {[["24 eventos", "Con fuente"], ["3 albergues", "Con fuente"], ["Vía Antonio Gil", "Con fuente"], ["Tranquilidad", "Sin respaldo"], ["Fecha de reunión", "Por confirmar"]].map(([a, b], i) => (
       <Caja key={a} ver={p >= 3} x={420} y={76 + i * 100} w={360} h={84} d={i * 0.13} desde="izquierda" fondo={K.b} borde={i < 3 ? "#A9DDBD" : "#F0CF85"} relleno="0 18px">
         <span style={{ fontSize: 24, fontWeight: 600 }}>{a}</span><span style={{ fontSize: 20, color: i < 3 ? K.ok : K.am, fontWeight: 600 }}>{b}</span>
       </Caja>
@@ -396,7 +396,7 @@ const comparar: Escena = ({ p }) => {
       {(["A", "B"] as const).map((l, k) => (
         <Papel key={l} x={k ? 415 : 20} y={p >= 1 ? 10 : 90} w={365} h={p >= 1 ? 232 : 400} d={k * 0.15} desde={k ? "derecha" : "izquierda"} titulo={`Respuesta ${l}`} tono={K.a}>
           <Renglon d={0.3} /><Renglon d={0.4} w="86%" />
-          <div style={{ fontSize: 23, fontWeight: 600, margin: "4px 0" }}>{k ? <Marca ver={p >= 2} tono="ro">Avance del 87 %</Marca> : <span>Avance <PC /></span>}</div>
+          <div style={{ fontSize: 23, fontWeight: 600, margin: "4px 0" }}>{k ? <Marca ver={p >= 2} tono="ro">Isabela: 540 personas</Marca> : <span>Isabela: <PC /></span>}</div>
           <Renglon d={0.6} w="92%" /><Renglon d={0.7} w="60%" />
         </Papel>
       ))}
@@ -407,7 +407,7 @@ const comparar: Escena = ({ p }) => {
           </div>
         </Caja>
       ))}
-      <Caja ver={p === 2} x={20} y={522} w={760} h={62} fondo={K.ro} color={K.b} tam={24} peso={600} centro>El 87 % no está en el original: lo inventó</Caja>
+      <Caja ver={p === 2} x={20} y={522} w={760} h={62} fondo={K.ro} color={K.b} tam={24} peso={600} centro>El 540 no está en las notas: lo inventó</Caja>
       <Caja ver={p >= 3} x={20} y={522} w={760} h={62} fondo={K.a} color={K.b} tam={24} peso={600} centro>Uso A como base y le pido el formato de B</Caja>
     </>
   );

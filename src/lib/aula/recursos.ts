@@ -6,7 +6,7 @@ const r = (archivo: string, nombre: string, detalle: string, docente?: true): Re
 export const RECURSOS = {
   cuaderno: r("Cuaderno-del-participante.pdf", "Cuaderno del participante", "Los 30 prompts del curso"),
   cuadernoWord: r("Cuaderno-del-participante.docx", "Cuaderno editable", "Los mismos prompts, para copiar y adaptar"),
-  antecedentes: r("D1-antecedentes.docx", "Antecedentes para practicar", "Notas incompletas del caso"),
+  antecedentes: r("D1-antecedentes.docx", "Notas de la reunión sobre El Niño", "Reunión simulada con datos reales"),
   guiaPrompt: r("D1-guia-rocifv.pdf", "Guía R-O-C-I-F-V", "La fórmula en una página"),
   comparacion: r("D1-hoja-comparacion.docx", "Hoja de comparación", "Entregable del día"),
   caso: r("D2-caso-institucion-alfa.docx", "Caso Institución Alfa", "Hechos confirmados y dudosos"),

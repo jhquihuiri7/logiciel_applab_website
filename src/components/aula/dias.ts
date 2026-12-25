@@ -58,7 +58,7 @@ export const DIAS: Dia[] = [
           p("Completa la frase", "¿Qué día pondrías tú?", "Pide que respondan en el chat. Nadie tiene el dato: solo están adivinando."),
           p("La IA hace lo mismo", "Elige la palabra que suena más probable.", "Si no le das el archivo, adivina: calcula qué palabra suele venir después. Por eso más adelante siempre le adjuntaremos el documento."),
           p("Probable no es verdadero", "Puede escribir algo falso con mucha seguridad.", "Aquí nace el error más común en oficina: copiar una fecha que nadie comprobó."),
-          p("Tres recomendaciones para empezar", "Sirven con cualquier asistente.", "¿Recuerdan el informe que se entregó el lunes? Nadie dio ese día: la IA lo inventó y sonaba bien. Por eso recomendamos tres cosas. Uno: aquí practicamos con una institución inventada, así nadie expone información de su oficina; en su trabajo, pregunten antes qué documentos se pueden subir. Dos: comparen fechas, cifras y nombres con el documento original. Tres: lean todo antes de firmar, porque sale con su nombre."),
+          p("Tres recomendaciones para empezar", "Sirven con cualquier asistente.", "¿Recuerdan el informe que se entregó el lunes? Nadie dio ese día: la IA lo inventó y sonaba bien. Por eso recomendamos tres cosas. Uno: aquí practicamos con una reunión inventada, así nadie expone información de su oficina; en su trabajo, pregunten antes qué documentos se pueden subir. Dos: comparen fechas, cifras y nombres con el documento original. Tres: lean todo antes de firmar, porque sale con su nombre."),
         ],
         practica: [
           h("Descarga los materiales del día y guárdalos en tu carpeta «Taller IA».", "auto", "baja:zip1"),
@@ -88,12 +88,12 @@ export const DIAS: Dia[] = [
         pasos: [
           p("Un buen pedido tiene seis partes", "Rol, objetivo, contexto, insumos, formato y verificación.", "Compáralo con encargar un trabajo a alguien que llegó hoy a la oficina."),
           p("Quién responde y qué quieres", "Rol y objetivo.", "El rol ajusta el tono. El objetivo evita que responda otra cosa."),
-          p("En qué situación y con qué datos", "Contexto e insumos.", "«Usa solo los antecedentes adjuntos» es la frase que más errores evita."),
+          p("En qué situación y con qué datos", "Contexto e insumos.", "«Usa solo las notas adjuntas» es la frase que más errores evita."),
           p("Cómo lo entrega y cómo lo reviso", "Formato y verificación.", "[POR CONFIRMAR] será nuestra marca durante toda la semana."),
         ],
         practica: [
           h("Copia el prompt P04 y complétalo para la tarea que anotaste en la bienvenida. Usa nombres, cifras e institución inventados.", "copia:P04"),
-          h("¿No se te ocurre una? Usa esta: un memorando de la Institución Alfa que recuerda al equipo completar la matriz de actividades."),
+          h("¿No se te ocurre una? Usa esta: un memorando de la Fundación Logiciel AppLab que pide al equipo completar el registro de afectaciones por isla."),
           h("Envíalo a un asistente.", "abre"),
           h("Señala en tu prompt cada una de las seis partes.", "baja:guiaPrompt"),
         ],
@@ -103,15 +103,15 @@ export const DIAS: Dia[] = [
       {
         titulo: "De una consigna vaga a un prompt estructurado", minutos: 20, escena: "mejora",
         pasos: [
-          p("«Hazme un informe»", "Pides poco, recibes algo genérico.", "Hazlo en vivo, en un chat nuevo. Envía: «Hazme un informe de la Institución Alfa». Lee la respuesta en voz alta y pregunta de dónde salió cada dato: no le dimos ninguno."),
-          p("Agrega rol y contexto", "La respuesta ya habla de tu caso.", "Abre otro chat y envía: «Actúa como analista administrativo. Haz un informe de seguimiento de la Institución Alfa para la coordinación». Suena mejor, pero todavía adivina los datos."),
-          p("Agrega insumos y formato", "Aparecen datos y orden.", "Abre otro chat, adjunta los antecedentes y agrega: «Usa solo los antecedentes adjuntos. Una página, con avances por isla y una tabla de datos». Ahora los datos son del caso. La mejora no vino de escribir más, sino de escribir lo que faltaba."),
+          p("«Hazme un informe»", "Pides poco, recibes algo genérico.", "Presenta el caso: la Fundación Logiciel AppLab, inventada, reúne datos de El Niño en Galápagos. La reunión es simulada y los datos con fuente son reales. Puede haber personas afectadas en la clase: dilo con respeto. Después, en un chat nuevo, envía: «Hazme un informe de El Niño en Galápagos». Lee la respuesta en voz alta y pregunta de dónde salió cada dato y de qué fecha es."),
+          p("Agrega rol y contexto", "La respuesta ya habla de tu caso.", "Abre otro chat y envía: «Actúa como analista administrativo. Haz un informe de las afectaciones de El Niño por isla para la coordinación de la Fundación Logiciel AppLab». Suena mejor, pero todavía no usa nuestros datos."),
+          p("Agrega insumos y formato", "Aparecen datos y orden.", "Abre otro chat, adjunta las notas y agrega: «Usa solo las notas adjuntas. Una página, con afectaciones por isla y una tabla de datos con su fuente». Ahora los datos son del caso. La mejora no vino de escribir más, sino de escribir lo que faltaba."),
           p("Agrega la verificación", "Ahora te dice qué no sabe.", "En el mismo chat agrega: «Escribe [POR CONFIRMAR] en lo que falte y dime si algo se contradice». Se mejora por pasos: nadie escribe el prompt perfecto a la primera."),
         ],
         practica: [
-          h("En un chat nuevo envía solo esto: «Hazme un informe de la Institución Alfa». Guarda la respuesta.", "texto:Hazme un informe de la Institución Alfa.", "abre"),
+          h("En un chat nuevo envía solo esto: «Hazme un informe de El Niño en Galápagos». Guarda la respuesta.", "texto:Hazme un informe de El Niño en Galápagos.", "abre"),
           h("Pega esa misma línea en P05 para saber qué le falta.", "copia:P05", "abre"),
-          h("Descarga los antecedentes. En otro chat, adjúntalos y envía la versión mejorada.", "baja:antecedentes", "abre"),
+          h("Descarga las notas de la reunión. En otro chat, adjúntalas y envía la versión mejorada.", "baja:antecedentes", "abre"),
           h("Compara las dos respuestas."),
         ],
         prompts: ["P05"], recursos: ["antecedentes"], comprueba: "¿Qué cambió más la respuesta: el rol, los insumos o el formato?",
@@ -120,13 +120,13 @@ export const DIAS: Dia[] = [
       {
         titulo: "Redacción, vacíos y extracción de hechos", minutos: 30, escena: "hechos",
         pasos: [
-          p("Unas notas de oficina", "Mezclan datos, opiniones y dudas.", "Pide que lean las notas y digan cuáles usarían en un informe."),
-          p("Lo que consta", "Tiene una cantidad o un hecho concreto.", "Estos sí pueden ir al documento."),
+          p("Las notas de la reunión", "Mezclan datos, opiniones y dudas.", "Son de la reunión simulada sobre El Niño. Los datos con número de fuente son reales. Pide que lean las notas y digan cuáles usarían en un informe."),
+          p("Lo que consta", "Es un hecho concreto y tiene fuente.", "Estos sí pueden ir al documento, con su fuente y su fecha."),
           p("Lo que no se puede afirmar", "Es una opinión o alguien duda.", "«Creo que el lunes» no es una fecha. Se escribe [POR CONFIRMAR]."),
           p("Una tabla de hechos", "Primero se ordena, después se redacta.", "Este orden es el que usaremos en todos los documentos del curso."),
         ],
         practica: [
-          h("Abre un chat nuevo y adjunta los mismos antecedentes del tema anterior, o pega el texto.", "baja:antecedentes", "abre"),
+          h("Abre un chat nuevo y adjunta las mismas notas del tema anterior, o pega el texto.", "baja:antecedentes", "abre"),
           h("Usa P01 para convertir las notas en un párrafo claro.", "copia:P01", "abre"),
           h("Usa P02 para encontrar qué falta.", "copia:P02", "abre"),
           h("Usa P03 para extraer los hechos. Guarda esta respuesta: la necesitas en el tema 6.", "copia:P03", "abre"),
@@ -134,7 +134,7 @@ export const DIAS: Dia[] = [
           h("Hay una contradicción escondida. Encuéntrala."),
         ],
         prompts: ["P01", "P02", "P03"], recursos: ["antecedentes"], comprueba: "¿Cuál es la contradicción y qué escribirías en el informe?",
-        respuesta: "Los talleres de Isla Sur: las notas dicen 3 de 6 y también que ya se hicieron 4. Solo con las notas no se puede saber cuál vale. Se escribe [POR CONFIRMAR] y se revisa la matriz de actividades.",
+        respuesta: "Los albergues abiertos en Santa Cruz: las notas dicen 3 y también 4. El 3 tiene fuente, el informe de Gestión de Riesgos con corte al 22 de diciembre; el 4 no tiene ninguna. Se escribe 3, con su fuente y su fecha, y se corrige la otra hoja.",
       },
       {
         titulo: "Comparación crítica entre asistentes", minutos: 15, escena: "comparar",
@@ -145,13 +145,13 @@ export const DIAS: Dia[] = [
           p("Decide y combina", "Elige una base y corrige.", "No se trata de coronar al mejor asistente: depende de la tarea."),
         ],
         practica: [
-          h("Envía P03, con los mismos antecedentes, a otro asistente. La respuesta del tema anterior es la A; esta es la B.", "recorre:comparar", "copia:P03", "abre"),
+          h("Envía P03, con las mismas notas, a otro asistente. La respuesta del tema anterior es la A; esta es la B.", "recorre:comparar", "copia:P03", "abre"),
           h("Pega el texto original y las dos respuestas en P06.", "copia:P06", "abre"),
           h("Comprueba tú lo que dice P06 y completa la hoja de comparación.", "baja:comparacion"),
           h("Guarda tus 5 mejores prompts del día en la misma hoja."),
         ],
         prompts: ["P06", "P03"], recursos: ["comparacion"], recorridos: ["comparar"], comprueba: "¿Qué frase demuestra que una respuesta inventó algo?",
-        respuesta: "Cualquiera con un nombre, una cifra o una fecha que no está en los antecedentes. Por ejemplo, dar un día exacto para la reunión: la nota solo dice «creo que el lunes». Si no encuentras ninguna, también es un resultado válido.",
+        respuesta: "Cualquiera con un nombre, una cifra o una fecha que no está en las notas. Por ejemplo, dar un día exacto para la reunión: la nota solo dice «creo que el lunes». Si no encuentras ninguna, también es un resultado válido.",
       },
     ],
   },
@@ -163,7 +163,7 @@ export const DIAS: Dia[] = [
       {
         titulo: "Lectura crítica: confirmado o [POR CONFIRMAR]", minutos: 12, escena: "semaforo",
         pasos: [
-          p("Datos del caso", "Antes de escribir, clasifica.", "Presenta a la Institución Alfa: es la misma durante toda la semana."),
+          p("Datos del caso", "Antes de escribir, clasifica.", "Presenta a la Institución Alfa: es el caso que usaremos desde hoy hasta el viernes."),
           p("Lo que consta", "Está escrito o se puede calcular.", "Se usa tal como está, con su cifra."),
           p("Lo que alguien dijo", "Puede ser cierto, pero no hay respaldo.", "No se borra: se atribuye o se pregunta."),
           p("Lo que no aparece", "Se escribe [POR CONFIRMAR].", "Un hueco visible es mejor que un dato inventado."),

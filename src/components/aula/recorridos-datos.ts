@@ -53,8 +53,8 @@ export const RECORRIDOS = {
       { foco: "nuevo", t: "Empieza en un chat nuevo", x: "Si ya hay conversación, la respuesta puede salir influida." },
       { foco: "caja", t: "Pega exactamente el mismo prompt", x: "Si cambias una palabra, la comparación deja de ser justa.", ve: { texto: "Extrae solo los hechos que el texto afirma de forma expresa…" } },
       { foco: "enviar", t: "Envía", x: "Haz lo mismo en Qwen: chat.qwen.ai.", ve: { texto: "Extrae solo los hechos que el texto afirma de forma expresa…" } },
-      { foco: "respuesta", t: "Busca primero las cifras", x: "Esta respuesta trae un porcentaje que no está en las notas.", ve: { pregunta: "Extrae solo los hechos…", respuesta: "1. La matriz tiene 30 actividades.\n2. El avance general es del 87 %." } },
-      { foco: "copiar", t: "Copia y compara con P06", x: "Pega las dos respuestas y el texto original.", ve: { pregunta: "Extrae solo los hechos…", respuesta: "1. La matriz tiene 30 actividades.\n2. El avance general es del 87 %." } },
+      { foco: "respuesta", t: "Busca primero las cifras", x: "Esta respuesta trae una cifra que no está en las notas.", ve: { pregunta: "Extrae solo los hechos…", respuesta: "1. Van 24 eventos en Galápagos.\n2. En Isabela hay 540 personas afectadas." } },
+      { foco: "copiar", t: "Copia y compara con P06", x: "Pega las dos respuestas y el texto original.", ve: { pregunta: "Extrae solo los hechos…", respuesta: "1. Van 24 eventos en Galápagos.\n2. En Isabela hay 540 personas afectadas." } },
     ],
   },
   "docs-formato": {
